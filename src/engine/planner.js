@@ -22,6 +22,26 @@ export function meetsGoal(recipe, slot, home) {
   return s.ok && GOALS[home.goal].test(nutrition(s), slot === 'breakfast');
 }
 
+/** Used in small amounts or assumed to be in every kitchen, so never listed as "also needs". */
+const BASICS = ['oil', 'ginger', 'chilli', 'coriander', 'curryleaf', 'lemon', 'garlic', 'sugar'];
+
+/** Which of the ingredients at home a dish uses, and which main ones are still missing. */
+export function kitchenMatch(recipe, home) {
+  const s = check(recipe, home.profile, { ignoreTime: true });
+  if (!s.ok) return { uses: [], needs: [] };
+  const have = home.have ?? [];
+  const optional = new Set(recipe.items.filter((i) => i.optional).map((i) => i.id));
+  return {
+    uses: have.filter((id) => plate(s).some((i) => i.id === id)),
+    needs: s.items.map((i) => i.id).filter((id) => !have.includes(id) && !BASICS.includes(id) && !optional.has(id)),
+  };
+}
+const kitchenScore = (recipe, home) => {
+  if (!home.have?.length) return 0;
+  const { uses, needs } = kitchenMatch(recipe, home);
+  return uses.length ? 6 + Math.min(uses.length, 3) * 5 - Math.min(needs.length, 4) : 0;
+};
+
 export const options = (home, slot) => recipes.filter((r) => r.slots.includes(slot) && check(r, home.profile).ok);
 
 function pick(home, days, d, slot, skip, random) {
@@ -31,8 +51,8 @@ function pick(home, days, d, slot, skip, random) {
   let best = null; let top = -Infinity;
   for (const r of options(home, slot)) {
     if (skip.includes(r.id)) continue;
-    const score = (meetsGoal(r, slot, home) ? 10 : 0) - all.filter((id) => family(id) === family(r.id)).length * 6
-      - (near.includes(family(r.id)) ? 20 : 0) - (today.includes(lead(r)) ? 3 : 0) + (home.favourites?.includes(r.id) ? 5 : 0) + random() * 2;
+    const score = (meetsGoal(r, slot, home) ? 10 : 0) - all.filter((id) => family(id) === family(r.id)).length * 7
+      - (near.includes(family(r.id)) ? 20 : 0) - (today.includes(lead(r)) ? 3 : 0) + (home.favourites?.includes(r.id) ? 5 : 0) + kitchenScore(r, home) + random() * 2;
     if (score > top) { top = score; best = r.id; }
   }
   return best;
@@ -64,6 +84,21 @@ export function swap(home, days, d, slot, wanted, random = Math.random) {
   }
   const dish = wanted ?? pick(home, days, d, slot, [current.dish], random) ?? current.dish;
   return { ok: true, days: days.map((day, i) => (i === d ? day.map((m) => (m.slot === slot ? { ...m, dish, locked: !!wanted || false } : m)) : day)) };
+}
+
+/**
+ * Every dish that could replace this meal, best first. `matches` use something from the kitchen list;
+ * `others` don't. All of them already pass the home's food rules and time limit.
+ */
+export function swapChoices(home, days, d, slot) {
+  const current = days[d].find((m) => m.slot === slot).dish;
+  const all = options(home, slot).filter((r) => r.id !== current).map((r) => {
+    const onGoal = meetsGoal(r, slot, home);
+    const day = days.findIndex((ms) => ms.some((m) => m.dish && family(m.dish) === family(r.id) && !(ms === days[d] && m.slot === slot)));
+    return { id: r.id, ...kitchenMatch(r, home), onGoal, plannedDay: day < 0 ? null : day,
+      score: kitchenScore(r, home) + (onGoal ? 3 : 0) + (home.favourites?.includes(r.id) ? 2 : 0) - (day < 0 ? 0 : 4) };
+  }).sort((a, b) => b.score - a.score || byId.get(a.id).minutes - byId.get(b.id).minutes);
+  return home.have?.length ? { matches: all.filter((x) => x.uses.length), others: all.filter((x) => !x.uses.length) } : { matches: [], others: all };
 }
 
 export function shopping(home, days) {

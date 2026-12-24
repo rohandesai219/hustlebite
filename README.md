@@ -4,7 +4,9 @@
 
 Plan a week of vegetarian meals that follow your home's food rules, then send your cook the exact quantities on WhatsApp, in English or Hindi.
 
-<p><img src="docs/screens/week.png" width="200" alt="Week plan"> <img src="docs/screens/send.png" width="200" alt="Hindi message for the cook"> <img src="docs/screens/make.png" width="200" alt="Make my own recipe"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
+<p><img src="docs/screens/week.png" width="200" alt="Week plan"> <img src="docs/screens/swap.png" width="200" alt="Swap choices based on the kitchen list"> <img src="docs/screens/send.png" width="200" alt="Hindi message for the cook"> <img src="docs/screens/make.png" width="200" alt="Make my own recipe"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
+
+Pick what's in your kitchen on Home. The plan uses those ingredients first, and Swap lists every dish that fits, showing what it uses and what else it needs.
 
 Also in the app: a weight loss goal with a calorie floor, **Make my own** (a recipe from your ingredients and cooking method, from fixed rules), YouTube search for any channel, and favourites.
 
@@ -13,7 +15,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 27 tests
+npm test         # 31 tests
 npm run audit:catalog
 ```
 
