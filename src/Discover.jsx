@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { byId, ingredients } from './engine/catalog.js';
+import { useMemo, useState } from 'react';
+import { byId, ingredients, recipes, library } from './engine/catalog.js';
 import { check, blockReason } from './engine/rules.js';
 import { amount } from './engine/message.js';
 import { answer, NONVEG } from './engine/ask.js';
@@ -11,9 +11,14 @@ const Heart = ({ on, toggle, name }) => <button className="heart" aria-pressed={
 
 /** "Add to plan" for any dish. The rule check decides, not this menu. */
 function AddTo({ id, ctx, say }) {
-  const r = byId.get(id);
+  const r = byId.get(id); const [ask, setAsk] = useState(null);
   if (!ctx.plan) return null;
-  return <select aria-label={`Add ${r.en} to a day`} value="" onChange={(e) => { const [d, slot] = e.target.value.split('|'); const out = ctx.doSwap(+d, slot, id); say(out.ok ? `${r.en} added to ${ctx.dayName(+d, { weekday: 'long' })} ${slot}.` : `Not added: ${out.reason}.`); }}>
+  const put = (d, slot, opts) => {
+    const out = ctx.doSwap(d, slot, id, opts); setAsk(!out.ok && out.timeOnly ? { d, slot, reason: out.reason } : null);
+    say(out.ok ? `${r.en} added to ${ctx.dayName(d, { weekday: 'long' })} ${slot}.` : out.timeOnly ? '' : `Not added: ${out.reason}.`);
+  };
+  if (ask) return <span className="over" role="alert">It {ask.reason}, which is outside your cooking time. <button onClick={() => put(ask.d, ask.slot, { anyTime: true })}>Add anyway</button><button onClick={() => setAsk(null)}>Cancel</button></span>;
+  return <select aria-label={`Add ${r.en} to a day`} value="" onChange={(e) => { const [d, slot] = e.target.value.split('|'); put(+d, slot); }}>
     <option value="">Add to plan…</option>{ctx.plan.flatMap((_, d) => r.slots.map((slot) => <option key={`${d}${slot}`} value={`${d}|${slot}`}>{ctx.dayName(d, { weekday: 'short' })} {slot}</option>))}</select>;
 }
 
@@ -24,15 +29,21 @@ export default function Discover(ctx) {
     {view === 'ask' && <Ask ctx={ctx} />}{view === 'make' && <Make ctx={ctx} />}{view === 'videos' && <Videos ctx={ctx} />}{view === 'saved' && <Saved ctx={ctx} />}</section>;
 }
 
+const NARROW = [['under 20 minutes', /minute|quick/i], ['without onion or garlic', /onion|garlic|jain/i], ['high protein', /protein/i], ['for breakfast', /breakfast|lunch|dinner/i]];
 function Ask({ ctx }) {
   const { home, setDish, favourites, toggleDish } = ctx;
   const [q, setQ] = useState(''); const [log, setLog] = useState([]); const [busy, setBusy] = useState(false); const [status, say] = useState('');
+  const starters = useMemo(() => {
+    const mine = home.have.filter((id) => !blockReason(id, home.profile)).map((id) => ingredients[id].en.replace(/\s*\(.*\)/, '').toLowerCase());
+    const jain = home.profile.jain ? 'Jain ' : '';
+    return { kitchen: mine.length > 0, list: [...(mine.length > 1 ? [`${mine[0]} and ${mine[1]}`] : []), ...mine.slice(0, 3).map((m, i) => `${m} ${['for dinner', 'in 20 minutes', 'for breakfast'][i]}`), `${jain}South Indian breakfast`, `${jain}Gujarati dinner`, 'One pot comfort food', 'High protein dinner', 'Tiffin for school kids', 'Soup for a rainy day'].slice(0, 7) };
+  }, [home]);
   const send = async (question) => {
     if (!question.trim() || busy) return;
     setBusy(true); setQ(''); say('');
     let a;
     try {
-      const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, home: { people: home.people, profile: home.profile } }), signal: AbortSignal.timeout(25000) });
+      const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, home: { people: home.people, profile: home.profile, have: home.have } }), signal: AbortSignal.timeout(25000) });
       if (!r.ok) throw new Error(); a = await r.json(); if (!a.cards) throw new Error();
     } catch { a = answer(question, home); }
     // The browser checks every card again, so a wrong server answer still cannot reach the plan.
@@ -42,17 +53,19 @@ function Ask({ ctx }) {
   const vote = (id, v) => setLog((l) => l.map((x) => (x.id === id ? { ...x, vote: v } : x)));
   const report = (x) => `HustleBite report\nQuestion: ${x.question}\nAnswer type: ${x.type} (${x.route ?? 'no search'})\nRecords: ${x.cards.map((c) => c.id).join(', ') || 'none'}\nProblem: ${x.vote}`;
   return (
-    <><h1>Ask HustleBite</h1><p className="lead">Finds dishes in our 63 recipes. It never changes your food rules.</p>
+    <><h1>Ask HustleBite</h1><p className="lead">Search {(Math.floor((recipes.filter((r) => !r.mine).length + library.length) / 100) * 100).toLocaleString('en-IN')}+ veg recipes by dish, ingredient, region or craving. It never changes your food rules.</p>
       <form onSubmit={(e) => { e.preventDefault(); send(q); }}><input aria-label="Your question" value={q} maxLength={200} onChange={(e) => setQ(e.target.value)} placeholder="Paneer in 20 minutes, no onion" /><button className="main" disabled={busy}>{busy ? 'Looking…' : 'Ask'}</button></form>
-      {!log.length && <div className="pills">{['Quick paneer dinner without garlic for five', 'dhal with spinach', 'Can I use tofu instead of paneer?'].map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}</div>}
+      {!log.length && <><p className="hint">{starters.kitchen ? 'Ideas from your kitchen and home rules' : 'Try one of these'}</p><div className="pills">{starters.list.map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}</div></>}
       <p className="hint" role="status">{status}</p>
       {log.map((x) => <article key={x.id}><p className="q">{x.question}</p><p>{x.text}</p>
         {x.cards.map((c) => { const r = byId.get(c.id);
           return <div className="card" key={c.id}><b>{r.en}</b><span>{r.minutes} min · for {c.people}{r.ahead && ` · ${r.ahead.en.toLowerCase()}`}</span>
             <span>{c.items.filter((i) => i.g / c.people >= 25).slice(0, 4).map((i) => `${ingredients[i.id].en} ${amount(i.id, i.g)}`).join(', ')}</span>
             {c.leftOut.length > 0 && <span>Skips {c.leftOut.map((i) => ingredients[i].en.toLowerCase()).join(', ')}</span>}
-            <small>Source: <a href={watch(r.videos[0].id)} target="_blank" rel="noreferrer">{r.videos[0].channel}</a> · record {c.id} · link checked 23 Dec 2026</small>
+            {r.library ? <small>{r.cuisine === 'Everyday' ? '' : `${r.cuisine} · `}HustleBite library, not kitchen-tested yet · record {c.id}
+              {' · '}<a href={outside(`${r.en} recipe`)} target="_blank" rel="noreferrer">find a video</a></small> : <small>Source: <a href={watch(r.videos[0].id)} target="_blank" rel="noreferrer">{r.videos[0].channel}</a> · record {c.id} · link checked 23 Dec 2026</small>}
             <div><button onClick={() => setDish({ id: c.id, limits: x.limits, people: c.people })}>See recipe</button><AddTo id={c.id} ctx={ctx} say={say} /><Heart on={favourites.includes(c.id)} toggle={() => toggleDish(c.id)} name={r.en} /></div></div>; })}
+        {x.type === 'match' && <div className="refine"><span className="hint">Narrow it down</span><div className="pills small">{NARROW.filter(([, had]) => !had.test(x.question)).map(([t]) => t).map((t) => <button key={t} disabled={busy} onClick={() => send(`${x.question} ${t}`)}>{t}</button>)}</div></div>}
         {x.type === 'none' && <p><a href={outside(`veg ${x.question} recipe`)} target="_blank" rel="noreferrer">Search YouTube for “{x.question}”</a></p>}
         {x.vote ? (x.vote === 'helpful' ? <p className="hint">Noted on this screen only. Thanks.</p> : <p className="hint">Nothing is sent by itself. <a href={`https://wa.me/?text=${encodeURIComponent(report(x))}`} target="_blank" rel="noreferrer">Share a report</a> with whoever gave you this link.</p>)
           : <div className="votes">Did this help? <button onClick={() => vote(x.id, 'helpful')}>Yes</button>{['Wrong ingredient', 'Wrong amount', 'Not what I asked'].map((v) => <button key={v} onClick={() => vote(x.id, v)}>{v}</button>)}</div>}

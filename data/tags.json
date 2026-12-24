@@ -1,0 +1,317 @@
+{
+ "moong-chilla": {
+  "kind": "chilla",
+  "cuisine": "North Indian",
+  "tags": "pancake high protein tiffin"
+ },
+ "besan-chilla": {
+  "kind": "chilla",
+  "cuisine": "North Indian",
+  "tags": "pancake tiffin"
+ },
+ "poha": {
+  "kind": "poha",
+  "cuisine": "Maharashtrian",
+  "tags": "light tiffin"
+ },
+ "dalia": {
+  "kind": "khichdi",
+  "cuisine": "Everyday",
+  "tags": "one pot wholegrain comfort"
+ },
+ "masala-oats": {
+  "kind": "upma",
+  "cuisine": "Everyday",
+  "tags": "light warm quick"
+ },
+ "sprouts-chaat": {
+  "kind": "salad",
+  "cuisine": "North Indian",
+  "tags": "light tangy fresh high protein snack"
+ },
+ "ragi-dosa": {
+  "kind": "dosa",
+  "cuisine": "South Indian",
+  "tags": "crisp crepe lacy thin"
+ },
+ "methi-thepla": {
+  "kind": "roti",
+  "cuisine": "Gujarati",
+  "tags": "flatbread tiffin travel"
+ },
+ "paneer-paratha": {
+  "kind": "paratha",
+  "cuisine": "Punjabi",
+  "tags": "stuffed bread tiffin high protein"
+ },
+ "veg-upma": {
+  "kind": "upma",
+  "cuisine": "South Indian",
+  "tags": "light warm"
+ },
+ "pesarattu": {
+  "kind": "dosa",
+  "cuisine": "South Indian",
+  "tags": "crisp crepe thin high protein"
+ },
+ "moong-idli": {
+  "kind": "idli",
+  "cuisine": "South Indian",
+  "tags": "steamed soft light oil free tiffin"
+ },
+ "palak-paneer": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "curry creamy greens high protein guests"
+ },
+ "dal-tadka": {
+  "kind": "dal",
+  "cuisine": "North Indian",
+  "tags": "lentil comfort warm"
+ },
+ "rajma": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "beans curry comfort"
+ },
+ "chole": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "beans curry spicy"
+ },
+ "soya-curry": {
+  "kind": "gravy",
+  "cuisine": "North Indian",
+  "tags": "curry high protein mince"
+ },
+ "paneer-bhurji": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "scrambled quick high protein"
+ },
+ "dal-palak": {
+  "kind": "dal",
+  "cuisine": "North Indian",
+  "tags": "lentil greens comfort"
+ },
+ "lauki-chana": {
+  "kind": "dal",
+  "cuisine": "North Indian",
+  "tags": "lentil comfort"
+ },
+ "moong-khichdi": {
+  "kind": "khichdi",
+  "cuisine": "Everyday",
+  "tags": "one pot comfort soft light warm"
+ },
+ "soya-pulao": {
+  "kind": "pulao",
+  "cuisine": "North Indian",
+  "tags": "one pot rice high protein"
+ },
+ "matar-paneer": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "curry high protein guests"
+ },
+ "kadhi": {
+  "kind": "kadhi",
+  "cuisine": "North Indian",
+  "tags": "yoghurt tangy creamy curry"
+ },
+ "sambar": {
+  "kind": "sambar",
+  "cuisine": "South Indian",
+  "tags": "tangy lentil soup"
+ },
+ "kala-chana": {
+  "kind": "gravy",
+  "cuisine": "North Indian",
+  "tags": "beans curry"
+ },
+ "lobia": {
+  "kind": "gravy",
+  "cuisine": "North Indian",
+  "tags": "beans curry"
+ },
+ "matar-mushroom": {
+  "kind": "gravy",
+  "cuisine": "North Indian",
+  "tags": "curry"
+ },
+ "baingan-bharta": {
+  "kind": "sabzi",
+  "cuisine": "Punjabi",
+  "tags": "smoky roasted mash"
+ },
+ "paneer-tikka": {
+  "kind": "bites",
+  "cuisine": "Punjabi",
+  "tags": "starter snack party"
+ },
+ "paneer-sandwich": {
+  "kind": "sandwich",
+  "cuisine": "Everyday",
+  "tags": "tiffin lunchbox kids school"
+ },
+ "oats-chilla": {
+  "kind": "chilla",
+  "cuisine": "Everyday",
+  "tags": "pancake tiffin"
+ },
+ "soya-bhurji": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "scrambled mince high protein"
+ },
+ "paneer-capsicum": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "dry quick high protein"
+ },
+ "sprouts-sabzi": {
+  "kind": "sabzi",
+  "cuisine": "Maharashtrian",
+  "tags": "dry high protein"
+ },
+ "curd-rice": {
+  "kind": "rice",
+  "cuisine": "South Indian",
+  "tags": "light cooling cool yoghurt"
+ },
+ "greens-bhurji": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "scrambled greens"
+ },
+ "palak-corn": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "greens creamy"
+ },
+ "kathi-roll": {
+  "kind": "wrap",
+  "cuisine": "Bengali",
+  "tags": "roll tiffin office street"
+ },
+ "airfryer-tikka": {
+  "kind": "bites",
+  "cuisine": "Punjabi",
+  "tags": "crispy starter snack party"
+ },
+ "j-poha": {
+  "kind": "poha",
+  "cuisine": "Maharashtrian",
+  "tags": "light tiffin"
+ },
+ "j-chilla": {
+  "kind": "chilla",
+  "cuisine": "North Indian",
+  "tags": "pancake tiffin"
+ },
+ "j-upma": {
+  "kind": "upma",
+  "cuisine": "South Indian",
+  "tags": "light warm"
+ },
+ "j-thepla": {
+  "kind": "roti",
+  "cuisine": "Gujarati",
+  "tags": "flatbread tiffin travel"
+ },
+ "j-moong-chilla": {
+  "kind": "chilla",
+  "cuisine": "North Indian",
+  "tags": "pancake high protein tiffin"
+ },
+ "j-paneer-bhurji": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "scrambled quick high protein"
+ },
+ "j-matar-paneer": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "curry high protein guests"
+ },
+ "j-palak-paneer": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "curry creamy greens high protein guests"
+ },
+ "j-paneer-capsicum": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "dry quick high protein"
+ },
+ "j-paneer-tikka": {
+  "kind": "bites",
+  "cuisine": "Punjabi",
+  "tags": "starter snack party"
+ },
+ "j-dal-tadka": {
+  "kind": "dal",
+  "cuisine": "North Indian",
+  "tags": "lentil comfort warm"
+ },
+ "j-soya": {
+  "kind": "gravy",
+  "cuisine": "North Indian",
+  "tags": "curry high protein mince"
+ },
+ "j-dal-palak": {
+  "kind": "dal",
+  "cuisine": "North Indian",
+  "tags": "lentil greens comfort"
+ },
+ "j-khichdi": {
+  "kind": "khichdi",
+  "cuisine": "Everyday",
+  "tags": "one pot comfort soft light warm"
+ },
+ "j-rajma": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "beans curry comfort"
+ },
+ "j-chole": {
+  "kind": "gravy",
+  "cuisine": "Punjabi",
+  "tags": "beans curry spicy"
+ },
+ "j-lauki-chana": {
+  "kind": "dal",
+  "cuisine": "North Indian",
+  "tags": "lentil comfort"
+ },
+ "j-khaman": {
+  "kind": "dhokla",
+  "cuisine": "Gujarati",
+  "tags": "steamed snack soft light"
+ },
+ "j-corn-capsicum": {
+  "kind": "gravy",
+  "cuisine": "North Indian",
+  "tags": "curry creamy"
+ },
+ "j-raw-banana": {
+  "kind": "sabzi",
+  "cuisine": "Gujarati",
+  "tags": "dry"
+ },
+ "j-bhindi": {
+  "kind": "sabzi",
+  "cuisine": "North Indian",
+  "tags": "dry"
+ },
+ "j-pulao": {
+  "kind": "pulao",
+  "cuisine": "North Indian",
+  "tags": "one pot rice"
+ },
+ "j-bhaji": {
+  "kind": "gravy",
+  "cuisine": "Maharashtrian",
+  "tags": "street food mash spicy"
+ }
+}

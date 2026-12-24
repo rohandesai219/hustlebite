@@ -1384,7 +1384,8 @@
   },
   "groups": [],
   "aliases": [
-   "shakarkand"
+   "shakarkand",
+    "sweetpotato(es)?"
   ]
  },
  "rawbanana": {
@@ -1606,6 +1607,248 @@
   "aliases": [
    "gur",
    "gud"
+  ]
+ },
+ "karela": {
+  "en": "Bitter gourd (karela)",
+  "hi": "करेला",
+  "gu": "કારેલા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 21,
+   "protein": 1.6,
+   "carbs": 4,
+   "fat": 0.2,
+   "fibre": 3.5
+  },
+  "groups": [],
+  "aliases": [
+   "karela",
+   "bitter ?melon"
+  ]
+ },
+ "turai": {
+  "en": "Ridge gourd (turai)",
+  "hi": "तुरई",
+  "gu": "તુરિયા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 18,
+   "protein": 0.9,
+   "carbs": 3.8,
+   "fat": 0.1,
+   "fibre": 1.8
+  },
+  "groups": [],
+  "aliases": [
+   "turai",
+   "tori",
+   "turiya",
+   "ridge gourd"
+  ]
+ },
+ "parwal": {
+  "en": "Pointed gourd (parwal)",
+  "hi": "परवल",
+  "gu": "પરવળ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 24,
+   "protein": 1.6,
+   "carbs": 4,
+   "fat": 0.3,
+   "fibre": 2.6
+  },
+  "groups": [],
+  "aliases": [
+   "parwal",
+   "parval",
+   "potol"
+  ]
+ },
+ "tindora": {
+  "en": "Ivy gourd (tindora)",
+  "hi": "कुंदरू",
+  "gu": "ટીંડોળા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 21,
+   "protein": 1.4,
+   "carbs": 3.6,
+   "fat": 0.2,
+   "fibre": 2.4
+  },
+  "groups": [],
+  "aliases": [
+   "tindora",
+   "kundru",
+   "kovakkai",
+   "tondli"
+  ]
+ },
+ "gawar": {
+  "en": "Cluster beans (gawar)",
+  "hi": "ग्वार फली",
+  "gu": "ગુવાર",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 40,
+   "protein": 3.5,
+   "carbs": 7,
+   "fat": 0.4,
+   "fibre": 5
+  },
+  "groups": [],
+  "aliases": [
+   "gawar",
+   "guar",
+   "gavar"
+  ]
+ },
+ "arbi": {
+  "en": "Colocasia (arbi)",
+  "hi": "अरबी",
+  "gu": "અળવી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 97,
+   "protein": 1.8,
+   "carbs": 22,
+   "fat": 0.1,
+   "fibre": 3.3
+  },
+  "groups": [],
+  "aliases": [
+   "arbi",
+   "arvi",
+   "taro"
+  ],
+  "pieceGrams": 50
+ },
+ "suran": {
+  "en": "Yam (suran)",
+  "hi": "सूरन",
+  "gu": "સૂરણ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 90,
+   "protein": 2,
+   "carbs": 20,
+   "fat": 0.2,
+   "fibre": 3.5
+  },
+  "groups": [],
+  "aliases": [
+   "suran",
+   "jimikand",
+   "elephant yam",
+   "yam"
+  ]
+ },
+ "rawpapaya": {
+  "en": "Raw papaya",
+  "hi": "कच्चा पपीता",
+  "gu": "કાચું પપૈયું",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 28,
+   "protein": 0.7,
+   "carbs": 6,
+   "fat": 0.2,
+   "fibre": 2
+  },
+  "groups": [],
+  "aliases": [
+   "raw papaya",
+   "kaccha papita"
+  ]
+ },
+ "rawmango": {
+  "en": "Raw mango",
+  "hi": "कच्चा आम",
+  "gu": "કાચી કેરી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 50,
+   "protein": 0.7,
+   "carbs": 11,
+   "fat": 0.3,
+   "fibre": 2.4
+  },
+  "groups": [],
+  "aliases": [
+   "raw mango",
+   "kaccha aam",
+   "kairi",
+   "green mango"
+  ]
+ },
+ "chaulai": {
+  "en": "Amaranth leaves (chaulai)",
+  "hi": "चौलाई",
+  "gu": "તાંદળજો",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 30,
+   "protein": 3.2,
+   "carbs": 4.5,
+   "fat": 0.4,
+   "fibre": 4
+  },
+  "groups": [],
+  "aliases": [
+   "chaulai",
+   "amaranth",
+   "thotakura",
+   "tandalja"
+  ]
+ },
+ "sarson": {
+  "en": "Mustard greens (sarson)",
+  "hi": "सरसों का साग",
+  "gu": "સરસવની ભાજી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 32,
+   "protein": 3.2,
+   "carbs": 4,
+   "fat": 0.5,
+   "fibre": 3.4
+  },
+  "groups": [],
+  "aliases": [
+   "sarson( ka saag)?",
+   "mustard greens"
+  ]
+ },
+ "kuttu": {
+  "en": "Buckwheat flour (kuttu)",
+  "hi": "कुट्टू का आटा",
+  "gu": "કુટ્ટુનો લોટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 335,
+   "protein": 12,
+   "carbs": 70,
+   "fat": 3,
+   "fibre": 10
+  },
+  "groups": [],
+  "aliases": [
+   "kuttu",
+   "buckwheat"
   ]
  }
 }

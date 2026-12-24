@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { byId, ingredients, spices, setOwnRecipes } from './engine/catalog.js';
 import { check, nutrition, blockReason, DEFAULT_PROFILE } from './engine/rules.js';
-import { makePlan, swap, shopping, coverage, dailyCalories, options, swapChoices, kitchenMatch, GOALS } from './engine/planner.js';
+import { makePlan, swap, mealCheck, shopping, coverage, dailyCalories, options, swapChoices, kitchenMatch, GOALS } from './engine/planner.js';
 import { cookMessage, amount, spoons, sideText } from './engine/message.js';
 import Discover from './Discover.jsx';
 
@@ -37,16 +37,15 @@ export default function App() {
     setNote(dropped.map((d) => `${byId.get(d.dish).en} was unlocked and replaced: ${d.reason}.`).join(' '));
     setTab('week');
   };
-  const doSwap = (d, slot, wanted) => {
-    const out = swap(home, plan, d, slot, wanted);
+  const doSwap = (d, slot, wanted, opts) => {
+    const out = swap(home, plan, d, slot, wanted, opts);
     if (out.ok) update({ plan: out.days, ticked: [] });
-    setNote(out.ok ? '' : `Not added: ${out.reason}.`);
     return out;
   };
   const setHome = (patch) => { // a rule change re-checks the saved plan straight away
     const next = { ...home, ...patch, profile: { ...home.profile, ...patch.profile } };
     next.profile.lighter = next.goal === 'weightLoss'; // smaller roti and rice portions
-    update({ home: next, ...(plan && { plan: plan.map((day) => day.map((m) => (m.dish && !check(byId.get(m.dish), next.profile).ok ? { ...m, dish: null, locked: false } : m))) }) });
+    update({ home: next, ...(plan && { plan: plan.map((day) => day.map((m) => (m.dish && !mealCheck(m, next).ok ? { ...m, dish: null, locked: false } : m))) }) });
   };
   const clear = () => { try { localStorage.removeItem(KEY); } catch { /* nothing stored */ } setOwnRecipes([]); setState(FRESH); setTab('home'); setNote('Your plan, food rules, kitchen list and favourites were cleared from this browser.'); };
 
@@ -162,12 +161,12 @@ function Week({ home, plan, start, doSwap, setSwapping, update, setDish, setTab,
       {plan.map((day, d) => (
         <div className="day" key={d}><h2>{dayName(start, d)}</h2>
           {day.map((m) => {
-            const r = m.dish && byId.get(m.dish); const s = r && check(r, home.profile);
+            const r = m.dish && byId.get(m.dish); const s = r && mealCheck(m, home);
             if (!s?.ok) return <div className="meal" key={m.slot}><div><small>{cap(m.slot)}</small><b>Nothing fits your rules and time</b></div><button onClick={() => setSwapping({ d, slot: m.slot })}>Choose</button></div>;
             const uses = kitchenMatch(r, home).uses;
             const n = nutrition(s); const ok = GOALS[home.goal].test(n, m.slot === 'breakfast');
             return <div className="meal" key={m.slot}>
-              <button className="open" onClick={() => setDish({ id: m.dish })}><small>{cap(m.slot)}</small><b>{r.en}</b><span>{r.minutes} min · about {Math.round(n.kcal)} kcal · {Math.round(n.protein)} g protein{!ok && <em> · misses goal</em>}</span>{uses.length > 0 && <span className="have">Uses your {words(uses)}</span>}</button>
+              <button className="open" onClick={() => setDish({ id: m.dish })}><small>{cap(m.slot)}</small><b>{r.en}</b><span>{r.minutes} min · about {Math.round(n.kcal)} kcal · {Math.round(n.protein)} g protein{m.anyTime && r.ahead ? ` · ${r.ahead.en.toLowerCase()}` : ''}{!ok && <em> · misses goal</em>}</span>{uses.length > 0 && <span className="have">Uses your {words(uses)}</span>}</button>
               <button aria-label={`Swap ${r.en}`} onClick={() => setSwapping({ d, slot: m.slot })} disabled={options(home, m.slot).length < 2}>Swap</button>
               <button aria-pressed={!!m.locked} onClick={() => lock(d, m.slot)}>{m.locked ? 'Locked' : 'Lock'}</button></div>;
           })}</div>))}
@@ -194,7 +193,7 @@ function Dish({ id, limits, people, home, saved, toggle, close }) {
       {s.sides.length > 0 && <p>With {s.sides.map((x) => sideText(x, n, 'en', s.saladJain)).join(', ')}</p>}
       <h2>Steps</h2><ol>{r.steps.map((t) => <li key={t}>{t}</li>)}</ol>
       <h2>Video</h2><p>{r.videos.map((v) => <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.channel}</a>)}{!r.videos.length && <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`veg ${r.en} recipe`)}`} target="_blank" rel="noreferrer">Search YouTube for {r.en.toLowerCase()}</a>}</p>
-      <p className="hint">{r.mine ? 'You made this one from fixed cooking rules. It hasn’t been kitchen-tested.' : `The chef may use ingredients your home avoids. Follow the list above. Record ${r.id}, links checked 23 Dec 2026.`}</p>
+      <p className="hint">{r.library ? `From the HustleBite library, written in our own words. It hasn’t been kitchen-tested yet, so taste and adjust. Record ${r.id}.` : r.mine ? 'You made this one from fixed cooking rules. It hasn’t been kitchen-tested.' : `The chef may use ingredients your home avoids. Follow the list above. Record ${r.id}, links checked 23 Dec 2026.`}</p>
     </div></div>
   );
 }

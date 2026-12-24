@@ -1,6 +1,9 @@
 import { recipes, byId, ingredients } from './catalog.js';
 import { check, nutrition, plate } from './rules.js';
 
+/** Re-checks a planned meal. `anyTime` marks one the person added knowing it runs over their time limit; food rules still apply. */
+export const mealCheck = (m, home) => check(byId.get(m.dish), home.profile, { ignoreTime: !!m.anyTime });
+
 export const SLOTS = ['breakfast', 'lunch', 'dinner'];
 export const GOALS = {
   balanced: { name: 'Balanced', rule: '45 to 65% of calories from carbs, 12% or more from protein, 35% or less from fat',
@@ -17,8 +20,8 @@ export const GOALS = {
 const family = (id) => id.replace(/^j-/, '');
 const lead = (r) => [...r.items].sort((a, b) => ingredients[b.id].per100.protein * b.g - ingredients[a.id].per100.protein * a.g)[0].id;
 
-export function meetsGoal(recipe, slot, home) {
-  const s = check(recipe, home.profile);
+export function meetsGoal(recipe, slot, home, anyTime = false) {
+  const s = check(recipe, home.profile, { ignoreTime: anyTime });
   return s.ok && GOALS[home.goal].test(nutrition(s), slot === 'breakfast');
 }
 
@@ -64,7 +67,7 @@ export function makePlan(home, previous, random = Math.random) {
   const days = Array.from({ length: home.days }, (_, d) => SLOTS.map((slot) => {
     const old = previous?.[d]?.find((m) => m.slot === slot);
     if (old?.locked && old.dish) {
-      const verdict = check(byId.get(old.dish), home.profile);
+      const verdict = mealCheck(old, home);
       if (verdict.ok) return { ...old };
       dropped.push({ dish: old.dish, reason: verdict.reason });
     }
@@ -75,15 +78,16 @@ export function makePlan(home, previous, random = Math.random) {
 }
 
 /** Swaps one meal. A dish the home may not eat is refused, whoever asks for it. */
-export function swap(home, days, d, slot, wanted, random = Math.random) {
+export function swap(home, days, d, slot, wanted, { anyTime = false, random = Math.random } = {}) {
   const current = days[d].find((m) => m.slot === slot);
   if (wanted) {
     const recipe = byId.get(wanted);
-    const verdict = recipe ? check(recipe, home.profile) : { ok: false, reason: 'not in the catalog' };
-    if (!verdict.ok) return { days, ok: false, reason: verdict.reason };
+    const verdict = recipe ? check(recipe, home.profile, { ignoreTime: anyTime }) : { ok: false, reason: 'not in the catalog' };
+    // `timeOnly` tells the screen it may offer "Add anyway". A food rule never gets that offer.
+    if (!verdict.ok) return { days, ok: false, reason: verdict.reason, timeOnly: !!recipe && check(recipe, home.profile, { ignoreTime: true }).ok };
   }
   const dish = wanted ?? pick(home, days, d, slot, [current.dish], random) ?? current.dish;
-  return { ok: true, days: days.map((day, i) => (i === d ? day.map((m) => (m.slot === slot ? { ...m, dish, locked: !!wanted || false } : m)) : day)) };
+  return { ok: true, days: days.map((day, i) => (i === d ? day.map((m) => (m.slot === slot ? { slot, dish, locked: !!wanted, ...(anyTime && { anyTime }) } : m)) : day)) };
 }
 
 /**
@@ -104,7 +108,7 @@ export function swapChoices(home, days, d, slot) {
 export function shopping(home, days) {
   const sum = new Map();
   for (const m of days.flat()) {
-    const s = m.dish && check(byId.get(m.dish), home.profile);
+    const s = m.dish && mealCheck(m, home);
     if (s?.ok) for (const { id, g } of plate(s)) sum.set(id, (sum.get(id) ?? 0) + g * home.people);
   }
   const aisles = new Map();
@@ -118,12 +122,12 @@ export function shopping(home, days) {
 /** Average planned calories per person per day, for days where every meal is filled. */
 export function dailyCalories(home, days) {
   const full = days.filter((d) => d.every((m) => m.dish));
-  const sum = full.flat().reduce((t, m) => { const s = check(byId.get(m.dish), home.profile); return t + (s.ok ? nutrition(s).kcal : 0); }, 0);
+  const sum = full.flat().reduce((t, m) => { const s = mealCheck(m, home); return t + (s.ok ? nutrition(s).kcal : 0); }, 0);
   return full.length ? Math.round(sum / full.length / 50) * 50 : 0;
 }
 
 /** How many slots in this plan meet the chosen goal. Shown as it is, never rounded up by relaxing a rule. */
 export function coverage(home, days) {
   const meals = days.flat();
-  return { filled: meals.filter((m) => m.dish).length, onGoal: meals.filter((m) => m.dish && meetsGoal(byId.get(m.dish), m.slot, home)).length, total: meals.length };
+  return { filled: meals.filter((m) => m.dish).length, onGoal: meals.filter((m) => m.dish && meetsGoal(byId.get(m.dish), m.slot, home, m.anyTime)).length, total: meals.length };
 }

@@ -43,7 +43,7 @@ export function cookMessage(home, day, date, lang = 'en') {
   const labels = new Set(); let missing = 0;
   for (const m of day) {
     const r = m.dish && byId.get(m.dish);
-    const s = r && check(r, home.profile);
+    const s = r && check(r, home.profile, { ignoreTime: !!m.anyTime });
     if (!s?.ok) { missing++; out.push('', hi ? `${SLOT[m.slot][1]}: तय नहीं है` : `${SLOT[m.slot][0]}: not decided yet`); continue; }
     s.labelCheck.forEach((id) => labels.add(id));
     out.push('', `${SLOT[m.slot][+hi]}: *${hi ? r.hi : r.en}* (${r.minutes} ${hi ? 'मिनट' : 'min'})`);

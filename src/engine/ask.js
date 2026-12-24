@@ -1,6 +1,6 @@
 import { byId, ingredients } from './catalog.js';
 import { check, DEFAULT_PROFILE, blockReason } from './rules.js';
-import { aliasRank, parse, narrow, recognised } from './search.js';
+import { aliasRank, parse, narrow, recognised, vary } from './search.js';
 
 export const NONVEG = /\b(chicken|murgh|mutton|eggs?|anda|omelet(te)?s?|fish|machh?li|prawns?|crab|lamb|beef|pork|bacon|ham|meat|gosht|ke{1,2}ma|tuna|salmon)\b|चिकन|मटन|अंडा|अंडे|मछली/i;
 const MEDICAL = /\b(cure|diabet\w*|insulin|medicines?|medication|thyroid|cholesterol|blood pressure|pregnan\w*|disease|crash diet|\d{3,4}\s*(k?cal|calories?)|lose \d+)\b|मधुमेह|दवा/i;
@@ -29,24 +29,24 @@ export function gate(question) {
 export const refusal = (kind) => ({ type: kind === 'unverified' ? 'unverified' : kind === 'weight' ? 'info' : 'refuse', kind, text: TEXT[kind], cards: [] });
 
 /**
- * Steps 2 to 4: rank, drop everything the home may not eat, keep three.
+ * Steps 2 to 4: rank, drop everything the home may not eat, keep up to six that differ.
  * `vector` is an optional ranked list, used only when alias search does not recognise the question.
  */
-export function retrieve(question, profile = DEFAULT_PROFILE, vector = null) {
+export function retrieve(question, profile = DEFAULT_PROFILE, vector = null, have = []) {
   const asked = parse(question);
   const limits = narrow(profile, asked);
   const known = recognised(question);
-  const ranked = known ? aliasRank(question) : (vector ?? aliasRank(question)).slice(0, 10);
+  const ranked = known ? aliasRank(question, have) : (vector ?? []).slice(0, 25);
   const best = ranked[0]?.score ?? 0;
-  const near = known ? ranked.filter((x) => x.score >= best * 0.5) : ranked;
+  const near = known ? ranked.filter((x) => x.score >= best * 0.75) : ranked;
   const passed = near.filter((x) => (!asked.slot || byId.get(x.id).slots.includes(asked.slot)) && check(byId.get(x.id), limits).ok);
-  return { asked, limits, route: known ? 'alias' : vector ? 'vector' : 'none', near, ids: passed.slice(0, 3).map((x) => x.id) };
+  return { asked, limits, route: known ? 'alias' : vector ? 'vector' : 'none', near, ids: known ? vary(passed, byId) : passed.slice(0, 6).map((x) => x.id), total: known ? passed.length : null };
 }
 
 export function card(id, limits, people) {
   const r = byId.get(id);
   const s = check(r, limits);
-  return { id, name: r.en, hi: r.hi, minutes: r.minutes, ahead: r.ahead?.en ?? null, people, items: s.items.map((i) => ({ id: i.id, g: i.g * people })), leftOut: s.leftOut, labelCheck: s.labelCheck, source: r.videos[0] };
+  return { id, name: r.en, hi: r.hi, minutes: r.minutes, ahead: r.ahead?.en ?? null, people, items: s.items.map((i) => ({ id: i.id, g: i.g * people })), leftOut: s.leftOut, labelCheck: s.labelCheck, source: r.videos[0] ?? null, library: !!r.library, cuisine: r.cuisine };
 }
 
 /** Full answer without any model. The API uses the same function and only lets a model reword the text. */
@@ -55,14 +55,14 @@ export function answer(question, home, vector = null) {
   if (!q) return { type: 'clarify', text: 'Type a dish, an ingredient or a craving.', cards: [] };
   const stop = gate(q);
   if (stop) return refusal(stop);
-  const { asked, limits, route, ids, near } = retrieve(q, home.profile, vector);
+  const { asked, limits, route, ids, near, total } = retrieve(q, home.profile, vector, home.have);
   const people = asked.people ?? home.people;
   // An ingredient the home may not eat is named first, before any loosely matching dish.
   const blocked = asked.wants.find((id) => blockReason(id, home.profile));
   if (blocked) return { type: 'blocked', route, cards: [], text: `${ingredients[blocked].en} is off the menu in your home (${blockReason(blocked, home.profile)}), so I haven’t suggested it.` };
   if (ids.length) {
-    return { type: 'match', route, limits, cards: ids.map((id) => card(id, limits, people)),
-      text: route === 'vector' ? 'I didn’t recognise a dish or ingredient there, so these are my closest guesses. Each one follows your food rules.' : `${ids.length === 1 ? 'This dish matches' : 'These match'} and ${ids.length === 1 ? 'follows' : 'follow'} your food rules.` };
+    return { type: 'match', route, limits, total, cards: ids.map((id) => card(id, limits, people)),
+      text: route === 'vector' ? 'I didn’t recognise a dish or ingredient there, so these are my closest guesses. Each one follows your food rules.' : ids.length === 1 ? 'This dish matches and follows your food rules.' : `${total > ids.length ? `${total} dishes fit. Here are ${ids.length} different ones.` : 'These match.'} They all follow your food rules.` };
   }
   const why = near[0] && check(byId.get(near[0].id), limits);
   return { type: 'none', route, cards: [], text: near.length ? `Nothing fits everything you asked for. The closest dish is ${byId.get(near[0].id).en}${why.ok ? ', but it is for another meal' : ` (${why.reason})`}. Would more time help? I won’t relax a food rule.` : 'I don’t have a verified dish for that. Try an ingredient, such as paneer or moong dal.' };

@@ -108,6 +108,11 @@
     8,
     11,
     11
+   ],
+   "weightLoss": [
+    7,
+    7,
+    7
    ]
   },
   "noOnionGarlic": {
@@ -130,6 +135,11 @@
     7,
     9,
     9
+   ],
+   "weightLoss": [
+    7,
+    7,
+    7
    ]
   },
   "jain": {
@@ -152,11 +162,16 @@
     4,
     6,
     6
+   ],
+   "weightLoss": [
+    3,
+    3,
+    3
    ]
   }
  },
  "chunkTokensApprox": {
-  "max": 164,
-  "total": 7651
+  "max": 174,
+  "total": 8290
  }
 }

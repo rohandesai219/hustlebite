@@ -15,7 +15,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 31 tests
+npm test         # 39 tests
 npm run audit:catalog
 ```
 
@@ -36,26 +36,34 @@ To switch on YouTube search inside the app, add `YOUTUBE_API_KEY` (YouTube Data 
 | Food rules | `src/engine/rules.js` | No. Plan, swap, lock, search, shopping and the message all call it |
 | Week plan and shopping | `src/engine/planner.js` | No |
 | Cook message | `src/engine/message.js` | No |
-| Dish search | `src/engine/search.js` | Alias search first |
+| Dish search | `src/engine/search.js` | No. Vectors are a fallback in `api/ask.js` |
+| Recipe library | `src/engine/library.js` | No |
 | Ask | `api/ask.js` | Vectors only when alias search recognises nothing; a model may write the reply |
 | Make my own | `src/engine/make.js` | No. Fixed cooking rules, then the same food-rule check |
 | YouTube search | `api/youtube.js` | No |
 | Reply check | `src/engine/guard.js` | No. Rejects links, numbers and ingredients that are not in the records |
 
+## The recipes
+
+Ask searches 1,133 vegetarian dishes:
+
+- **63 catalog dishes**, each with a YouTube video whose link was checked. The weekly plan and swaps use these, plus recipes you make yourself.
+- **1,070 library dishes** in `src/engine/library.js`, written in our own words from home-cooking methods (poriyal, khichdi, thepla and so on), each with a hand-picked list of ingredients. They have no checked video and **have not been kitchen-tested**. The app says so on each one.
+
 ## What has been tested, and what has not
 
-`npm run eval` compares search methods on 40 labelled questions. Results are in `docs/eval-results.json`.
+`npm run eval` checks search on 60 questions across all 1,133 dishes. The score is precision@5: how many of the first five dishes fit the question.
 
-| Recall@5 | All 40 | Vague questions (14) |
+| Precision@5 | 40 questions, first run | 20 new questions, after fixing the bugs the first run found |
 |---|---|---|
-| Alias search | 71.3% | 21.4% |
-| Vector search (all-MiniLM-L6-v2) | 57.2% | 37.1% |
-| Alias first, vectors if nothing is recognised | 74.3% | 30.0% |
+| Dish-name words only | 40.5% | 16% |
+| Alias search (names, ingredients in three languages, region, dish type) | 72% | 75% |
+| Vector search (all-MiniLM-L6-v2) | 63.5% | 43% |
 
-- The third row was designed after seeing the first two, on the same questions. It needs a fresh question set.
-- The OpenAI path has only been tested with a stand-in, never with a live key.
-- YouTube search has only been tested with a stand-in, never with a live key.
-- Labels were drafted with AI help and need a second person to check them.
-- Nutrition is estimated. Jain rules differ between families. Weight loss portions have not been reviewed by a dietitian, and Make my own recipes have not been kitchen-tested. This is not an allergy or medical tool.
+- On the 20 new questions, every question got at least one right dish, and 85% of the dishes shown fitted. Later tuning took that to 90%, but that number is no longer from unseen questions.
+- The 40 questions were committed before the library was written. Rules for a right answer were drafted with AI help and need a second person to check them.
+- The earlier test on the 63 dishes alone is in `docs/eval-results.json`.
+- The OpenAI path and YouTube search have only been tested with stand-ins, never with live keys. With an OpenAI key, each fresh server start embeds the whole catalog, which costs about a third of a US cent.
+- Nutrition is estimated. Jain rules differ between families. Weight loss portions have not been reviewed by a dietitian. This is not an allergy or medical tool.
 
 Videos belong to their creators, who are not connected with HustleBite.

@@ -1,0 +1,743 @@
+{
+ "model": "all-MiniLM-L6-v2/q8@afdb6f1a0e45b715",
+ "dishes": 1133,
+ "sets": {
+  "frozen40": {
+   "arms": {
+    "literal": {
+     "precisionAt5": 44,
+     "named": 42,
+     "ingredients": 47.5,
+     "limits": 100,
+     "vague": 22.5
+    },
+    "alias": {
+     "precisionAt5": 83.5,
+     "named": 54,
+     "ingredients": 75,
+     "limits": 100,
+     "vague": 100
+    },
+    "vector": {
+     "precisionAt5": 67,
+     "named": 52,
+     "ingredients": 57.5,
+     "limits": 90,
+     "vague": 72.5
+    },
+    "routed": {
+     "precisionAt5": 83.5,
+     "named": 54,
+     "ingredients": 75,
+     "limits": 100,
+     "vague": 100
+    },
+    "hybrid": {
+     "precisionAt5": 81,
+     "named": 52,
+     "ingredients": 70,
+     "limits": 100,
+     "vague": 97.5
+    }
+   },
+   "weak": {
+    "literal": [
+     [
+      "aloo gobi",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Aloo raita; Achari gobi; Achari aloo"
+     ],
+     [
+      "methi paratha",
+      0.4,
+      "Methi paratha; Methi and paneer paratha; Methi or palak paneer bhurji; Methi besan chilla; Methi masoor dal chilla"
+     ],
+     [
+      "lemon rice",
+      0.2,
+      "Lemon rice; Vegetable curd rice; Lemon millet; Lemon quinoa; Lemon rasam"
+     ],
+     [
+      "beetroot poriyal",
+      0.2,
+      "Beetroot poriyal; Beetroot raita; Beetroot besan chilla; Beetroot masoor dal chilla; Beetroot moong dal chilla"
+     ],
+     [
+      "karela sabzi",
+      0,
+      "Raw banana capsicum sabzi; Broccoli jeera sabzi; Capsicum jeera sabzi; Paneer capsicum sabzi; Sprouted moong sabzi"
+     ],
+     [
+      "lauki kofta",
+      0.2,
+      "Lauki kofta curry; Lauki raita; Lauki besan chilla; Lauki masoor dal chilla; Lauki moong dal chilla"
+     ],
+     [
+      "corn soup",
+      0.6,
+      "Corn soup; Corn and oats soup; Corn and moong dal soup; Corn raita; Jain corn capsicum masala"
+     ],
+     [
+      "cucumber raita",
+      0.2,
+      "Cucumber raita; Banana raita; Beetroot raita; Bhindi raita; Gajar raita"
+     ],
+     [
+      "I have cabbage and peas",
+      0,
+      "Jain poha with peas and peanuts; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla; Cabbage noodles"
+     ],
+     [
+      "something with mushroom and paneer",
+      0.6,
+      "Mushroom paneer stir-fry; Air fryer paneer mushroom tikka; Mushroom paneer curry with cashew; Jain paneer bhurji; Grilled paneer sandwich"
+     ],
+     [
+      "use up spinach and moong dal",
+      0,
+      "Beetroot moong dal chilla; Broccoli moong dal chilla; Cabbage moong dal chilla; Capsicum moong dal chilla; Gajar moong dal chilla"
+     ],
+     [
+      "kaddu aur chana dal",
+      0.2,
+      "Chana dal with kaddu; Kaddu moong dal oats khichdi; Kaddu masoor dal dalia khichdi; Kaddu moong dal dalia khichdi; Kaddu toor dal dalia khichdi"
+     ],
+     [
+      "भिंडी की सब्ज़ी",
+      0,
+      ""
+     ],
+     [
+      "south indian breakfast",
+      0,
+      ""
+     ],
+     [
+      "maharashtrian food",
+      0,
+      ""
+     ],
+     [
+      "bengali style vegetables",
+      0,
+      ""
+     ],
+     [
+      "one pot comfort food",
+      0,
+      ""
+     ],
+     [
+      "light dinner for a hot day",
+      0,
+      ""
+     ],
+     [
+      "tiffin for school kids",
+      0,
+      ""
+     ],
+     [
+      "steamed and oil free",
+      0,
+      ""
+     ],
+     [
+      "crispy evening snack",
+      0,
+      ""
+     ],
+     [
+      "warm bowl for a rainy day",
+      0,
+      ""
+     ],
+     [
+      "high protein vegetarian dinner",
+      0,
+      ""
+     ],
+     [
+      "something creamy and rich for guests",
+      0,
+      ""
+     ],
+     [
+      "tangy lentil soup from the south",
+      0,
+      "Beetroot soup; Beetroot and oats soup; Broccoli soup; Broccoli and oats soup; Gajar soup"
+     ],
+     [
+      "what to eat during fasting without grains",
+      0.6,
+      "Fasting potato curry; Fasting sweet potato chaat; Fasting crisp arbi"
+     ]
+    ],
+    "alias": [
+     [
+      "aloo gobi",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Aloo raita; Achari gobi; Achari aloo"
+     ],
+     [
+      "lemon rice",
+      0.2,
+      "Lemon rice; Lemon millet; Lemon quinoa; Vegetable curd rice; Lemon rasam"
+     ],
+     [
+      "beetroot poriyal",
+      0.2,
+      "Beetroot poriyal; Beetroot raita; Beetroot besan chilla; Beetroot masoor dal chilla; Beetroot moong dal chilla"
+     ],
+     [
+      "lauki kofta",
+      0.2,
+      "Lauki kofta curry; Jain lauki chana dal; Lauki chana dal; Lauki raita; Lauki besan chilla"
+     ],
+     [
+      "corn soup",
+      0.6,
+      "Corn soup; Corn and oats soup; Corn and moong dal soup; Jain corn capsicum masala; Palak corn sabzi"
+     ],
+     [
+      "cucumber raita",
+      0.2,
+      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Sprouts and paneer chaat; Vegetable curd rice"
+     ],
+     [
+      "I have cabbage and peas",
+      0.2,
+      "Cabbage matar sabzi; Jain poha with peas and peanuts; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla"
+     ],
+     [
+      "something with mushroom and paneer",
+      0.6,
+      "Mushroom paneer stir-fry; Air fryer paneer mushroom tikka; Mushroom paneer curry with cashew; Jain paneer bhurji; Grilled paneer sandwich"
+     ],
+     [
+      "kaddu aur chana dal",
+      0.2,
+      "Chana dal with kaddu; Jain lauki chana dal; Lauki chana dal; Kaddu moong dal oats khichdi; Kaddu masoor dal dalia khichdi"
+     ]
+    ],
+    "vector": [
+     [
+      "aloo gobi",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Gobi soup; Gobi poriyal; Gobi pakora"
+     ],
+     [
+      "methi paratha",
+      0.4,
+      "Methi paratha; Methi muthia; Methi pakora; Methi missi roti; Methi malai paneer"
+     ],
+     [
+      "lemon rice",
+      0.4,
+      "Lemon rice; Lemon millet; Coriander rice; Vegetable curd rice; Lemon quinoa"
+     ],
+     [
+      "beetroot poriyal",
+      0.2,
+      "Beetroot poriyal; Beetroot poha; Beetroot raita; Beetroot sandwich; Beetroot kofta curry"
+     ],
+     [
+      "lauki kofta",
+      0.2,
+      "Lauki kofta curry; Lauki thepla; Lauki besan chilla; Lauki raita; Palak kofta curry"
+     ],
+     [
+      "corn soup",
+      0.6,
+      "Corn soup; Corn and oats soup; Tomato and oats soup; Mushroom and oats soup; Corn and moong dal soup"
+     ],
+     [
+      "cucumber raita",
+      0.2,
+      "Cucumber raita; Banana raita; Tomato raita; Onion raita; Cucumber and curd roti wrap"
+     ],
+     [
+      "I have cabbage and peas",
+      0.2,
+      "Cabbage matar sabzi; Masoor dal with cabbage; Peas vermicelli upma; Peas millet upma; Cabbage bhaji with peanuts"
+     ],
+     [
+      "something with mushroom and paneer",
+      0.6,
+      "Air fryer paneer mushroom tikka; Mushroom paneer stir-fry; Mushroom paneer curry with cashew; Mushroom sandwich; Paneer kachumber salad"
+     ],
+     [
+      "use up spinach and moong dal",
+      0.4,
+      "Moong dal vegetable idli; Moong dal with palak; Beetroot moong dal dhokla; Moong dal with cabbage; Palak moong dal dhokla"
+     ],
+     [
+      "kaddu aur chana dal",
+      0.2,
+      "Kaddu kootu; Kaddu sambar; Chana dal with kaddu; Kaddu raita; Kaddu with panch phoron"
+     ],
+     [
+      "भिंडी की सब्ज़ी",
+      0.2,
+      "Jain rajma with rice; Gujarati stuffed bhindi with peanut and coconut; Bharwa tomato; Tomato dalia upma; Palak bajra muthia"
+     ],
+     [
+      "rice dish without garlic in 30 minutes",
+      0.4,
+      "Coriander rice; Vegetable curd rice; Air fryer broccoli capsicum tikka; Air fryer gobi onion tikka; Masoor dal with mooli"
+     ],
+     [
+      "bengali style vegetables",
+      0,
+      "Broccoli raw mango salad; Tofu in mixed greens; Broccoli kachumber salad; Gobi masala; Methi or palak paneer bhurji"
+     ],
+     [
+      "light dinner for a hot day",
+      0,
+      "Air fryer sweet potato capsicum tikka; Air fryer paneer mushroom tikka; Air fryer mushroom capsicum tikka; Air fryer paneer capsicum tikka; Air fryer broccoli capsicum tikka"
+     ],
+     [
+      "crispy evening snack",
+      0,
+      "Carrot and peanut sandwich; Sweet potato bhaji with peanuts; Spinach and corn sandwich; Aloo oats dosa; Corn oats dhokla"
+     ],
+     [
+      "something creamy and rich for guests",
+      0.2,
+      "Sweet dalia porridge with cardamom and jaggery; Sweet dalia porridge with banana; Sweet dalia porridge with almond; Raw banana kofta curry; Tofu kachumber salad"
+     ]
+    ],
+    "routed": [
+     [
+      "aloo gobi",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Aloo raita; Achari gobi; Achari aloo"
+     ],
+     [
+      "lemon rice",
+      0.2,
+      "Lemon rice; Lemon millet; Lemon quinoa; Vegetable curd rice; Lemon rasam"
+     ],
+     [
+      "beetroot poriyal",
+      0.2,
+      "Beetroot poriyal; Beetroot raita; Beetroot besan chilla; Beetroot masoor dal chilla; Beetroot moong dal chilla"
+     ],
+     [
+      "lauki kofta",
+      0.2,
+      "Lauki kofta curry; Jain lauki chana dal; Lauki chana dal; Lauki raita; Lauki besan chilla"
+     ],
+     [
+      "corn soup",
+      0.6,
+      "Corn soup; Corn and oats soup; Corn and moong dal soup; Jain corn capsicum masala; Palak corn sabzi"
+     ],
+     [
+      "cucumber raita",
+      0.2,
+      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Sprouts and paneer chaat; Vegetable curd rice"
+     ],
+     [
+      "I have cabbage and peas",
+      0.2,
+      "Cabbage matar sabzi; Jain poha with peas and peanuts; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla"
+     ],
+     [
+      "something with mushroom and paneer",
+      0.6,
+      "Mushroom paneer stir-fry; Air fryer paneer mushroom tikka; Mushroom paneer curry with cashew; Jain paneer bhurji; Grilled paneer sandwich"
+     ],
+     [
+      "kaddu aur chana dal",
+      0.2,
+      "Chana dal with kaddu; Jain lauki chana dal; Lauki chana dal; Kaddu moong dal oats khichdi; Kaddu masoor dal dalia khichdi"
+     ]
+    ],
+    "hybrid": [
+     [
+      "aloo gobi",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Gobi masala; Gobi pakora; Achari gobi"
+     ],
+     [
+      "methi paratha",
+      0.4,
+      "Methi paratha; Methi and paneer paratha; Methi besan chilla; Methi pakora; Methi masoor dal chilla"
+     ],
+     [
+      "lemon rice",
+      0.4,
+      "Lemon rice; Lemon millet; Lemon quinoa; Vegetable curd rice; Coriander rice"
+     ],
+     [
+      "beetroot poriyal",
+      0.2,
+      "Beetroot poriyal; Beetroot raita; Beetroot poha; Beetroot sandwich; Beetroot besan chilla"
+     ],
+     [
+      "lauki kofta",
+      0.2,
+      "Lauki kofta curry; Lauki besan chilla; Lauki raita; Lauki masala; Lauki chana dal"
+     ],
+     [
+      "corn soup",
+      0.6,
+      "Corn soup; Corn and oats soup; Corn and moong dal soup; Corn and cheese sandwich; Corn masala"
+     ],
+     [
+      "cucumber raita",
+      0.2,
+      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Beetroot salad with curd dressing; Vegetable curd rice"
+     ],
+     [
+      "I have cabbage and peas",
+      0.2,
+      "Cabbage matar sabzi; Peas vermicelli upma; Cabbage soya stir-fry; Cabbage masoor dal chilla; Peas oats upma"
+     ],
+     [
+      "something with mushroom and paneer",
+      0.6,
+      "Mushroom paneer stir-fry; Air fryer paneer mushroom tikka; Mushroom paneer curry with cashew; Methi or palak paneer bhurji; Paneer capsicum sabzi"
+     ],
+     [
+      "use up spinach and moong dal",
+      0.6,
+      "Palak moong dal dhokla; Moong dal with palak; Palak moong dal idli; Moong dal vegetable idli; Beetroot moong dal chilla"
+     ],
+     [
+      "kaddu aur chana dal",
+      0.2,
+      "Chana dal with kaddu; Lauki chana dal; Kaddu toor dal dalia khichdi; Jain lauki chana dal; Kaddu moong dal dalia khichdi"
+     ]
+    ]
+   },
+   "app": {
+    "questionsWithAGoodDish": "40/40",
+    "shownThatFit": 100,
+    "averageShown": 4.7
+   }
+  },
+  "fresh20": {
+   "arms": {
+    "literal": {
+     "precisionAt5": 18,
+     "named": 28,
+     "ingredients": 24,
+     "limits": 20,
+     "vague": 0
+    },
+    "alias": {
+     "precisionAt5": 77,
+     "named": 40,
+     "ingredients": 80,
+     "limits": 100,
+     "vague": 88
+    },
+    "vector": {
+     "precisionAt5": 46,
+     "named": 48,
+     "ingredients": 28,
+     "limits": 72,
+     "vague": 36
+    },
+    "routed": {
+     "precisionAt5": 77,
+     "named": 40,
+     "ingredients": 80,
+     "limits": 100,
+     "vague": 88
+    },
+    "hybrid": {
+     "precisionAt5": 62,
+     "named": 40,
+     "ingredients": 44,
+     "limits": 84,
+     "vague": 80
+    }
+   },
+   "weak": {
+    "literal": [
+     [
+      "tomato rasam",
+      0.2,
+      "Tomato rasam; Tomato raita; Tomato besan chilla; Tomato masoor dal chilla; Tomato moong dal chilla"
+     ],
+     [
+      "makhana kheer",
+      0.2,
+      "Makhana raita; Makhana porridge; Makhana and peas curry"
+     ],
+     [
+      "spinach idli",
+      0,
+      "Spinach and corn sandwich; Spinach and corn roti wrap; Beetroot moong dal idli; Gajar moong dal idli; Corn moong dal idli"
+     ],
+     [
+      "chole chaat",
+      0.2,
+      "Sprouts and paneer chaat; Fasting sweet potato chaat; Kabuli chana chaat; Kala chana chaat; Lobia chaat"
+     ],
+     [
+      "leftover cauliflower and potatoes",
+      0,
+      ""
+     ],
+     [
+      "ragi and carrot",
+      0,
+      "Sweet ragi porridge with almond; Sweet ragi porridge with banana; Sweet ragi porridge with cardamom and jaggery; Sweet ragi porridge with dates; Sweet ragi porridge with seeds"
+     ],
+     [
+      "tofu and capsicum in 25 minutes",
+      0.2,
+      "Capsicum tofu stir-fry; Jain corn capsicum masala; Jain paneer capsicum; Raw banana capsicum sabzi; Achari capsicum"
+     ],
+     [
+      "लौकी और मूंग दाल",
+      0,
+      ""
+     ],
+     [
+      "dinner in 15 minutes",
+      0,
+      ""
+     ],
+     [
+      "jain gujarati snack",
+      0,
+      "Jain paneer bhurji; Jain poha with peas and peanuts; Jain besan chilla; Jain corn capsicum masala; Jain paneer capsicum"
+     ],
+     [
+      "breakfast without rava or bread",
+      0,
+      ""
+     ],
+     [
+      "soup without onion under 25 minutes",
+      0,
+      "Spring onion besan chilla; Spring onion masoor dal chilla; Spring onion moong dal chilla; Spring onion paneer stir-fry; Spring onion soya stir-fry"
+     ],
+     [
+      "something cooling in summer",
+      0,
+      ""
+     ],
+     [
+      "party starter",
+      0,
+      ""
+     ],
+     [
+      "rajasthani dinner",
+      0,
+      ""
+     ],
+     [
+      "travel food that stays good",
+      0,
+      ""
+     ],
+     [
+      "soft food for grandmother",
+      0,
+      ""
+     ]
+    ],
+    "alias": [
+     [
+      "tomato rasam",
+      0.2,
+      "Tomato rasam; Tomato raita; Tomato besan chilla; Tomato masoor dal chilla; Tomato moong dal chilla"
+     ],
+     [
+      "makhana kheer",
+      0.2,
+      "Makhana raita; Makhana porridge; Makhana and peas curry"
+     ],
+     [
+      "spinach idli",
+      0.6,
+      "Spinach and corn sandwich; Spinach and corn roti wrap; Palak moong dal idli; Palak oats idli; Palak ragi idli"
+     ],
+     [
+      "chole chaat",
+      0.2,
+      "Jain Punjabi chole; Punjabi chole; Kabuli chana chaat; Dry spiced kabuli chana; Kabuli chana coconut curry"
+     ],
+     [
+      "leftover cauliflower and potatoes",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Kanda poha with peanuts; Aloo raita; Potato poha"
+     ],
+     [
+      "travel food that stays good",
+      0.4,
+      "Jain methi thepla with curd; Methi thepla with curd"
+     ]
+    ],
+    "vector": [
+     [
+      "makhana kheer",
+      0.2,
+      "Makhana porridge; Makhana raita; Makhana and peas curry; Kaddu poriyal; Aloo poriyal"
+     ],
+     [
+      "spinach idli",
+      0.6,
+      "Ragi idli; Palak ragi idli; Palak rava idli; Rava idli; Palak oats idli"
+     ],
+     [
+      "chole chaat",
+      0,
+      "Jain Punjabi chole; Punjabi chole; Sprouts and paneer chaat; Roasted tomato chokha; Chaulai poriyal"
+     ],
+     [
+      "leftover cauliflower and potatoes",
+      0,
+      "Gobi pulao; Gobi with panch phoron; Gobi millet pulao; Gobi masala; Gobi matar sabzi"
+     ],
+     [
+      "ragi and carrot",
+      0,
+      "Ragi idli; Onion ragi dosa; Palak ragi idli; Corn ragi idli; Ragi dosa"
+     ],
+     [
+      "tofu and capsicum in 25 minutes",
+      0.4,
+      "Capsicum tofu stir-fry; Matar tofu stir-fry; Tofu salad with curd dressing; Broccoli tofu stir-fry; Cabbage tofu stir-fry"
+     ],
+     [
+      "लौकी और मूंग दाल",
+      0,
+      "Raw mango rice; Parwal masala; Aloo masala; Parwal aloo sabzi; Lauki chana dal"
+     ],
+     [
+      "dinner in 15 minutes",
+      0.2,
+      "Jain paneer bhurji"
+     ],
+     [
+      "jain gujarati snack",
+      0.4,
+      "Jain vegetable upma; Instant khaman; Jain methi thepla with curd; Jain masala khichdi; Jain rajma with rice"
+     ],
+     [
+      "something cooling in summer",
+      0.4,
+      "Curd rice; Air fryer broccoli capsicum tikka; Air fryer tofu capsicum tikka; Curd quinoa; Air fryer mushroom capsicum tikka"
+     ],
+     [
+      "party starter",
+      0,
+      "Beetroot sandwich; Sprouted moong kachumber salad; Mushroom sandwich; Kaddu moong dal khichdi; Simple moong dal dalia khichdi"
+     ],
+     [
+      "rajasthani dinner",
+      0.2,
+      "Jain rajma with rice; Gajar missi roti; Rajma masala with rice; Rajma usal; Parwal masala"
+     ],
+     [
+      "travel food that stays good",
+      0.2,
+      "Vegetable curd rice; Banana raita; Sprouts and paneer chaat; Gujarati stuffed parwal with peanut and coconut; Air fryer gobi onion tikka"
+     ]
+    ],
+    "routed": [
+     [
+      "tomato rasam",
+      0.2,
+      "Tomato rasam; Tomato raita; Tomato besan chilla; Tomato masoor dal chilla; Tomato moong dal chilla"
+     ],
+     [
+      "makhana kheer",
+      0.2,
+      "Makhana raita; Makhana porridge; Makhana and peas curry"
+     ],
+     [
+      "spinach idli",
+      0.6,
+      "Spinach and corn sandwich; Spinach and corn roti wrap; Palak moong dal idli; Palak oats idli; Palak ragi idli"
+     ],
+     [
+      "chole chaat",
+      0.2,
+      "Jain Punjabi chole; Punjabi chole; Kabuli chana chaat; Dry spiced kabuli chana; Kabuli chana coconut curry"
+     ],
+     [
+      "leftover cauliflower and potatoes",
+      0.4,
+      "Aloo gobi sabzi; Aloo gobi curry; Kanda poha with peanuts; Aloo raita; Potato poha"
+     ],
+     [
+      "travel food that stays good",
+      0.4,
+      "Jain methi thepla with curd; Methi thepla with curd"
+     ]
+    ],
+    "hybrid": [
+     [
+      "tomato rasam",
+      0.4,
+      "Tomato rasam; Tomato raita; Tomato rava upma; Tomato millet; Lemon rasam"
+     ],
+     [
+      "makhana kheer",
+      0.2,
+      "Makhana raita; Makhana porridge; Makhana and peas curry; Kaddu poriyal; Aloo poriyal"
+     ],
+     [
+      "spinach idli",
+      0.6,
+      "Palak ragi idli; Spinach and corn roti wrap; Palak rava idli; Palak oats idli; Spinach and corn sandwich"
+     ],
+     [
+      "chole chaat",
+      0,
+      "Jain Punjabi chole; Punjabi chole; Sprouts and paneer chaat; Fasting sweet potato chaat; Whole moong chaat"
+     ],
+     [
+      "leftover cauliflower and potatoes",
+      0.2,
+      "Aloo gobi sabzi; Gobi matar sabzi; Gobi masala; Gobi with panch phoron; Achari gobi"
+     ],
+     [
+      "ragi and carrot",
+      0.4,
+      "Instant ragi dosa with peanut chutney; Gajar ragi dosa; Sweet ragi porridge with dates; Gajar ragi idli; Sweet ragi porridge with seeds"
+     ],
+     [
+      "tofu and capsicum in 25 minutes",
+      0.4,
+      "Capsicum tofu stir-fry; Tofu salad with curd dressing; Raw banana capsicum sabzi; Jain soya capsicum masala; Broccoli tofu stir-fry"
+     ],
+     [
+      "लौकी और मूंग दाल",
+      0.2,
+      "Lauki chana dal; Jain lauki chana dal; Vegetable dalia with moong dal; Moong dal dhokla; Lauki moong dal chilla"
+     ],
+     [
+      "dinner in 15 minutes",
+      0.2,
+      "Jain paneer bhurji"
+     ],
+     [
+      "party starter",
+      0.6,
+      "Air fryer paneer tikka; Beetroot sandwich; Jain tawa paneer tikka; Sprouted moong kachumber salad; Tawa paneer tikka"
+     ],
+     [
+      "travel food that stays good",
+      0.4,
+      "Jain methi thepla with curd; Vegetable curd rice; Methi thepla with curd; Banana raita; Sprouts and paneer chaat"
+     ]
+    ]
+   },
+   "app": {
+    "questionsWithAGoodDish": "20/20",
+    "shownThatFit": 90.2,
+    "averageShown": 4.6
+   }
+  }
+ }
+}

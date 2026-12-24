@@ -74,5 +74,21 @@
  "fruitsalt": {
   "en": "Fruit salt (Eno)",
   "hi": "फ्रूट सॉल्ट (ईनो)"
+ },
+ "pepper": {
+  "en": "Black pepper",
+  "hi": "काली मिर्च"
+ },
+ "saunf": {
+  "en": "Fennel seeds",
+  "hi": "सौंफ"
+ },
+ "elaichi": {
+  "en": "Cardamom",
+  "hi": "इलायची"
+ },
+ "panch": {
+  "en": "Panch phoron",
+  "hi": "पंचफोरन"
  }
 }
