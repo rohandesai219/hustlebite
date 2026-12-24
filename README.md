@@ -1,8 +1,10 @@
 # HustleBite
 
+**Live app:** https://hustlebite.vercel.app
+
 Plan a week of vegetarian meals that follow your home's food rules, then send your cook the exact quantities on WhatsApp, in English or Hindi.
 
-<p><img src="docs/screens/week.png" width="200" alt="Week plan"> <img src="docs/screens/send.png" width="200" alt="Hindi message for the cook"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
+<p><img src="docs/screens/week.png" width="200" alt="Week plan"> <img src="docs/screens/send.png" width="200" alt="Hindi message for the cook"> <img src="docs/screens/make.png" width="200" alt="Make my own recipe"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
 
 Also in the app: a weight loss goal with a calorie floor, **Make my own** (a recipe from your ingredients and cooking method, from fixed rules), YouTube search for any channel, and favourites.
 
