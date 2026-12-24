@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { byId, ingredients, spices } from './engine/catalog.js';
+import { byId, ingredients, spices, setOwnRecipes } from './engine/catalog.js';
 import { check, nutrition, DEFAULT_PROFILE } from './engine/rules.js';
-import { makePlan, swap, shopping, coverage, options, GOALS } from './engine/planner.js';
+import { makePlan, swap, shopping, coverage, dailyCalories, options, GOALS } from './engine/planner.js';
 import { cookMessage, amount, spoons, sideText } from './engine/message.js';
-import { answer } from './engine/ask.js';
+import Discover from './Discover.jsx';
 
 const KEY = 'hustlebite-v1';
 const today = () => { const d = new Date(); if (d.getHours() >= 12) d.setDate(d.getDate() + 1); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
-const FRESH = { home: { people: 4, days: 7, goal: 'balanced', profile: DEFAULT_PROFILE }, plan: null, start: null, ticked: [], lang: 'en' };
+const FRESH = { home: { people: 4, days: 7, goal: 'balanced', profile: DEFAULT_PROFILE }, plan: null, start: null, ticked: [], lang: 'en', favourites: [], own: [], videos: [] };
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.home?.profile) return { ...FRESH, ...s, home: { ...FRESH.home, ...s.home, profile: { ...DEFAULT_PROFILE, ...s.home.profile } } }; } catch { /* start fresh */ }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.home?.profile) { setOwnRecipes(s.own ?? []); return { ...FRESH, ...s, home: { ...FRESH.home, ...s.home, profile: { ...DEFAULT_PROFILE, ...s.home.profile } } }; } } catch { /* start fresh */ }
   return FRESH;
 }
 const dayName = (start, i, opts = { weekday: 'long', day: 'numeric', month: 'short' }) => { const d = new Date(start); d.setDate(d.getDate() + i); return d.toLocaleDateString('en-IN', opts); };
@@ -20,7 +20,10 @@ export default function App() {
   const [tab, setTab] = useState(state.plan ? 'week' : 'home');
   const [dish, setDish] = useState(null);
   const [note, setNote] = useState('');
-  const { home, plan } = state;
+  const [view, setView] = useState('ask');
+  const [query, setQuery] = useState('');
+  const { plan, favourites, own, videos } = state;
+  const home = useMemo(() => ({ ...state.home, favourites }), [state.home, favourites]);
   const update = (patch) => setState((s) => ({ ...s, ...patch }));
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: the plan lasts until the tab closes */ } }, [state]);
   useEffect(() => { window.scrollTo(0, 0); }, [tab]);
@@ -39,11 +42,18 @@ export default function App() {
   };
   const setHome = (patch) => { // a rule change re-checks the saved plan straight away
     const next = { ...home, ...patch, profile: { ...home.profile, ...patch.profile } };
+    next.profile.lighter = next.goal === 'weightLoss'; // smaller roti and rice portions
     update({ home: next, ...(plan && { plan: plan.map((day) => day.map((m) => (m.dish && !check(byId.get(m.dish), next.profile).ok ? { ...m, dish: null, locked: false } : m))) }) });
   };
-  const clear = () => { try { localStorage.removeItem(KEY); } catch { /* nothing stored */ } setState(FRESH); setTab('home'); setNote('Your plan and food rules were cleared from this browser.'); };
+  const clear = () => { try { localStorage.removeItem(KEY); } catch { /* nothing stored */ } setOwnRecipes([]); setState(FRESH); setTab('home'); setNote('Your plan, food rules and favourites were cleared from this browser.'); };
 
-  const tabs = [['home', 'Home'], ['week', 'My week'], ['send', 'Send'], ['shop', 'Shopping'], ['ask', 'Ask']];
+  const toggleDish = (id) => update({ favourites: favourites.includes(id) ? favourites.filter((x) => x !== id) : [id, ...favourites] });
+  const toggleVideo = (v) => update({ videos: videos.some((x) => x.id === v.id) ? videos.filter((x) => x.id !== v.id) : [{ ...v, at: Date.now() }, ...videos].slice(0, 100) });
+  const saveOwn = (recipe) => { if (!check(recipe, home.profile, { ignoreTime: true }).ok) return false; const next = [recipe, ...own.filter((r) => r.id !== recipe.id)]; setOwnRecipes(next); update({ own: next }); return true; };
+  const removeOwn = (id) => { const next = own.filter((r) => r.id !== id); setOwnRecipes(next); update({ own: next, favourites: favourites.filter((x) => x !== id), ...(plan && { plan: plan.map((day) => day.map((m) => (m.dish === id ? { ...m, dish: null, locked: false } : m))) }) }); };
+  const searchVideos = (q) => { setQuery(q); setView('videos'); };
+
+  const tabs = [['home', 'Home'], ['week', 'My week'], ['send', 'Send'], ['shop', 'Shopping'], ['find', 'Discover']];
   return (
     <>
       <header><img src="/favicon.svg" alt="" width="30" height="30" /><strong>HustleBite</strong><span>Fuel your hustle</span></header>
@@ -53,10 +63,10 @@ export default function App() {
         {tab === 'week' && (plan ? <Week {...{ home, plan, start: state.start, doSwap, update, setDish, setTab, build }} /> : <Empty go={() => setTab('home')} />)}
         {tab === 'send' && (plan ? <Send {...{ home, plan, start: state.start, lang: state.lang, update }} /> : <Empty go={() => setTab('home')} />)}
         {tab === 'shop' && (plan ? <Shop {...{ home, plan, ticked: state.ticked, update }} /> : <Empty go={() => setTab('home')} />)}
-        {tab === 'ask' && <Ask {...{ home, plan, start: state.start, doSwap, setDish }} />}
+        {tab === 'find' && <Discover {...{ view, setView, query, setQuery, searchVideos, home, plan, doSwap, setDish, favourites, toggleDish, own, saveOwn, removeOwn, videos, toggleVideo }} dayName={(d, o) => dayName(state.start, d, o)} />}
       </main>
       <nav aria-label="Main">{tabs.map(([id, label]) => <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>{label}</button>)}</nav>
-      {dish && <Dish {...dish} home={home} close={() => setDish(null)} />}
+      {dish && <Dish {...dish} home={home} saved={favourites.includes(dish.id)} toggle={() => toggleDish(dish.id)} close={() => setDish(null)} />}
     </>
   );
 }
@@ -99,11 +109,13 @@ function Home({ home, setHome, build, clear }) {
 
 function Week({ home, plan, start, doSwap, update, setDish, setTab, build }) {
   const c = coverage(home, plan);
+  const kcal = home.goal === 'weightLoss' ? dailyCalories(home, plan) : 0;
   const lock = (d, slot) => update({ plan: plan.map((day, i) => (i === d ? day.map((m) => (m.slot === slot ? { ...m, locked: !m.locked } : m)) : day)) });
   return (
     <section>
       <h1>My week</h1>
       <p className="lead">{c.onGoal} of {c.total} meals meet “{GOALS[home.goal].name}”.{c.onGoal < c.total && ' The rest follow your food rules but miss the goal, and are marked.'}</p>
+      {kcal > 0 && <p className="note">These meals come to about {kcal} kcal a day for each person. Most adults need more than that, even to lose weight slowly, so add fruit, milk, curd or a handful of nuts. Not for children or during pregnancy. If you have a health condition, ask a doctor or dietitian first.</p>}
       {plan.map((day, d) => (
         <div className="day" key={d}><h2>{dayName(start, d)}</h2>
           {day.map((m) => {
@@ -121,23 +133,24 @@ function Week({ home, plan, start, doSwap, update, setDish, setTab, build }) {
   );
 }
 
-function Dish({ id, limits, people, home, close }) {
-  const r = byId.get(id); const profile = limits ?? home.profile; const n = people ?? home.people;
+function Dish({ id, limits, people, home, saved, toggle, close }) {
+  const r = byId.get(id); const profile = limits ? { ...limits, lighter: home.profile.lighter } : home.profile; const n = people ?? home.people;
   const s = check(r, profile, { ignoreTime: true });
   useEffect(() => { const k = (e) => e.key === 'Escape' && close(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [close]);
-  if (!s.ok) return null;
+  if (!r || !s.ok) return null;
+  const n1 = nutrition(s);
   return (
     <div className="sheet" role="dialog" aria-modal="true" aria-label={r.en} onClick={(e) => e.target === e.currentTarget && close()}><div>
       <button className="close" onClick={close} autoFocus>Close</button>
-      <h1>{r.en}</h1><p className="hi" lang="hi">{r.hi}</p>
-      <p>{r.minutes} minutes · for {n}{r.ahead && <> · <b>{r.ahead.en}</b></>}</p>
+      <h1>{r.en}</h1>{!r.mine && <button className="heart" aria-pressed={saved} onClick={toggle}>{saved ? '♥ Saved' : '♡ Save'}</button>}<p className="hi" lang="hi">{r.hi}</p>
+      <p>{r.minutes} minutes · for {n} · about {Math.round(n1.kcal)} kcal and {Math.round(n1.protein)} g protein a person{r.ahead && <> · <b>{r.ahead.en}</b></>}</p>
       {s.leftOut.length > 0 && <p className="note">Skip {s.leftOut.map((i) => ingredients[i].en.toLowerCase()).join(' and ')} wherever a step mentions it. The dish works without it.</p>}
       {s.labelCheck.length > 0 && <p className="note">Check the packet of {s.labelCheck.map((i) => spices[i].en.toLowerCase()).join(', ')} for onion or garlic powder.</p>}
       <h2>Ingredients</h2><ul>{s.items.map((i) => <li key={i.id}><span>{ingredients[i.id].en}</span><b>{amount(i.id, i.g * n)}</b></li>)}{r.spices.map((x) => <li key={x.id}><span>{spices[x.id].en}</span><b>{spoons(x.tsp * n)}</b></li>)}</ul>
       {s.sides.length > 0 && <p>With {s.sides.map((x) => sideText(x, n, 'en', s.saladJain)).join(', ')}</p>}
       <h2>Steps</h2><ol>{r.steps.map((t) => <li key={t}>{t}</li>)}</ol>
-      <h2>Video</h2><p>{r.videos.map((v) => <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.channel}</a>)}</p>
-      <p className="hint">The chef may use ingredients your home avoids. Follow the list above. Record {r.id}, links checked 23 Dec 2026.</p>
+      <h2>Video</h2><p>{r.videos.map((v) => <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer">{v.channel}</a>)}{!r.videos.length && <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`veg ${r.en} recipe`)}`} target="_blank" rel="noreferrer">Search YouTube for {r.en.toLowerCase()}</a>}</p>
+      <p className="hint">{r.mine ? 'You made this one from fixed cooking rules. It hasn’t been kitchen-tested.' : `The chef may use ingredients your home avoids. Follow the list above. Record ${r.id}, links checked 23 Dec 2026.`}</p>
     </div></div>
   );
 }
@@ -172,39 +185,3 @@ function Shop({ home, plan, ticked, update }) {
   );
 }
 
-function Ask({ home, plan, start, doSwap, setDish }) {
-  const [q, setQ] = useState(''); const [log, setLog] = useState([]); const [busy, setBusy] = useState(false); const [added, setAdded] = useState('');
-  const send = async (question) => {
-    if (!question.trim() || busy) return;
-    setBusy(true); setQ(''); setAdded('');
-    let a;
-    try {
-      const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, home: { people: home.people, profile: home.profile } }), signal: AbortSignal.timeout(25000) });
-      if (!r.ok) throw new Error(); a = await r.json(); if (!a.cards) throw new Error();
-    } catch { a = answer(question, home); }
-    // The browser checks every card again, so a wrong server answer still cannot reach the plan.
-    a.cards = a.cards.filter((c) => byId.has(c.id) && check(byId.get(c.id), home.profile, { ignoreTime: true }).ok);
-    setLog((l) => [{ question, ...a, id: Date.now() }, ...l]); setBusy(false);
-  };
-  const vote = (id, v) => setLog((l) => l.map((x) => (x.id === id ? { ...x, vote: v } : x)));
-  const report = (x) => `HustleBite report\nQuestion: ${x.question}\nAnswer type: ${x.type} (${x.route ?? 'refused'})\nRecords: ${x.cards.map((c) => c.id).join(', ') || 'none'}\nProblem: ${x.vote}`;
-  return (
-    <section><h1>Ask HustleBite</h1><p className="lead">Finds dishes in our 63 recipes. It never changes your food rules.</p>
-      <form onSubmit={(e) => { e.preventDefault(); send(q); }}><input aria-label="Your question" value={q} maxLength={200} onChange={(e) => setQ(e.target.value)} placeholder="Paneer in 20 minutes, no onion" /><button className="main" disabled={busy}>{busy ? 'Looking…' : 'Ask'}</button></form>
-      {!log.length && <div className="pills">{['Quick paneer dinner without garlic for five', 'dhal with spinach', 'Can I use tofu instead of paneer?'].map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}</div>}
-      <p className="hint" role="status">{added}</p>
-      {log.map((x) => <article key={x.id}><p className="q">{x.question}</p><p>{x.text}</p>
-        {x.cards.map((c) => { const r = byId.get(c.id); const fits = check(r, home.profile);
-          return <div className="card" key={c.id}><b>{r.en}</b><span>{r.minutes} min · for {c.people}{r.ahead && ` · ${r.ahead.en.toLowerCase()}`}</span>
-            <span>{c.items.filter((i) => i.g / c.people >= 25).slice(0, 4).map((i) => `${ingredients[i.id].en} ${amount(i.id, i.g)}`).join(', ')}</span>
-            {c.leftOut.length > 0 && <span>Skips {c.leftOut.map((i) => ingredients[i].en.toLowerCase()).join(', ')}</span>}
-            <small>Source: <a href={`https://www.youtube.com/watch?v=${r.videos[0].id}`} target="_blank" rel="noreferrer">{r.videos[0].channel}</a> · record {c.id} · link checked 23 Dec 2026</small>
-            <div><button onClick={() => setDish({ id: c.id, limits: x.limits, people: c.people })}>See recipe</button>
-              {plan && fits.ok && <select aria-label={`Add ${r.en} to a day`} value="" onChange={(e) => { const [d, slot] = e.target.value.split('|'); if (doSwap(+d, slot, c.id).ok) setAdded(`${r.en} added to ${dayName(start, +d, { weekday: 'long' })} ${slot}.`); }}>
-                <option value="">Add to plan…</option>{plan.flatMap((_, d) => r.slots.map((slot) => <option key={`${d}${slot}`} value={`${d}|${slot}`}>{dayName(start, d, { weekday: 'short' })} {slot}</option>))}</select>}</div></div>; })}
-        {x.vote ? (x.vote === 'helpful' ? <p className="hint">Noted on this screen only. Thanks.</p> : <p className="hint">Nothing is sent by itself. <a href={`https://wa.me/?text=${encodeURIComponent(report(x))}`} target="_blank" rel="noreferrer">Share a report</a> with whoever gave you this link.</p>)
-          : <div className="votes">Did this help? <button onClick={() => vote(x.id, 'helpful')}>Yes</button>{['Wrong ingredient', 'Wrong amount', 'Not what I asked'].map((v) => <button key={v} onClick={() => vote(x.id, v)}>{v}</button>)}</div>}
-      </article>)}
-    </section>
-  );
-}

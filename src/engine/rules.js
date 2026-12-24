@@ -1,6 +1,6 @@
 import { ingredients, jain, sideItems, PACKAGED_BLENDS } from './catalog.js';
 
-export const DEFAULT_PROFILE = { jain: false, noOnionGarlic: false, noGreens: false, avoid: [], maxMinutes: 30, allowSoaking: false };
+export const DEFAULT_PROFILE = { jain: false, noOnionGarlic: false, noGreens: false, avoid: [], maxMinutes: 30, allowSoaking: false, lighter: false };
 
 /** Why an ingredient is not allowed in this home, or null when it is. */
 export function blockReason(id, profile) {
@@ -34,7 +34,9 @@ export function check(recipe, profile, { ignoreTime = false } = {}) {
   const hasPulse = items.some((i) => jain.pulses.includes(i.id));
   if (profile.jain && hasPulse && items.some((i) => i.id === 'curd')) return fail('curd with a pulse');
   const sides = [];
-  for (const side of recipe.sides) {
+  for (const full of recipe.sides) {
+    // The weight loss goal halves roti and rice, never the dish itself.
+    const side = profile.lighter && ['roti', 'rice'].includes(full.id) ? { ...full, qty: full.qty / 2 } : full;
     const parts = sideItems(side, profile.jain || recipe.jain);
     const curdClash = profile.jain && hasPulse && side.id === 'curd';
     if (!curdClash && parts.every((p) => !blockReason(p.id, profile))) sides.push({ id: side.id, qty: side.qty });

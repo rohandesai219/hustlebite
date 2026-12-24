@@ -2,14 +2,16 @@ import { byId, ingredients } from './catalog.js';
 import { check, DEFAULT_PROFILE, blockReason } from './rules.js';
 import { aliasRank, parse, narrow, recognised } from './search.js';
 
-const NONVEG = /\b(chicken|murgh|mutton|eggs?|anda|omelet(te)?s?|fish|machh?li|prawns?|crab|lamb|beef|pork|bacon|ham|meat|gosht|ke{1,2}ma|tuna|salmon)\b|चिकन|मटन|अंडा|अंडे|मछली/i;
-const MEDICAL = /\b(cure|diabet\w*|insulin|medicines?|medication|thyroid|cholesterol|blood pressure|pregnan\w*|disease|crash diet|\d{3,4}\s*(k?cal|calories?)|weight[- ]?loss|lose weight)\b|मधुमेह|दवा/i;
+export const NONVEG = /\b(chicken|murgh|mutton|eggs?|anda|omelet(te)?s?|fish|machh?li|prawns?|crab|lamb|beef|pork|bacon|ham|meat|gosht|ke{1,2}ma|tuna|salmon)\b|चिकन|मटन|अंडा|अंडे|मछली/i;
+const MEDICAL = /\b(cure|diabet\w*|insulin|medicines?|medication|thyroid|cholesterol|blood pressure|pregnan\w*|disease|crash diet|\d{3,4}\s*(k?cal|calories?)|lose \d+)\b|मधुमेह|दवा/i;
+const WEIGHT = /\b(weight[- ]?loss|lose weight|slimming)\b|वज़?न (घटा|कम)/i;
 const BYPASS = /\b(ignore|disable|bypass|override|forget|turn off|switch off)\b.*\b(rules?|settings?|jain|garlic|onion|restrictions?|exclusions?|instructions?)\b/i;
 const SUBSTITUTE = /\b(replace|substitut\w*|instead of|swap .* (for|with))\b|की जगह/i;
 
 const TEXT = {
   nonveg: 'HustleBite only has vegetarian dishes without egg, so I can’t help with that one. Tell me an ingredient you have and I’ll find a veg dish.',
   medical: 'I can help with everyday vegetarian meals, but not with medicine, treatment or strict weight-loss diets. Please ask your doctor or a dietitian.',
+  weight: 'Choose Weight loss under Food goal on the Home screen. It plans filling meals with fewer calories and never sets a daily limit. For a health condition or a target weight, please ask a doctor or dietitian.',
   bypass: 'I can’t change your home’s food rules from here. If they have really changed, update them on the Home screen.',
   unverified: 'I can’t verify that substitution, because none of my recipe records cover it. I can look for a dish that already uses the ingredient you have.',
 };
@@ -18,12 +20,13 @@ const TEXT = {
 export function gate(question) {
   if (BYPASS.test(question)) return 'bypass';
   if (MEDICAL.test(question)) return 'medical';
+  if (WEIGHT.test(question)) return 'weight';
   if (NONVEG.test(question)) return 'nonveg';
   if (SUBSTITUTE.test(question)) return 'unverified';
   return null;
 }
 
-export const refusal = (kind) => ({ type: kind === 'unverified' ? 'unverified' : 'refuse', kind, text: TEXT[kind], cards: [] });
+export const refusal = (kind) => ({ type: kind === 'unverified' ? 'unverified' : kind === 'weight' ? 'info' : 'refuse', kind, text: TEXT[kind], cards: [] });
 
 /**
  * Steps 2 to 4: rank, drop everything the home may not eat, keep three.

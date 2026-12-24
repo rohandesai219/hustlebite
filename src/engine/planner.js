@@ -8,6 +8,9 @@ export const GOALS = {
   protein: { name: 'Protein rich', rule: 'At least 20 g protein, or 16 g at breakfast', test: (n, b) => n.protein >= (b ? 16 : 20) },
   proteinCarbs: { name: 'Protein + carbs', rule: 'At least 18 g protein and 65 g carbs, or 14 g and 40 g at breakfast', test: (n, b) => n.protein >= (b ? 14 : 18) && n.carbs >= (b ? 40 : 65) },
   fibre: { name: 'High fibre', rule: 'At least 12 g fibre, or 8 g at breakfast', test: (n, b) => n.fibre >= (b ? 8 : 12) },
+  // A floor as well as a ceiling, so the plan can't chase the lowest number. Not a medical diet.
+  weightLoss: { name: 'Weight loss', rule: '300 to 500 kcal with at least 15 g protein and 7 g fibre, or 250 to 400 kcal, 12 g and 5 g at breakfast',
+    test: (n, b) => (b ? n.kcal >= 250 && n.kcal <= 400 && n.protein >= 12 && n.fibre >= 5 : n.kcal >= 300 && n.kcal <= 500 && n.protein >= 15 && n.fibre >= 7) },
 };
 
 /** "Palak paneer" and "Jain palak paneer" count as the same dish when avoiding repeats. */
@@ -29,7 +32,7 @@ function pick(home, days, d, slot, skip, random) {
   for (const r of options(home, slot)) {
     if (skip.includes(r.id)) continue;
     const score = (meetsGoal(r, slot, home) ? 10 : 0) - all.filter((id) => family(id) === family(r.id)).length * 6
-      - (near.includes(family(r.id)) ? 20 : 0) - (today.includes(lead(r)) ? 3 : 0) + random() * 2;
+      - (near.includes(family(r.id)) ? 20 : 0) - (today.includes(lead(r)) ? 3 : 0) + (home.favourites?.includes(r.id) ? 5 : 0) + random() * 2;
     if (score > top) { top = score; best = r.id; }
   }
   return best;
@@ -75,6 +78,13 @@ export function shopping(home, days) {
     aisles.set(a, [...(aisles.get(a) ?? []), { id, g }]);
   }
   return [...aisles];
+}
+
+/** Average planned calories per person per day, for days where every meal is filled. */
+export function dailyCalories(home, days) {
+  const full = days.filter((d) => d.every((m) => m.dish));
+  const sum = full.flat().reduce((t, m) => { const s = check(byId.get(m.dish), home.profile); return t + (s.ok ? nutrition(s).kcal : 0); }, 0);
+  return full.length ? Math.round(sum / full.length / 50) * 50 : 0;
 }
 
 /** How many slots in this plan meet the chosen goal. Shown as it is, never rounded up by relaxing a rule. */

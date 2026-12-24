@@ -5,6 +5,11 @@ import jain from '../../data/jain-rules.json' with { type: 'json' };
 
 export { recipes, ingredients, spices, jain };
 export const byId = new Map(recipes.map((r) => [r.id, r]));
+/** Adds the person's own dishes (made here, kept in their browser) next to the catalog. */
+export function setOwnRecipes(list) {
+  for (let i = recipes.length - 1; i >= 0; i--) if (recipes[i].mine) { byId.delete(recipes[i].id); recipes.splice(i, 1); }
+  for (const r of list) if (!byId.has(r.id)) { recipes.push(r); byId.set(r.id, r); }
+}
 export const CATALOG_VERSION = '2026-12-24';
 
 /** Shop-bought blends: whether they hold onion or garlic powder depends on the packet. */

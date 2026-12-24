@@ -41,7 +41,7 @@ function cleanHome(home) {
   const p = home?.profile ?? {};
   const list = Array.isArray(p.avoid) ? p.avoid.filter((x) => typeof x === 'string').slice(0, 40) : [];
   return { people: Math.min(12, Math.max(1, Math.round(+home?.people) || 2)),
-    profile: { ...DEFAULT_PROFILE, jain: p.jain === true, noOnionGarlic: p.noOnionGarlic === true, noGreens: p.noGreens === true, avoid: list } };
+    profile: { ...DEFAULT_PROFILE, jain: p.jain === true, noOnionGarlic: p.noOnionGarlic === true, noGreens: p.noGreens === true, lighter: p.lighter === true, avoid: list } };
 }
 
 export default async function handler(req, res) {
