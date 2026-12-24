@@ -9,7 +9,7 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
 const outside = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 const Heart = ({ on, toggle, name }) => <button className="heart" aria-pressed={on} aria-label={`${on ? 'Remove' : 'Save'} ${name} ${on ? 'from' : 'to'} favourites`} onClick={toggle}>{on ? '♥ Saved' : '♡ Save'}</button>;
 
-const AddTo = ({ id, ctx }) => <button className="go" onClick={() => ctx.add(id)}>Add to plan</button>;
+const AddTo = ({ id, ctx, limits }) => <button className="go" onClick={() => ctx.add(id, limits)}>Add to plan</button>;
 
 export default function Discover(ctx) {
   const { view, setView } = ctx;
@@ -53,7 +53,7 @@ function Ask({ ctx }) {
             {c.leftOut.length > 0 && <span>Skips {c.leftOut.map((i) => ingredients[i].en.toLowerCase()).join(', ')}</span>}
             {r.library ? <small>{r.cuisine === 'Everyday' ? '' : `${r.cuisine} · `}HustleBite library, not kitchen-tested yet · record {c.id}
               {' · '}<a href={outside(`${r.en} recipe`)} target="_blank" rel="noreferrer">find a video</a></small> : <small>Source: <a href={watch(r.videos[0].id)} target="_blank" rel="noreferrer">{r.videos[0].channel}</a> · record {c.id} · link checked 23 Dec 2026</small>}
-            <div><button onClick={() => setDish({ id: c.id, limits: x.limits, people: c.people })}>See recipe</button><AddTo id={c.id} ctx={ctx} /><Heart on={favourites.includes(c.id)} toggle={() => toggleDish(c.id)} name={r.en} /></div></div>; })}
+            <div><button onClick={() => setDish({ id: c.id, limits: x.limits, people: c.people })}>See recipe</button><AddTo id={c.id} ctx={ctx} limits={x.limits} /><Heart on={favourites.includes(c.id)} toggle={() => toggleDish(c.id)} name={r.en} /></div></div>; })}
         {x.type === 'match' && <div className="refine"><span className="hint">Narrow it down</span><div className="pills small">{NARROW.filter(([, had]) => !had.test(x.question)).map(([t]) => t).map((t) => <button key={t} disabled={busy} onClick={() => send(`${x.question} ${t}`)}>{t}</button>)}</div></div>}
         {x.type === 'none' && <p><a href={outside(`veg ${x.question} recipe`)} target="_blank" rel="noreferrer">Search YouTube for “{x.question}”</a></p>}
         {x.vote ? (x.vote === 'helpful' ? <p className="hint">Noted on this screen only. Thanks.</p> : <p className="hint">Nothing is sent by itself. <a href={`https://wa.me/?text=${encodeURIComponent(report(x))}`} target="_blank" rel="noreferrer">Share a report</a> with whoever gave you this link.</p>)

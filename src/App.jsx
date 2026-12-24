@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { byId, ingredients, spices, setOwnRecipes } from './engine/catalog.js';
 import { check, nutrition, blockReason, hasRules, DEFAULT_PROFILE } from './engine/rules.js';
-import { makePlan, emptyPlan, swap, mealCheck, SLOTS, coverage, dailyCalories, options, swapChoices, kitchenMatch, GOALS } from './engine/planner.js';
+import { makePlan, emptyPlan, swap, mealCheck, homeFor, skipOf, SLOTS, coverage, dailyCalories, options, swapChoices, kitchenMatch, GOALS } from './engine/planner.js';
 import { cookMessage, amount, spoons, sideText } from './engine/message.js';
 import { makeOptions, suggestions } from './engine/suggest.js';
 import { iso, addDays, syncLists } from './engine/lists.js';
@@ -59,9 +59,9 @@ export default function App() {
     return out;
   };
   /** Puts a chosen dish on a chosen day, starting or lengthening the plan if needed. */
-  const addDish = (id, length, d, slot) => {
+  const addDish = (id, length, d, slot, skip) => {
     const base = plan && !over ? [...plan, ...emptyPlan(Math.max(0, length - plan.length))] : emptyPlan(length);
-    const out = swap(home, base, d, slot, id, { anyTime: true });
+    const out = swap(home, base, d, slot, id, { anyTime: true, skip });
     if (out.ok) setState((s) => ({ ...s, plan: out.days, start: plan && !over ? s.start : today(), home: { ...s.home, days: Math.max(length, base.length) } }));
     return out;
   };
@@ -84,16 +84,16 @@ export default function App() {
       <header><img src="/favicon.svg" alt="" width="30" height="30" /><strong>HustleBite</strong><span>Fuel your hustle</span></header>
       <main>
         {note && <p className="note" role="status">{note} <button className="link" onClick={() => setNote('')}>Close</button></p>}
-        {tab === 'home' && <Home {...{ home, setHome, clear, setDish, favourites, toggleDish }} build={() => build(false)} add={setAdding} />}
+        {tab === 'home' && <Home {...{ home, setHome, clear, setDish, favourites, toggleDish }} build={() => build(false)} add={(id) => setAdding({ id, skip: null })} />}
         {tab === 'week' && (plan ? <Week {...{ home, plan, start: state.start, doSwap, setSwapping, update, setDish, setTab, fillGaps }} build={() => build(true)} /> : <Empty go={() => setTab('home')} />)}
         {tab === 'send' && (plan ? <Send {...{ home, plan, start: state.start, lang: state.lang, update }} /> : <Empty go={() => setTab('home')} />)}
         {tab === 'shop' && <Shopping {...{ lists: state.lists, listId: state.listId, plan, start: state.start, update }} />}
-        {tab === 'find' && <Discover {...{ view, setView, query, setQuery, searchVideos, home, setDish, add: setAdding, favourites, toggleDish, own, saveOwn, removeOwn, videos, toggleVideo }} />}
+        {tab === 'find' && <Discover {...{ view, setView, query, setQuery, searchVideos, home, setDish, add: (id, limits) => setAdding({ id, skip: skipOf(limits) }), favourites, toggleDish, own, saveOwn, removeOwn, videos, toggleVideo }} />}
       </main>
       <nav aria-label="Main">{tabs.map(([id, label]) => <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>{label}</button>)}</nav>
       {swapping && plan && <SwapSheet {...swapping} home={home} plan={plan} start={state.start} doSwap={doSwap} close={() => setSwapping(null)} goHome={() => { setSwapping(null); setTab('home'); }} />}
-      {adding && <AddSheet id={adding} plan={over ? null : plan} start={plan && !over ? state.start : today()} home={home} addDish={addDish} close={() => setAdding(null)} goWeek={() => { setAdding(null); setTab('week'); }} />}
-      {dish && <Dish {...dish} home={home} saved={favourites.includes(dish.id)} toggle={() => toggleDish(dish.id)} add={() => { setAdding(dish.id); setDish(null); }} close={() => setDish(null)} />}
+      {adding && <AddSheet {...adding} plan={over ? null : plan} start={plan && !over ? state.start : today()} home={home} addDish={addDish} close={() => setAdding(null)} goWeek={() => { setAdding(null); setTab('week'); }} />}
+      {dish && <Dish {...dish} home={home} saved={favourites.includes(dish.id)} toggle={() => toggleDish(dish.id)} add={() => { setAdding({ id: dish.id, skip: skipOf(dish.limits) }); setDish(null); }} close={() => setDish(null)} />}
     </>
   );
 }
@@ -151,7 +151,10 @@ function OldRules({ p, setHome }) {
 }
 
 /** "Add to plan" for any dish: how long the plan is, which day and which meal. */
-function AddSheet({ id, plan, start, home, addDish, close, goWeek }) {
+/** "without onion and garlic", "as Jain" */
+const skipText = (k) => (k.jain ? 'as Jain' : '') + (k.noOnionGarlic || k.avoid.length ? `${k.jain ? ', ' : ''}without ${[...(k.noOnionGarlic ? ['onion', 'garlic'] : []), ...k.avoid.map((i) => ingredients[i].en.toLowerCase())].filter((x, i, a) => a.indexOf(x) === i).join(', ')}` : '');
+
+function AddSheet({ id, skip, plan, start, home, addDish, close, goWeek }) {
   const r = byId.get(id); const [length, setLength] = useState(plan?.length ?? home.days);
   const [d, setD] = useState(0); const [slot, setSlot] = useState(r.slots.includes('dinner') ? 'dinner' : r.slots[0]); const [done, setDone] = useState(''); const [why, setWhy] = useState('');
   useEffect(() => { const k = (e) => e.key === 'Escape' && close(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [close]);
@@ -165,7 +168,7 @@ function AddSheet({ id, plan, start, home, addDish, close, goWeek }) {
           <Pills label="Day" value={d} set={setD} options={Array.from({ length }, (_, i) => [i, dayName(start, i, { weekday: 'short', day: 'numeric', month: 'short' })])} />
           <Pills label="Meal" value={slot} set={setSlot} options={SLOTS.map((x) => [x, cap(x)])} />
           {there && there !== id && <p className="note">This replaces {byId.get(there)?.en}.</p>}{why && <p className="note" role="alert">{why}</p>}
-          <button className="main" onClick={() => { const out = addDish(id, length, d, slot); if (out.ok) setDone(`Added to ${dayName(start, d, { weekday: 'long', day: 'numeric', month: 'short' })}, ${slot}.`); else setWhy(`Not added: ${out.reason}.`); }}>Add to plan</button></>}
+          <button className="main" onClick={() => { const out = addDish(id, length, d, slot, skip); if (out.ok) setDone(`Added to ${dayName(start, d, { weekday: 'long', day: 'numeric', month: 'short' })}, ${slot}.`); else setWhy(`Not added: ${out.reason}.`); }}>Add to plan</button></>}
     </div></div>
   );
 }
@@ -193,9 +196,9 @@ function Kitchen({ have, profile, set }) {
 function SwapSheet({ d, slot, home, plan, start, doSwap, close, goHome }) {
   const [more, setMore] = useState(false);
   useEffect(() => { const k = (e) => e.key === 'Escape' && close(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [close]);
-  const now = plan[d].find((m) => m.slot === slot).dish; const { matches, others } = swapChoices(home, plan, d, slot);
+  const { dish: now, skip: asked } = plan[d].find((m) => m.slot === slot); const { matches, others } = swapChoices(home, plan, d, slot);
   const have = home.have.length > 0; const first = have ? matches : others.slice(0, 8); const rest = have ? others : others.slice(8);
-  const Row = ({ x }) => { const r = byId.get(x.id); const n = nutrition(check(r, home.profile));
+  const Row = ({ x }) => { const r = byId.get(x.id); const n = nutrition(check(r, homeFor({ skip: asked }, home).profile));
     return <li><button className="choice" onClick={() => { doSwap(d, slot, x.id); close(); }}><b>{r.en}</b><span>{r.minutes} min · about {Math.round(n.kcal)} kcal · {Math.round(n.protein)} g protein</span>
       {x.uses.length > 0 && <span className="have">Uses your {words(x.uses)}</span>}{have && x.needs.length > 0 && <span>Also needs {words(x.needs)}</span>}
       {x.plannedDay !== null && <span>Already planned for {dayName(start, x.plannedDay, { weekday: 'long' })}</span>}{!x.onGoal && <em>Misses your {GOALS[home.goal].name.toLowerCase()} goal</em>}</button></li>; };
@@ -203,6 +206,7 @@ function SwapSheet({ d, slot, home, plan, start, doSwap, close, goHome }) {
     <div className="sheet" role="dialog" aria-modal="true" aria-label={`Swap ${slot}`} onClick={(e) => e.target === e.currentTarget && close()}><div>
       <button className="close" onClick={close} autoFocus>Close</button>
       <h1>{now ? 'Swap' : 'Choose'} {dayName(start, d, { weekday: 'long' })} {slot}</h1>{now && <p className="lead">Instead of {byId.get(now).en}</p>}
+      {asked && <p className="note">You asked for this meal {skipText(asked)}, so every option here is too.</p>}
       {have ? <p>{matches.length ? `${matches.length} ${matches.length === 1 ? 'dish uses' : 'dishes use'} what’s in your kitchen.` : 'No other dish for this meal uses what’s in your kitchen.'}</p>
         : <p className="note">Tell us what’s in your kitchen to see matching dishes first. <button className="link" onClick={goHome}>Add ingredients</button></p>}
       <ul className="choices">{first.map((x) => <Row key={x.id} x={x} />)}</ul>
@@ -230,7 +234,7 @@ function Week({ home, plan, start, doSwap, setSwapping, update, setDish, setTab,
             const uses = kitchenMatch(r, home).uses;
             const n = nutrition(s); const ok = GOALS[home.goal].test(n, m.slot === 'breakfast');
             return <div className="meal" key={m.slot}>
-              <button className="open" onClick={() => setDish({ id: m.dish })}><small>{cap(m.slot)}</small><b>{r.en}</b><span>{r.minutes} min · about {Math.round(n.kcal)} kcal · {Math.round(n.protein)} g protein{m.anyTime && r.ahead ? ` · ${r.ahead.en.toLowerCase()}` : ''}{!ok && <em> · misses goal</em>}</span>{uses.length > 0 && <span className="have">Uses your {words(uses)}</span>}</button>
+              <button className="open" onClick={() => setDish({ id: m.dish, limits: m.skip ? homeFor(m, home).profile : undefined })}><small>{cap(m.slot)}</small><b>{r.en}</b><span>{r.minutes} min · about {Math.round(n.kcal)} kcal · {Math.round(n.protein)} g protein{m.anyTime && r.ahead ? ` · ${r.ahead.en.toLowerCase()}` : ''}{!ok && <em> · misses goal</em>}</span>{uses.length > 0 && <span className="have">Uses your {words(uses)}</span>}{m.skip && <span>Made {skipText(m.skip)}</span>}</button>
               <button aria-label={`Swap ${r.en}`} onClick={() => setSwapping({ d, slot: m.slot })} disabled={options(home, m.slot).length < 2}>Swap</button>
               <button aria-pressed={!!m.locked} onClick={() => lock(d, m.slot)}>{m.locked ? 'Locked' : 'Lock'}</button></div>;
           })}</div>))}

@@ -1,8 +1,22 @@
 import { recipes, byId, ingredients } from './catalog.js';
-import { check, nutrition, plate } from './rules.js';
+import { check, hasRules, nutrition, plate } from './rules.js';
+
+/** What the person asked this one meal to leave out ("Jain", "without garlic"), kept with the meal so the cook's message says it too. */
+export function skipOf(limits) {
+  if (!limits || !hasRules(limits)) return null;
+  const { jain, noOnionGarlic, noGreens, avoid } = limits;
+  return { jain, noOnionGarlic, noGreens, avoid };
+}
+
+/** The home as it applies to one meal: saved settings plus whatever was asked for that meal. */
+export function homeFor(m, home) {
+  const k = m?.skip; const p = home.profile;
+  if (!k) return home;
+  return { ...home, profile: { ...p, jain: p.jain || k.jain, noOnionGarlic: p.noOnionGarlic || k.noOnionGarlic, noGreens: p.noGreens || k.noGreens, avoid: [...new Set([...p.avoid, ...k.avoid])] } };
+}
 
 /** Re-checks a planned meal. `anyTime` marks one the person added knowing it runs over their time limit; food rules still apply. */
-export const mealCheck = (m, home) => check(byId.get(m.dish), home.profile, { ignoreTime: !!m.anyTime });
+export const mealCheck = (m, home) => check(byId.get(m.dish), homeFor(m, home).profile, { ignoreTime: !!m.anyTime });
 
 export const SLOTS = ['breakfast', 'lunch', 'dinner'];
 export const GOALS = {
@@ -78,8 +92,11 @@ export function makePlan(home, previous, random = Math.random) {
 }
 
 /** Swaps one meal. A dish the home may not eat is refused, whoever asks for it. */
-export function swap(home, days, d, slot, wanted, { anyTime = false, random = Math.random } = {}) {
+export function swap(base, days, d, slot, wanted, { anyTime = false, random = Math.random, skip } = {}) {
   const current = days[d].find((m) => m.slot === slot);
+  // A swapped meal keeps what it was asked to leave out, unless the new dish brings its own answer.
+  const keep = skip === undefined ? current.skip : skip;
+  const home = homeFor({ skip: keep }, base);
   if (wanted) {
     const recipe = byId.get(wanted);
     const verdict = recipe ? check(recipe, home.profile, { ignoreTime: anyTime }) : { ok: false, reason: 'not in the catalog' };
@@ -87,15 +104,15 @@ export function swap(home, days, d, slot, wanted, { anyTime = false, random = Ma
     if (!verdict.ok) return { days, ok: false, reason: verdict.reason, timeOnly: !!recipe && check(recipe, home.profile, { ignoreTime: true }).ok };
   }
   const dish = wanted ?? pick(home, days, d, slot, [current.dish], random) ?? current.dish;
-  return { ok: true, days: days.map((day, i) => (i === d ? day.map((m) => (m.slot === slot ? { slot, dish, locked: !!wanted, ...(anyTime && { anyTime }) } : m)) : day)) };
+  return { ok: true, days: days.map((day, i) => (i === d ? day.map((m) => (m.slot === slot ? { slot, dish, locked: !!wanted, ...(anyTime && { anyTime }), ...(keep && { skip: keep }) } : m)) : day)) };
 }
 
 /**
  * Every dish that could replace this meal, best first. `matches` use something from the kitchen list;
  * `others` don't. All of them already pass the home's food rules and time limit.
  */
-export function swapChoices(home, days, d, slot) {
-  const current = days[d].find((m) => m.slot === slot).dish;
+export function swapChoices(base, days, d, slot) {
+  const meal = days[d].find((m) => m.slot === slot); const current = meal.dish; const home = homeFor(meal, base);
   const all = options(home, slot).filter((r) => r.id !== current).map((r) => {
     const onGoal = meetsGoal(r, slot, home);
     const day = days.findIndex((ms) => ms.some((m) => m.dish && family(m.dish) === family(r.id) && !(ms === days[d] && m.slot === slot)));
@@ -131,5 +148,5 @@ export function dailyCalories(home, days) {
 /** How many slots in this plan meet the chosen goal. Shown as it is, never rounded up by relaxing a rule. */
 export function coverage(home, days) {
   const meals = days.flat();
-  return { filled: meals.filter((m) => m.dish).length, onGoal: meals.filter((m) => m.dish && meetsGoal(byId.get(m.dish), m.slot, home, m.anyTime)).length, total: meals.length };
+  return { filled: meals.filter((m) => m.dish).length, onGoal: meals.filter((m) => m.dish && meetsGoal(byId.get(m.dish), m.slot, homeFor(m, home), m.anyTime)).length, total: meals.length };
 }

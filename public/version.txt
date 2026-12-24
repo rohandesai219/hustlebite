@@ -1,1 +1,1 @@
-1.5.0 kitchen follow-up, add to plan, weekly shopping lists
+1.5.1 left-out ingredients stay with the meal

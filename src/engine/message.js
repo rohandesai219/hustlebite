@@ -1,5 +1,6 @@
 import { byId, ingredients, spices } from './catalog.js';
-import { check, neverUse } from './rules.js';
+import { neverUse } from './rules.js';
+import { mealCheck } from './planner.js';
 
 export function amount(id, g, lang = 'en') {
   const hi = lang === 'hi';
@@ -43,10 +44,15 @@ export function cookMessage(home, day, date, lang = 'en') {
   const labels = new Set(); let missing = 0;
   for (const m of day) {
     const r = m.dish && byId.get(m.dish);
-    const s = r && check(r, home.profile, { ignoreTime: !!m.anyTime });
+    const s = r && mealCheck(m, home);
     if (!s?.ok) { missing++; out.push('', hi ? `${SLOT[m.slot][1]}: तय नहीं है` : `${SLOT[m.slot][0]}: not decided yet`); continue; }
     s.labelCheck.forEach((id) => labels.add(id));
     out.push('', `${SLOT[m.slot][+hi]}: *${hi ? r.hi : r.en}* (${r.minutes} ${hi ? 'मिनट' : 'min'})`);
+    if (m.skip) { // asked for this meal only, so it is written next to this meal
+      const ids = neverUse(m.skip).filter((id) => !never.includes(id));
+      if (ids.length) out.push(hi ? `⚠️ *इसमें बिल्कुल न डालें:* ${ids.map(name).join(', ')}।` : `⚠️ *NEVER USE in this dish:* ${ids.map(name).join(', ')}.`);
+      if (m.skip.jain && !home.profile.jain) out.push(hi ? 'दही को दाल, बेसन या सोया के साथ न मिलाएं।' : 'Do not mix curd with dal, besan or soya.');
+    }
     if (r.ahead) out.push(`${hi ? 'पहले से' : 'Before'}: ${r.ahead[lang]}`);
     out.push(s.items.map((i) => `• ${name(i.id)}: ${amount(i.id, i.g * home.people, lang)}`).join('\n'));
     out.push(`${hi ? 'मसाले' : 'Spices'}: ${r.spices.map((x) => `${spices[x.id][lang]} ${spoons(x.tsp * home.people, lang)}`).join(', ')}`);

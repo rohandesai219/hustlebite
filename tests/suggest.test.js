@@ -49,3 +49,22 @@ test('without saved food rules, limits typed in Ask still hold', () => {
   for (const c of answer('jain dinner', h).cards) assert.ok(!c.items.some((i) => ['onion', 'garlic', 'potato', 'ginger'].includes(i.id)), c.id);
   for (const c of answer('dal without garlic', h).cards) assert.ok(!c.items.some((i) => i.id === 'garlic'));
 });
+
+test('a dish asked for without onion and garlic stays that way in the plan, the shopping list and the message', async () => {
+  const { answer } = await import('../src/engine/ask.js'); const { emptyPlan, swap, skipOf, shopping, swapChoices } = await import('../src/engine/planner.js');
+  const { cookMessage } = await import('../src/engine/message.js'); const { byId } = await import('../src/engine/catalog.js'); const { DEFAULT_PROFILE } = await import('../src/engine/rules.js');
+  const h = { days: 1, people: 4, goal: 'balanced', have: [], favourites: [], profile: DEFAULT_PROFILE }; let tried = 0;
+  for (const [q, ban] of [['paneer without onion and garlic', ['onion', 'garlic']], ['jain dal', ['onion', 'garlic', 'ginger', 'potato']], ['jain paneer', ['onion', 'garlic', 'ginger', 'potato']]]) {
+    const a = answer(q, h); const skip = skipOf(a.limits);
+    for (const c of a.cards) {
+      const slot = byId.get(c.id).slots[0]; const out = swap(h, emptyPlan(1), 0, slot, c.id, { anyTime: true, skip }); assert.ok(out.ok, c.id); tried++;
+      const bought = shopping(h, out.days).flatMap(([, l]) => l.map((i) => i.id)); assert.ok(!bought.some((i) => ban.includes(i)), `${c.id} buys ${bought}`);
+      const { text } = cookMessage(h, out.days[0], new Date()); assert.match(text, /NEVER USE in this dish:.*Onion/i);
+      assert.ok(!text.split('\n').some((l) => ban.some((b) => l.toLowerCase().startsWith(`• ${b}:`))), c.id);
+      if (slot !== 'breakfast') { const next = swap(h, out.days, 0, slot); assert.deepEqual(next.days[0].find((m) => m.slot === slot).skip, skip); }
+      const all = swapChoices(h, out.days, 0, slot); assert.ok([...all.matches, ...all.others].every((x) => !byId.get(x.id).items.some((i) => !i.optional && ban.includes(i.id))));
+      assert.equal(swap(h, out.days, 0, slot, c.id, { anyTime: true, skip: null }).days[0].find((m) => m.slot === slot).skip, undefined);
+    }
+  }
+  assert.ok(tried >= 12);
+});

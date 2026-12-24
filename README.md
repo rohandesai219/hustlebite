@@ -20,7 +20,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 48 tests
+npm test         # 49 tests
 npm run audit:catalog
 ```
 
