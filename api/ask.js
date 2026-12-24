@@ -62,7 +62,7 @@ export default async function handler(req, res) {
   const home = cleanHome(req.body.home);
   const log = { catalog: CATALOG_VERSION, model: null, fallback: null };
   let vector = null;
-  if (KEY() && !gate(question) && !recognised(question)) {
+  if (KEY() && !gate(question, home.profile) && !recognised(question)) {
     try { vector = await vectorRank(question); } catch (e) { log.fallback = e.message; }
   }
   const result = answer(question, home, vector);

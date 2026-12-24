@@ -26,7 +26,7 @@ export function meetsGoal(recipe, slot, home, anyTime = false) {
 }
 
 /** Used in small amounts or assumed to be in every kitchen, so never listed as "also needs". */
-const BASICS = ['oil', 'ginger', 'chilli', 'coriander', 'curryleaf', 'lemon', 'garlic', 'sugar'];
+const BASICS = ['oil', 'ghee', 'ginger', 'chilli', 'coriander', 'curryleaf', 'lemon', 'garlic', 'sugar'];
 
 /** Which of the ingredients at home a dish uses, and which main ones are still missing. */
 export function kitchenMatch(recipe, home) {
@@ -104,6 +104,8 @@ export function swapChoices(home, days, d, slot) {
   }).sort((a, b) => b.score - a.score || byId.get(a.id).minutes - byId.get(b.id).minutes);
   return home.have?.length ? { matches: all.filter((x) => x.uses.length), others: all.filter((x) => !x.uses.length) } : { matches: [], others: all };
 }
+
+export const emptyPlan = (days) => Array.from({ length: days }, () => SLOTS.map((slot) => ({ slot, dish: null, locked: false })));
 
 export function shopping(home, days) {
   const sum = new Map();

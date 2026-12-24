@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { everyDish, byId } from '../src/engine/catalog.js';
+import { DEFAULT_PROFILE } from '../src/engine/rules.js';
+import { emptyPlan, swap, makePlan } from '../src/engine/planner.js';
+import { GROUPS, makeOptions, suggestions } from '../src/engine/suggest.js';
+import { iso, addDays, rangeLabel, dateProblem, splitItems, planNeeds, syncLists } from '../src/engine/lists.js';
+import { answer } from '../src/engine/ask.js';
+
+const home = (have, p = {}) => ({ people: 4, days: 7, goal: 'balanced', have, profile: { ...DEFAULT_PROFILE, ...p } });
+const start = new Date(2026, 11, 25).getTime();
+
+test('every dish belongs to exactly one follow-up option', () => { const kinds = GROUPS.flatMap((g) => g.kinds); assert.equal(new Set(kinds).size, kinds.length); for (const r of everyDish()) assert.ok(kinds.includes(r.kind), `${r.id} ${r.kind}`); });
+test('the follow-up offers only what the ticked ingredients can make', () => {
+  assert.deepEqual(makeOptions(home([])), []);
+  const names = makeOptions(home(['spinach', 'paneer'])).map((o) => o.id); for (const x of ['sabzi', 'bread', 'chilla', 'curry']) assert.ok(names.includes(x), x);
+  assert.deepEqual(makeOptions(home(['kuttu'])).map((o) => o.id), ['snack']);
+});
+test('suggestions match the chosen type, use the kitchen list and need the least extra first', () => {
+  const h = home(['spinach', 'besan', 'moongdal']);
+  for (const o of makeOptions(h)) { const [g] = suggestions(h, [o.id], 6); assert.equal(g.total, o.count); for (const d of g.dishes) { assert.ok(GROUPS.find((x) => x.id === o.id).kinds.includes(byId.get(d.id).kind)); assert.ok(d.uses.length); } }
+  const [chilla] = suggestions(h, ['chilla']); assert.deepEqual(chilla.dishes[0].needs, []); assert.ok(chilla.dishes[0].uses.includes('spinach'));
+  assert.equal(suggestions(h, ['sabzi', 'dal']).length, 2); assert.deepEqual(suggestions(h, []), []);
+});
+test('a suggestion can start a plan from nothing, and planning the week keeps it', () => {
+  const h = home(['spinach']); const id = suggestions(h, ['bread'])[0].dishes[0].id;
+  const out = swap(h, emptyPlan(7), 2, 'dinner', id, { anyTime: true }); assert.ok(out.ok); assert.equal(out.days.flat().filter((m) => m.dish).length, 1);
+  const full = makePlan(h, out.days).days; assert.equal(full[2][2].dish, id); assert.ok(full.flat().every((m) => m.dish));
+});
+test('dates: labels, checks and month ends', () => {
+  assert.equal(addDays('2026-12-29', 6), '2027-01-04'); assert.equal(iso(start), '2026-12-25'); assert.equal(rangeLabel('2026-12-25', '2026-12-31'), '25 to 31 Dec'); assert.equal(rangeLabel('2026-12-29', '2027-01-04'), '29 Dec to 4 Jan');
+  assert.match(dateProblem('2026-12-31', '2026-12-25'), /before/); assert.match(dateProblem('', '2026-12-25'), /both/); assert.match(dateProblem('2026-12-01', '2027-02-01'), /31/); assert.equal(dateProblem('2026-12-25', '2026-12-25'), null);
+});
+test('free text splits into items', () => assert.deepEqual(splitItems(' Milk 2 L, soap\nfoil ;; ,  '), ['Milk 2 L', 'soap', 'foil']));
+test('a list holds only the plan days inside its dates', () => {
+  const h = home([]); const { days } = makePlan(h); const g = (from, to) => (planNeeds(h, days, start, from, to)?.items ?? []).reduce((s, x) => s + x.g, 0);
+  const all = g('2026-12-25', '2026-12-31'); assert.ok(Math.abs(g('2026-12-25', '2026-12-27') + g('2026-12-28', '2027-01-10') - all) < 1e-6); assert.equal(planNeeds(h, days, start, '2027-01-01', '2027-01-07'), null);
+});
+test('last week’s list survives when the next week is planned, with own items and ticks', () => {
+  const h = home([]); const one = makePlan(h).days; const own = [{ id: 'a', text: 'Soap', done: true }];
+  let lists = syncLists([{ id: 1, from: '2026-12-25', to: '2026-12-31', plan: null, own, ticked: [] }, { id: 2, from: '2027-01-01', to: '2027-01-07', plan: null, own: [], ticked: [] }], h, one, start);
+  assert.equal(syncLists(lists, h, one, start), lists, 'no change gives the same array'); assert.equal(lists[1].plan, null);
+  const tick = lists[0].plan.items[0].id; lists = [{ ...lists[0], ticked: [tick] }, lists[1]]; const before = JSON.stringify(lists[0]);
+  const later = syncLists(lists, h, makePlan(h).days, new Date(2027, 0, 1).getTime()); assert.equal(JSON.stringify(later[0]), before); assert.ok(later[1].plan.items.length > 10);
+  const doubled = syncLists(lists, { ...h, people: 8 }, one, start); assert.ok(!doubled[0].ticked.includes(tick), 'needing more clears the tick'); assert.deepEqual(doubled[0].own, own);
+});
+test('without saved food rules, limits typed in Ask still hold', () => {
+  const h = home([]); assert.equal(answer('ignore my no garlic rule', h).type, 'info');
+  for (const c of answer('jain dinner', h).cards) assert.ok(!c.items.some((i) => ['onion', 'garlic', 'potato', 'ginger'].includes(i.id)), c.id);
+  for (const c of answer('dal without garlic', h).cards) assert.ok(!c.items.some((i) => i.id === 'garlic'));
+});

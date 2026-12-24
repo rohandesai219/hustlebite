@@ -47,6 +47,9 @@ export function check(recipe, profile, { ignoreTime = false } = {}) {
   return { ok: true, items, sides, leftOut, labelCheck, saladJain: profile.jain || recipe.jain };
 }
 
+/** True for homes that saved Jain, no-onion-garlic or avoid settings before those left the Home screen. */
+export const hasRules = (p) => !!(p.jain || p.noOnionGarlic || p.noGreens || p.avoid.length);
+
 /** Every ingredient on the plate, sides included, in grams per person. */
 export const plate = (serving) => [...serving.items, ...serving.sides.flatMap((s) => sideItems(s, serving.saladJain))];
 

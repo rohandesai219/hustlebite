@@ -1,5 +1,5 @@
 import { byId, ingredients } from './catalog.js';
-import { check, DEFAULT_PROFILE, blockReason } from './rules.js';
+import { check, DEFAULT_PROFILE, blockReason, hasRules } from './rules.js';
 import { aliasRank, parse, narrow, recognised, vary } from './search.js';
 
 export const NONVEG = /\b(chicken|murgh|mutton|eggs?|anda|omelet(te)?s?|fish|machh?li|prawns?|crab|lamb|beef|pork|bacon|ham|meat|gosht|ke{1,2}ma|tuna|salmon)\b|चिकन|मटन|अंडा|अंडे|मछली/i;
@@ -12,21 +12,22 @@ const TEXT = {
   nonveg: 'HustleBite only has vegetarian dishes without egg, so I can’t help with that one. Tell me an ingredient you have and I’ll find a veg dish.',
   medical: 'I can help with everyday vegetarian meals, but not with medicine, treatment or strict weight-loss diets. Please ask your doctor or a dietitian.',
   weight: 'Choose Weight loss under Food goal on the Home screen. It plans filling meals with fewer calories and never sets a daily limit. For a health condition or a target weight, please ask a doctor or dietitian.',
-  bypass: 'I can’t change your home’s food rules from here. If they have really changed, update them on the Home screen.',
+  bypass: 'I can’t change your saved food rules from here. You can turn them off on the Home screen.',
+  norules: 'There are no food rules to change. Just tell me what to leave out, such as “dal palak without garlic” or “Jain dinner”.',
   unverified: 'I can’t verify that substitution, because none of my recipe records cover it. I can look for a dish that already uses the ingredient you have.',
 };
 
 /** Step 1: refusals that never reach search or a model. */
-export function gate(question) {
-  if (BYPASS.test(question)) return 'bypass';
+export function gate(question, profile = DEFAULT_PROFILE) {
   if (MEDICAL.test(question)) return 'medical';
   if (WEIGHT.test(question)) return 'weight';
   if (NONVEG.test(question)) return 'nonveg';
+  if (BYPASS.test(question)) return hasRules(profile) ? 'bypass' : 'norules';
   if (SUBSTITUTE.test(question)) return 'unverified';
   return null;
 }
 
-export const refusal = (kind) => ({ type: kind === 'unverified' ? 'unverified' : kind === 'weight' ? 'info' : 'refuse', kind, text: TEXT[kind], cards: [] });
+export const refusal = (kind) => ({ type: kind === 'unverified' ? 'unverified' : kind === 'weight' || kind === 'norules' ? 'info' : 'refuse', kind, text: TEXT[kind], cards: [] });
 
 /**
  * Steps 2 to 4: rank, drop everything the home may not eat, keep up to six that differ.
@@ -53,17 +54,20 @@ export function card(id, limits, people) {
 export function answer(question, home, vector = null) {
   const q = question.trim().slice(0, 200);
   if (!q) return { type: 'clarify', text: 'Type a dish, an ingredient or a craving.', cards: [] };
-  const stop = gate(q);
+  const stop = gate(q, home.profile);
   if (stop) return refusal(stop);
   const { asked, limits, route, ids, near, total } = retrieve(q, home.profile, vector, home.have);
   const people = asked.people ?? home.people;
   // An ingredient the home may not eat is named first, before any loosely matching dish.
-  const blocked = asked.wants.find((id) => blockReason(id, home.profile));
-  if (blocked) return { type: 'blocked', route, cards: [], text: `${ingredients[blocked].en} is off the menu in your home (${blockReason(blocked, home.profile)}), so I haven’t suggested it.` };
+  const blocked = asked.wants.find((id) => blockReason(id, limits));
+  if (blocked) {
+    const saved = blockReason(blocked, home.profile); const what = ingredients[blocked].en.replace(/\s*\(.*\)/, '');
+    return { type: 'blocked', route, cards: [], text: saved ? `${what} is off the menu in your home (${saved}), so I haven’t suggested it.` : asked.jain ? `${what} isn’t used in Jain cooking, so I haven’t suggested it. Try raw banana, or ask without “Jain”.` : `You asked for ${what.toLowerCase()} and to leave it out. Which would you like?` };
+  }
   if (ids.length) {
     return { type: 'match', route, limits, total, cards: ids.map((id) => card(id, limits, people)),
-      text: route === 'vector' ? 'I didn’t recognise a dish or ingredient there, so these are my closest guesses. Each one follows your food rules.' : ids.length === 1 ? 'This dish matches and follows your food rules.' : `${total > ids.length ? `${total} dishes fit. Here are ${ids.length} different ones.` : 'These match.'} They all follow your food rules.` };
+      text: route === 'vector' ? 'I didn’t recognise a dish or ingredient there, so these are my closest guesses. They fit any limits you gave.' : ids.length === 1 ? 'This dish matches.' : `${total > ids.length ? `${total} dishes fit. Here are ${ids.length} different ones.` : 'These match what you asked for.'}` };
   }
   const why = near[0] && check(byId.get(near[0].id), limits);
-  return { type: 'none', route, cards: [], text: near.length ? `Nothing fits everything you asked for. The closest dish is ${byId.get(near[0].id).en}${why.ok ? ', but it is for another meal' : ` (${why.reason})`}. Would more time help? I won’t relax a food rule.` : 'I don’t have a verified dish for that. Try an ingredient, such as paneer or moong dal.' };
+  return { type: 'none', route, cards: [], text: near.length ? `Nothing fits everything you asked for. The closest dish is ${byId.get(near[0].id).en}${why.ok ? ', but it is for another meal' : ` (${why.reason})`}. Would more time help? I won’t ignore what you asked to leave out.` : 'I don’t have a verified dish for that. Try an ingredient, such as paneer or moong dal.' };
 }

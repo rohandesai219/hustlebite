@@ -9,18 +9,7 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
 const outside = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 const Heart = ({ on, toggle, name }) => <button className="heart" aria-pressed={on} aria-label={`${on ? 'Remove' : 'Save'} ${name} ${on ? 'from' : 'to'} favourites`} onClick={toggle}>{on ? '♥ Saved' : '♡ Save'}</button>;
 
-/** "Add to plan" for any dish. The rule check decides, not this menu. */
-function AddTo({ id, ctx, say }) {
-  const r = byId.get(id); const [ask, setAsk] = useState(null);
-  if (!ctx.plan) return null;
-  const put = (d, slot, opts) => {
-    const out = ctx.doSwap(d, slot, id, opts); setAsk(!out.ok && out.timeOnly ? { d, slot, reason: out.reason } : null);
-    say(out.ok ? `${r.en} added to ${ctx.dayName(d, { weekday: 'long' })} ${slot}.` : out.timeOnly ? '' : `Not added: ${out.reason}.`);
-  };
-  if (ask) return <span className="over" role="alert">It {ask.reason}, which is outside your cooking time. <button onClick={() => put(ask.d, ask.slot, { anyTime: true })}>Add anyway</button><button onClick={() => setAsk(null)}>Cancel</button></span>;
-  return <select aria-label={`Add ${r.en} to a day`} value="" onChange={(e) => { const [d, slot] = e.target.value.split('|'); put(+d, slot); }}>
-    <option value="">Add to plan…</option>{ctx.plan.flatMap((_, d) => r.slots.map((slot) => <option key={`${d}${slot}`} value={`${d}|${slot}`}>{ctx.dayName(d, { weekday: 'short' })} {slot}</option>))}</select>;
-}
+const AddTo = ({ id, ctx }) => <button className="go" onClick={() => ctx.add(id)}>Add to plan</button>;
 
 export default function Discover(ctx) {
   const { view, setView } = ctx;
@@ -53,9 +42,9 @@ function Ask({ ctx }) {
   const vote = (id, v) => setLog((l) => l.map((x) => (x.id === id ? { ...x, vote: v } : x)));
   const report = (x) => `HustleBite report\nQuestion: ${x.question}\nAnswer type: ${x.type} (${x.route ?? 'no search'})\nRecords: ${x.cards.map((c) => c.id).join(', ') || 'none'}\nProblem: ${x.vote}`;
   return (
-    <><h1>Ask HustleBite</h1><p className="lead">Search {(Math.floor((recipes.filter((r) => !r.mine).length + library.length) / 100) * 100).toLocaleString('en-IN')}+ veg recipes by dish, ingredient, region or craving. It never changes your food rules.</p>
+    <><h1>Ask HustleBite</h1><p className="lead">Search {(Math.floor((recipes.filter((r) => !r.mine).length + library.length) / 100) * 100).toLocaleString('en-IN')}+ veg recipes by dish, ingredient, region or craving. Say “without garlic” or “Jain” to leave things out.</p>
       <form onSubmit={(e) => { e.preventDefault(); send(q); }}><input aria-label="Your question" value={q} maxLength={200} onChange={(e) => setQ(e.target.value)} placeholder="Paneer in 20 minutes, no onion" /><button className="main" disabled={busy}>{busy ? 'Looking…' : 'Ask'}</button></form>
-      {!log.length && <><p className="hint">{starters.kitchen ? 'Ideas from your kitchen and home rules' : 'Try one of these'}</p><div className="pills">{starters.list.map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}</div></>}
+      {!log.length && <><p className="hint">{starters.kitchen ? 'Ideas from your kitchen' : 'Try one of these'}</p><div className="pills">{starters.list.map((x) => <button key={x} onClick={() => send(x)}>{x}</button>)}</div></>}
       <p className="hint" role="status">{status}</p>
       {log.map((x) => <article key={x.id}><p className="q">{x.question}</p><p>{x.text}</p>
         {x.cards.map((c) => { const r = byId.get(c.id);
@@ -64,7 +53,7 @@ function Ask({ ctx }) {
             {c.leftOut.length > 0 && <span>Skips {c.leftOut.map((i) => ingredients[i].en.toLowerCase()).join(', ')}</span>}
             {r.library ? <small>{r.cuisine === 'Everyday' ? '' : `${r.cuisine} · `}HustleBite library, not kitchen-tested yet · record {c.id}
               {' · '}<a href={outside(`${r.en} recipe`)} target="_blank" rel="noreferrer">find a video</a></small> : <small>Source: <a href={watch(r.videos[0].id)} target="_blank" rel="noreferrer">{r.videos[0].channel}</a> · record {c.id} · link checked 23 Dec 2026</small>}
-            <div><button onClick={() => setDish({ id: c.id, limits: x.limits, people: c.people })}>See recipe</button><AddTo id={c.id} ctx={ctx} say={say} /><Heart on={favourites.includes(c.id)} toggle={() => toggleDish(c.id)} name={r.en} /></div></div>; })}
+            <div><button onClick={() => setDish({ id: c.id, limits: x.limits, people: c.people })}>See recipe</button><AddTo id={c.id} ctx={ctx} /><Heart on={favourites.includes(c.id)} toggle={() => toggleDish(c.id)} name={r.en} /></div></div>; })}
         {x.type === 'match' && <div className="refine"><span className="hint">Narrow it down</span><div className="pills small">{NARROW.filter(([, had]) => !had.test(x.question)).map(([t]) => t).map((t) => <button key={t} disabled={busy} onClick={() => send(`${x.question} ${t}`)}>{t}</button>)}</div></div>}
         {x.type === 'none' && <p><a href={outside(`veg ${x.question} recipe`)} target="_blank" rel="noreferrer">Search YouTube for “{x.question}”</a></p>}
         {x.vote ? (x.vote === 'helpful' ? <p className="hint">Noted on this screen only. Thanks.</p> : <p className="hint">Nothing is sent by itself. <a href={`https://wa.me/?text=${encodeURIComponent(report(x))}`} target="_blank" rel="noreferrer">Share a report</a> with whoever gave you this link.</p>)
@@ -90,7 +79,7 @@ function Make({ ctx }) {
         {out.leftOut.length > 0 && <span>Left out, as it doesn’t suit this: {names(out.leftOut)}</span>}{out.addedByUs.length > 0 && <span>Added to hold it together: {names(out.addedByUs)}</span>}
         {out.airFryerSaves > 40 && <span>An air fryer would save about {out.airFryerSaves} kcal a person.</span>}
         <ol>{out.recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-        <div>{saved ? <><button onClick={() => setDish({ id: out.recipe.id })}>See amounts</button><AddTo id={out.recipe.id} ctx={ctx} say={say} /><button onClick={() => setView('saved')}>My recipes</button></> : <button onClick={() => { const r = saveOwn(out.recipe); say(r ? 'Saved to My recipes. You can add it to your plan now.' : 'This breaks a food rule, so it wasn’t saved.'); }}>Save recipe</button>}<button onClick={() => searchVideos(out.search)}>Find videos</button></div>
+        <div>{saved ? <><button onClick={() => setDish({ id: out.recipe.id })}>See amounts</button><AddTo id={out.recipe.id} ctx={ctx} /><button onClick={() => setView('saved')}>My recipes</button></> : <button onClick={() => { const r = saveOwn(out.recipe); say(r ? 'Saved to My recipes. You can add it to your plan now.' : 'This uses something you chose to leave out, so it wasn’t saved.'); }}>Save recipe</button>}<button onClick={() => searchVideos(out.search)}>Find videos</button></div>
         <small>Not kitchen-tested. Taste and adjust, and check that everything is cooked through.</small></div>}
       <p className="hint" role="status">{status}</p></>
   );
@@ -124,7 +113,7 @@ function Videos({ ctx }) {
     <><h1>Search YouTube</h1><p className="lead">Any chef, any channel. Save the ones you like.</p>
       <form onSubmit={(e) => { e.preventDefault(); search(); }}><input type="search" aria-label="Search recipe videos" value={query} maxLength={90} onChange={(e) => setQuery(e.target.value)} placeholder="Undhiyu, air fryer paneer…" /><button className="main" disabled={busy}>{busy ? 'Looking…' : 'Search'}</button></form>
       <div className="pills small" role="group" aria-label="Video language">{[['', 'Any language'], ['en', 'English'], ['hi', 'हिन्दी'], ['gu', 'ગુજરાતી']].map(([v, t]) => <button key={t} aria-pressed={lang === v} onClick={() => setLang(v)}>{t}</button>)}</div>
-      {strict && <p className="note">These videos aren’t checked against your food rules. A chef may use onion, garlic or anything else.</p>}
+      {strict && <p className="note">These videos aren’t checked against the food rules you saved. A chef may use onion, garlic or anything else.</p>}
       <div role="status">{why && <p>{why} <a href={outside(`veg ${asked} recipe`)} target="_blank" rel="noreferrer">Search “{asked}” on YouTube</a>, then paste a link below to save it.</p>}{items?.length === 0 && <p>No videos found. Try fewer words.</p>}</div>
       {items?.map((v) => <Video key={v.id} v={v} on={videos.some((x) => x.id === v.id)} toggle={() => toggleVideo(v)} />)}
       <form onSubmit={paste}><input aria-label="YouTube link" value={link} onChange={(e) => setLink(e.target.value)} placeholder="Or paste a YouTube link" /><button>Save</button></form><p className="hint" role="status">{msg}</p>
@@ -137,7 +126,7 @@ function Saved({ ctx }) {
   const { home, favourites, toggleDish, own, removeOwn, videos, toggleVideo, setDish } = ctx;
   const [status, say] = useState('');
   const Row = ({ id, children }) => { const r = byId.get(id); if (!r) return null; const s = check(r, home.profile, { ignoreTime: true });
-    return <div className="card"><b>{r.en}</b><span>{r.minutes} min{r.ahead && ` · ${r.ahead.en.toLowerCase()}`}</span>{!s.ok && <em>Not allowed by your food rules now ({s.reason})</em>}<div>{s.ok && <><button onClick={() => setDish({ id })}>See recipe</button><AddTo id={id} ctx={ctx} say={say} /></>}{children}</div></div>; };
+    return <div className="card"><b>{r.en}</b><span>{r.minutes} min{r.ahead && ` · ${r.ahead.en.toLowerCase()}`}</span>{!s.ok && <em>Left out by the food rules you saved ({s.reason})</em>}<div>{s.ok && <><button onClick={() => setDish({ id })}>See recipe</button><AddTo id={id} ctx={ctx} /></>}{children}</div></div>; };
   const dishes = favourites.filter((id) => !own.some((r) => r.id === id));
   return (
     <><h1>Favourites</h1><p className="lead">Your plan picks favourite dishes more often. Everything here stays in this browser.</p><p className="hint" role="status">{status}</p>

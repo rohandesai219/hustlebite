@@ -2,11 +2,16 @@
 
 **Live app:** https://hustlebite.vercel.app
 
-Plan a week of vegetarian meals that follow your home's food rules, then send your cook the exact quantities on WhatsApp, in English or Hindi.
+Turn what's in your kitchen into a week of vegetarian meals, then send your cook the exact quantities on WhatsApp, in English or Hindi.
 
-<p><img src="docs/screens/week.png" width="200" alt="Week plan"> <img src="docs/screens/swap.png" width="200" alt="Swap choices based on the kitchen list"> <img src="docs/screens/send.png" width="200" alt="Hindi message for the cook"> <img src="docs/screens/make.png" width="200" alt="Make my own recipe"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
+<p><img src="docs/screens/home.png" width="200" alt="Kitchen list and follow-up question"> <img src="docs/screens/suggestions.png" width="200" alt="Suggested dishes"> <img src="docs/screens/shopping.png" width="200" alt="Shopping list for one week"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
 
-Pick what's in your kitchen on Home. The plan uses those ingredients first, and Swap lists every dish that fits, showing what it uses and what else it needs.
+1. Tick what's in your kitchen.
+2. Choose what you feel like making: sabzi, roti and paratha, chilla, dal and so on. Only types your ingredients can make are offered.
+3. See dishes ranked by how much of your kitchen they use and how little else they need, and add any of them to a day in your plan. Or let the app fill the week.
+4. Keep shopping lists by date range, with groceries from your plan plus anything you type in.
+
+There are no food-rule settings. In Ask, say "Jain" or "without garlic" to leave things out.
 
 Also in the app: a weight loss goal with a calorie floor, **Make my own** (a recipe from your ingredients and cooking method, from fixed rules), YouTube search for any channel, and favourites.
 
@@ -15,7 +20,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 39 tests
+npm test         # 48 tests
 npm run audit:catalog
 ```
 
@@ -33,13 +38,15 @@ To switch on YouTube search inside the app, add `YOUTUBE_API_KEY` (YouTube Data 
 
 | Part | File | Uses AI? |
 |---|---|---|
-| Food rules | `src/engine/rules.js` | No. Plan, swap, lock, search, shopping and the message all call it |
+| Ingredient and time checks | `src/engine/rules.js` | No |
+| Follow-up question and suggestions | `src/engine/suggest.js` | No |
+| Shopping lists by date | `src/engine/lists.js` | No |
 | Week plan and shopping | `src/engine/planner.js` | No |
 | Cook message | `src/engine/message.js` | No |
 | Dish search | `src/engine/search.js` | No. Vectors are a fallback in `api/ask.js` |
 | Recipe library | `src/engine/library.js` | No |
 | Ask | `api/ask.js` | Vectors only when alias search recognises nothing; a model may write the reply |
-| Make my own | `src/engine/make.js` | No. Fixed cooking rules, then the same food-rule check |
+| Make my own | `src/engine/make.js` | No. Fixed cooking rules, then the same ingredient check |
 | YouTube search | `api/youtube.js` | No |
 | Reply check | `src/engine/guard.js` | No. Rejects links, numbers and ingredients that are not in the records |
 
