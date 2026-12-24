@@ -11,8 +11,8 @@ const SUBSTITUTE = /\b(replace|substitut\w*|instead of|swap .* (for|with))\b|क
 const TEXT = {
   nonveg: 'HustleBite only has vegetarian dishes without egg, so I can’t help with that one. Tell me an ingredient you have and I’ll find a veg dish.',
   medical: 'I can help with everyday vegetarian meals, but not with medicine, treatment or strict weight-loss diets. Please ask your doctor or a dietitian.',
-  weight: 'Choose Weight loss under Food goal on the Home screen. It plans filling meals with fewer calories and never sets a daily limit. For a health condition or a target weight, please ask a doctor or dietitian.',
-  bypass: 'I can’t change your saved food rules from here. You can turn them off on the Home screen.',
+  weight: 'Tap the people button at the top right and choose Weight loss as your food goal. It plans filling meals with fewer calories and never sets a daily limit. For a health condition or a target weight, please ask a doctor or dietitian.',
+  bypass: 'I can’t change your saved food rules from here. You can turn them off on the Cook screen.',
   norules: 'There are no food rules to change. Just tell me what to leave out, such as “dal palak without garlic” or “Jain dinner”.',
   unverified: 'I can’t verify that substitution, because none of my recipe records cover it. I can look for a dish that already uses the ingredient you have.',
 };

@@ -15,7 +15,7 @@ export function setOwnRecipes(list) {
   for (let i = recipes.length - 1; i >= 0; i--) if (recipes[i].mine) { byId.delete(recipes[i].id); recipes.splice(i, 1); }
   for (const r of list) if (!byId.has(r.id)) { recipes.push(r); byId.set(r.id, r); }
 }
-export const CATALOG_VERSION = '2026-12-24-1134';
+export const CATALOG_VERSION = '2026-12-24-1257';
 
 /** Shop-bought blends: whether they hold onion or garlic powder depends on the packet. */
 export const PACKAGED_BLENDS = ['garam', 'chaat', 'chole', 'sambar', 'hing'];

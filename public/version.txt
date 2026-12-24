@@ -1,1 +1,1 @@
-1.6.0 type your own ingredients, only dishes you can make
+2.0.0 new design, 1257 recipes

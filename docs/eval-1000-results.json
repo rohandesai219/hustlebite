@@ -1,6 +1,6 @@
 {
  "model": "all-MiniLM-L6-v2/q8@afdb6f1a0e45b715",
- "dishes": 1133,
+ "dishes": 1257,
  "sets": {
   "frozen40": {
    "arms": {
@@ -12,29 +12,29 @@
      "vague": 22.5
     },
     "alias": {
-     "precisionAt5": 83.5,
-     "named": 54,
+     "precisionAt5": 84,
+     "named": 56,
      "ingredients": 75,
      "limits": 100,
      "vague": 100
     },
     "vector": {
-     "precisionAt5": 67,
-     "named": 52,
+     "precisionAt5": 67.5,
+     "named": 54,
      "ingredients": 57.5,
      "limits": 90,
      "vague": 72.5
     },
     "routed": {
-     "precisionAt5": 83.5,
-     "named": 54,
+     "precisionAt5": 84,
+     "named": 56,
      "ingredients": 75,
      "limits": 100,
      "vague": 100
     },
     "hybrid": {
-     "precisionAt5": 81,
-     "named": 52,
+     "precisionAt5": 81.5,
+     "named": 54,
      "ingredients": 70,
      "limits": 100,
      "vague": 97.5
@@ -50,12 +50,12 @@
      [
       "methi paratha",
       0.4,
-      "Methi paratha; Methi and paneer paratha; Methi or palak paneer bhurji; Methi besan chilla; Methi masoor dal chilla"
+      "Methi paratha; Methi and paneer paratha; Methi or palak paneer bhurji; Ajwain paratha; Methi besan chilla"
      ],
      [
       "lemon rice",
       0.2,
-      "Lemon rice; Vegetable curd rice; Lemon millet; Lemon quinoa; Lemon rasam"
+      "Lemon rice; Cucumber lemon salad; Simple lemon poha; Lemon sevai; Warm lemon sprouts"
      ],
      [
       "beetroot poriyal",
@@ -65,7 +65,7 @@
      [
       "karela sabzi",
       0,
-      "Raw banana capsicum sabzi; Broccoli jeera sabzi; Capsicum jeera sabzi; Paneer capsicum sabzi; Sprouted moong sabzi"
+      "Raw banana capsicum sabzi; Broccoli jeera sabzi; Capsicum jeera sabzi; Corn jeera sabzi; Mushroom jeera sabzi"
      ],
      [
       "lauki kofta",
@@ -80,17 +80,17 @@
      [
       "cucumber raita",
       0.2,
-      "Cucumber raita; Banana raita; Beetroot raita; Bhindi raita; Gajar raita"
+      "Cucumber raita; Roasted jeera raita; Cucumber lemon salad; Banana raita; Beetroot raita"
      ],
      [
       "I have cabbage and peas",
       0,
-      "Jain poha with peas and peanuts; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla; Cabbage noodles"
+      "Jain poha with peas and peanuts; Ginger pepper peas; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla"
      ],
      [
       "something with mushroom and paneer",
       0.6,
-      "Mushroom paneer stir-fry; Air fryer paneer mushroom tikka; Mushroom paneer curry with cashew; Jain paneer bhurji; Grilled paneer sandwich"
+      "Mushroom paneer stir-fry; Air fryer paneer mushroom tikka; Mushroom paneer curry with cashew; Quick paneer bhurji; Jain paneer bhurji"
      ],
      [
       "use up spinach and moong dal",
@@ -150,7 +150,7 @@
      [
       "warm bowl for a rainy day",
       0,
-      ""
+      "Warm lemon sprouts"
      ],
      [
       "high protein vegetarian dinner",
@@ -165,7 +165,7 @@
      [
       "tangy lentil soup from the south",
       0,
-      "Beetroot soup; Beetroot and oats soup; Broccoli soup; Broccoli and oats soup; Gajar soup"
+      "Lemon masoor dal soup; Lemon moong dal soup; Beetroot soup; Beetroot and oats soup; Broccoli soup"
      ],
      [
       "what to eat during fasting without grains",
@@ -202,12 +202,12 @@
      [
       "cucumber raita",
       0.2,
-      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Sprouts and paneer chaat; Vegetable curd rice"
+      "Cucumber raita; Cucumber lemon salad; Cucumber and curd sandwich; Cucumber and curd roti wrap; Sprouts and paneer chaat"
      ],
      [
       "I have cabbage and peas",
       0.2,
-      "Cabbage matar sabzi; Jain poha with peas and peanuts; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla"
+      "Cabbage matar sabzi; Jain poha with peas and peanuts; Ginger pepper peas; Cabbage besan chilla; Cabbage masoor dal chilla"
      ],
      [
       "something with mushroom and paneer",
@@ -234,7 +234,7 @@
      [
       "lemon rice",
       0.4,
-      "Lemon rice; Lemon millet; Coriander rice; Vegetable curd rice; Lemon quinoa"
+      "Lemon rice; Lemon millet; Garlic rice; Coriander rice; Vegetable curd rice"
      ],
      [
       "beetroot poriyal",
@@ -294,7 +294,7 @@
      [
       "light dinner for a hot day",
       0,
-      "Air fryer sweet potato capsicum tikka; Air fryer paneer mushroom tikka; Air fryer mushroom capsicum tikka; Air fryer paneer capsicum tikka; Air fryer broccoli capsicum tikka"
+      "Air fryer sweet potato capsicum tikka; Air fryer paneer mushroom tikka; Air fryer mushroom capsicum tikka; Lasooni mushroom; Air fryer paneer capsicum tikka"
      ],
      [
       "crispy evening snack",
@@ -336,12 +336,12 @@
      [
       "cucumber raita",
       0.2,
-      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Sprouts and paneer chaat; Vegetable curd rice"
+      "Cucumber raita; Cucumber lemon salad; Cucumber and curd sandwich; Cucumber and curd roti wrap; Sprouts and paneer chaat"
      ],
      [
       "I have cabbage and peas",
       0.2,
-      "Cabbage matar sabzi; Jain poha with peas and peanuts; Cabbage besan chilla; Cabbage masoor dal chilla; Cabbage moong dal chilla"
+      "Cabbage matar sabzi; Jain poha with peas and peanuts; Ginger pepper peas; Cabbage besan chilla; Cabbage masoor dal chilla"
      ],
      [
       "something with mushroom and paneer",
@@ -358,7 +358,7 @@
      [
       "aloo gobi",
       0.4,
-      "Aloo gobi sabzi; Aloo gobi curry; Gobi masala; Gobi pakora; Achari gobi"
+      "Aloo gobi sabzi; Aloo gobi curry; Gobi masala; Gobi pakora; Lasooni gobi"
      ],
      [
       "methi paratha",
@@ -388,12 +388,12 @@
      [
       "cucumber raita",
       0.2,
-      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Beetroot salad with curd dressing; Vegetable curd rice"
+      "Cucumber raita; Cucumber and curd sandwich; Cucumber and curd roti wrap; Cucumber lemon salad; Beetroot salad with curd dressing"
      ],
      [
       "I have cabbage and peas",
       0.2,
-      "Cabbage matar sabzi; Peas vermicelli upma; Cabbage soya stir-fry; Cabbage masoor dal chilla; Peas oats upma"
+      "Cabbage matar sabzi; Peas vermicelli upma; Cabbage soya stir-fry; Ginger pepper peas; Cabbage masoor dal chilla"
      ],
      [
       "something with mushroom and paneer",
@@ -408,51 +408,51 @@
      [
       "kaddu aur chana dal",
       0.2,
-      "Chana dal with kaddu; Lauki chana dal; Kaddu toor dal dalia khichdi; Jain lauki chana dal; Kaddu moong dal dalia khichdi"
+      "Chana dal with kaddu; Lauki chana dal; Kaddu toor dal dalia khichdi; Kaddu moong dal dalia khichdi; Jain lauki chana dal"
      ]
     ]
    },
    "app": {
     "questionsWithAGoodDish": "40/40",
-    "shownThatFit": 100,
-    "averageShown": 4.7
+    "shownThatFit": 98.9,
+    "averageShown": 4.8
    }
   },
   "fresh20": {
    "arms": {
     "literal": {
-     "precisionAt5": 18,
-     "named": 28,
+     "precisionAt5": 19,
+     "named": 32,
      "ingredients": 24,
      "limits": 20,
      "vague": 0
     },
     "alias": {
-     "precisionAt5": 77,
-     "named": 40,
+     "precisionAt5": 78,
+     "named": 44,
      "ingredients": 80,
      "limits": 100,
      "vague": 88
     },
     "vector": {
-     "precisionAt5": 46,
-     "named": 48,
+     "precisionAt5": 48,
+     "named": 52,
      "ingredients": 28,
-     "limits": 72,
+     "limits": 76,
      "vague": 36
     },
     "routed": {
-     "precisionAt5": 77,
-     "named": 40,
+     "precisionAt5": 78,
+     "named": 44,
      "ingredients": 80,
      "limits": 100,
      "vague": 88
     },
     "hybrid": {
-     "precisionAt5": 62,
+     "precisionAt5": 64,
      "named": 40,
-     "ingredients": 44,
-     "limits": 84,
+     "ingredients": 48,
+     "limits": 88,
      "vague": 80
     }
    },
@@ -466,7 +466,7 @@
      [
       "makhana kheer",
       0.2,
-      "Makhana raita; Makhana porridge; Makhana and peas curry"
+      "Masala roasted makhana; Makhana raita; Makhana porridge; Makhana and peas curry"
      ],
      [
       "spinach idli",
@@ -475,8 +475,8 @@
      ],
      [
       "chole chaat",
-      0.2,
-      "Sprouts and paneer chaat; Fasting sweet potato chaat; Kabuli chana chaat; Kala chana chaat; Lobia chaat"
+      0.4,
+      "Lemon chole chaat; Sprouts and paneer chaat; Fasting sweet potato chaat; Kabuli chana chaat; Kala chana chaat"
      ],
      [
       "leftover cauliflower and potatoes",
@@ -491,7 +491,7 @@
      [
       "tofu and capsicum in 25 minutes",
       0.2,
-      "Capsicum tofu stir-fry; Jain corn capsicum masala; Jain paneer capsicum; Raw banana capsicum sabzi; Achari capsicum"
+      "Capsicum tofu stir-fry; Masala tofu scramble; Jain corn capsicum masala; Jain paneer capsicum; Raw banana capsicum sabzi"
      ],
      [
       "लौकी और मूंग दाल",
@@ -516,7 +516,7 @@
      [
       "soup without onion under 25 minutes",
       0,
-      "Spring onion besan chilla; Spring onion masoor dal chilla; Spring onion moong dal chilla; Spring onion paneer stir-fry; Spring onion soya stir-fry"
+      "Spring onion stir-fry; Spring onion besan chilla; Spring onion masoor dal chilla; Spring onion moong dal chilla; Spring onion paneer stir-fry"
      ],
      [
       "something cooling in summer",
@@ -553,7 +553,7 @@
      [
       "makhana kheer",
       0.2,
-      "Makhana raita; Makhana porridge; Makhana and peas curry"
+      "Masala roasted makhana; Makhana raita; Makhana porridge; Makhana and peas curry"
      ],
      [
       "spinach idli",
@@ -562,8 +562,8 @@
      ],
      [
       "chole chaat",
-      0.2,
-      "Jain Punjabi chole; Punjabi chole; Kabuli chana chaat; Dry spiced kabuli chana; Kabuli chana coconut curry"
+      0.4,
+      "Lemon chole chaat; Jain Punjabi chole; Punjabi chole; Kabuli chana chaat; Dry spiced kabuli chana"
      ],
      [
       "leftover cauliflower and potatoes",
@@ -580,7 +580,7 @@
      [
       "makhana kheer",
       0.2,
-      "Makhana porridge; Makhana raita; Makhana and peas curry; Kaddu poriyal; Aloo poriyal"
+      "Makhana porridge; Masala roasted makhana; Makhana raita; Makhana and peas curry; Kaddu poriyal"
      ],
      [
       "spinach idli",
@@ -589,8 +589,8 @@
      ],
      [
       "chole chaat",
-      0,
-      "Jain Punjabi chole; Punjabi chole; Sprouts and paneer chaat; Roasted tomato chokha; Chaulai poriyal"
+      0.2,
+      "Lemon chole chaat; Jain Punjabi chole; Punjabi chole; Sprouts and paneer chaat; Roasted tomato chokha"
      ],
      [
       "leftover cauliflower and potatoes",
@@ -600,22 +600,22 @@
      [
       "ragi and carrot",
       0,
-      "Ragi idli; Onion ragi dosa; Palak ragi idli; Corn ragi idli; Ragi dosa"
+      "Ragi idli; Onion ragi dosa; Palak ragi idli; Ragi sheera; Corn ragi idli"
      ],
      [
       "tofu and capsicum in 25 minutes",
       0.4,
-      "Capsicum tofu stir-fry; Matar tofu stir-fry; Tofu salad with curd dressing; Broccoli tofu stir-fry; Cabbage tofu stir-fry"
+      "Capsicum tofu stir-fry; Matar tofu stir-fry; Tofu pepper fry; Tofu salad with curd dressing; Broccoli tofu stir-fry"
      ],
      [
       "लौकी और मूंग दाल",
       0,
-      "Raw mango rice; Parwal masala; Aloo masala; Parwal aloo sabzi; Lauki chana dal"
+      "Masala bread upma; Raw mango rice; Parwal masala; Aloo masala; Parwal aloo sabzi"
      ],
      [
       "dinner in 15 minutes",
-      0.2,
-      "Jain paneer bhurji"
+      0.4,
+      "Jain paneer bhurji; Quick paneer bhurji"
      ],
      [
       "jain gujarati snack",
@@ -652,7 +652,7 @@
      [
       "makhana kheer",
       0.2,
-      "Makhana raita; Makhana porridge; Makhana and peas curry"
+      "Masala roasted makhana; Makhana raita; Makhana porridge; Makhana and peas curry"
      ],
      [
       "spinach idli",
@@ -661,8 +661,8 @@
      ],
      [
       "chole chaat",
-      0.2,
-      "Jain Punjabi chole; Punjabi chole; Kabuli chana chaat; Dry spiced kabuli chana; Kabuli chana coconut curry"
+      0.4,
+      "Lemon chole chaat; Jain Punjabi chole; Punjabi chole; Kabuli chana chaat; Dry spiced kabuli chana"
      ],
      [
       "leftover cauliflower and potatoes",
@@ -678,13 +678,13 @@
     "hybrid": [
      [
       "tomato rasam",
-      0.4,
-      "Tomato rasam; Tomato raita; Tomato rava upma; Tomato millet; Lemon rasam"
+      0.2,
+      "Tomato rasam; Tomato raita; Tomato rava upma; Tomato millet; Tomato besan chilla"
      ],
      [
       "makhana kheer",
       0.2,
-      "Makhana raita; Makhana porridge; Makhana and peas curry; Kaddu poriyal; Aloo poriyal"
+      "Masala roasted makhana; Makhana porridge; Makhana raita; Makhana and peas curry; Kaddu poriyal"
      ],
      [
       "spinach idli",
@@ -693,33 +693,33 @@
      ],
      [
       "chole chaat",
-      0,
-      "Jain Punjabi chole; Punjabi chole; Sprouts and paneer chaat; Fasting sweet potato chaat; Whole moong chaat"
+      0.2,
+      "Lemon chole chaat; Jain Punjabi chole; Punjabi chole; Sprouts and paneer chaat; Fasting sweet potato chaat"
      ],
      [
       "leftover cauliflower and potatoes",
-      0.2,
-      "Aloo gobi sabzi; Gobi matar sabzi; Gobi masala; Gobi with panch phoron; Achari gobi"
+      0.4,
+      "Aloo gobi sabzi; Gobi matar sabzi; Gobi masala; Achari gobi; Aloo gobi curry"
      ],
      [
       "ragi and carrot",
       0.4,
-      "Instant ragi dosa with peanut chutney; Gajar ragi dosa; Sweet ragi porridge with dates; Gajar ragi idli; Sweet ragi porridge with seeds"
+      "Ragi sheera; Instant ragi dosa with peanut chutney; Gajar ragi dosa; Sweet ragi porridge with dates; Gajar ragi idli"
      ],
      [
       "tofu and capsicum in 25 minutes",
       0.4,
-      "Capsicum tofu stir-fry; Tofu salad with curd dressing; Raw banana capsicum sabzi; Jain soya capsicum masala; Broccoli tofu stir-fry"
+      "Capsicum tofu stir-fry; Tofu salad with curd dressing; Tofu jeera sabzi; Tofu pepper fry; Raw banana capsicum sabzi"
      ],
      [
       "लौकी और मूंग दाल",
       0.2,
-      "Lauki chana dal; Jain lauki chana dal; Vegetable dalia with moong dal; Moong dal dhokla; Lauki moong dal chilla"
+      "Lauki chana dal; Jain lauki chana dal; Vegetable dalia with moong dal; Lauki moong dal chilla; Masala bread upma"
      ],
      [
       "dinner in 15 minutes",
-      0.2,
-      "Jain paneer bhurji"
+      0.4,
+      "Jain paneer bhurji; Quick paneer bhurji"
      ],
      [
       "party starter",
@@ -735,8 +735,8 @@
    },
    "app": {
     "questionsWithAGoodDish": "20/20",
-    "shownThatFit": 90.2,
-    "averageShown": 4.6
+    "shownThatFit": 90.1,
+    "averageShown": 4.5
    }
   }
  }

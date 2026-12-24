@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { everyDish, byId } from '../src/engine/catalog.js';
 import { DEFAULT_PROFILE } from '../src/engine/rules.js';
 import { emptyPlan, swap, makePlan } from '../src/engine/planner.js';
-import { GROUPS, makeOptions, suggestions, alsoHave, readKitchen } from '../src/engine/suggest.js';
+import { GROUPS, makeOptions, suggestions, alsoHave, readKitchen, best, ideas, similar, mealNow } from '../src/engine/suggest.js';
 import { iso, addDays, rangeLabel, dateProblem, splitItems, planNeeds, syncLists } from '../src/engine/lists.js';
 import { answer } from '../src/engine/ask.js';
 
@@ -14,7 +14,7 @@ test('every dish belongs to exactly one follow-up option', () => { const kinds =
 test('the follow-up offers only what the ticked ingredients can make', () => {
   assert.deepEqual(makeOptions(home([])), []);
   const names = makeOptions(home(['spinach', 'besan', 'paneer', 'onion', 'tomato'])).map((o) => o.id); for (const x of ['sabzi', 'chilla', 'curry', 'snack']) assert.ok(names.includes(x), x);
-  assert.deepEqual(makeOptions(home(['kuttu'])), []); assert.deepEqual(makeOptions(home(['kuttu']), 1).map((o) => o.id), ['snack']);
+  assert.deepEqual(makeOptions(home(['kuttu'])).map((o) => o.id), ['bread']); assert.deepEqual(makeOptions(home(['tamarind'])), []);
 });
 test('suggestions match the chosen type, use the kitchen list and need the least extra first', () => {
   const h = home(['spinach', 'besan', 'moongdal']);
@@ -80,9 +80,29 @@ test('no suggestion needs an ingredient that was not ticked, for any pair of ing
   const names = suggestions(home(['spinach', 'besan']), all, 99).flatMap((g) => g.dishes.map((d) => d.id)); assert.ok(names.length && names.every((id) => !byId.get(id).items.some((i) => i.id === 'potato')));
 });
 test('“do you also have” unlocks dishes, and one more item is only allowed when asked for', () => {
-  const h = home(['paneer']); assert.deepEqual(makeOptions(h), []); const ask = alsoHave(h); assert.ok(ask.length === 4 && ask.every((x) => x.id !== 'paneer'));
-  assert.ok(makeOptions(home(['paneer', ask[0].id])).length); const gs = suggestions(h, ['sabzi'], 6, 1); assert.ok(gs[0].dishes.length && gs[0].dishes.every((d) => d.needs.length <= 1));
+  const h = home(['paneer']); const ask = alsoHave(h); assert.ok(ask.length === 4 && ask.every((x) => x.id !== 'paneer'));
+  assert.equal(best(home(['paneer', ask[0].id])).total >= best(h).total + ask[0].dishes, true); const gs = suggestions(h, ['sabzi'], 6, 1); assert.ok(gs[0].dishes.length && gs[0].dishes.every((d) => d.needs.length <= 1));
 });
 test('typed ingredients are recognised in any language, and near misses are not guessed', () => {
   assert.deepEqual(readKitchen(['aloo 1 kg', 'पालक', 'Shimla mirch', '2 potatoes', 'kathal', 'rice flour', 'peanut butter', 'coconut milk', 'fresh cream', 'raw banana']), { known: ['potato', 'spinach', 'capsicum', 'cream', 'rawbanana'], other: ['kathal', 'rice flour', 'peanut butter', 'coconut milk'] });
+});
+
+test('nearly every main ingredient can make something on its own', async () => {
+  const { ingredients } = await import('../src/engine/catalog.js'); const { BASICS } = await import('../src/engine/planner.js');
+  const none = Object.keys(ingredients).filter((id) => !BASICS.includes(id) && !best(home([id])).total);
+  assert.deepEqual(none.sort(), ['butter', 'cheese', 'coconut', 'cream', 'dates', 'jaggery', 'milk', 'seeds', 'tamarind']);
+});
+test('best matches are varied, all makeable, and follow the meal filter', () => {
+  const h = home(['spinach', 'potato', 'besan', 'onion', 'tomato', 'atta']); const b = best(h, 8); assert.equal(b.dishes.length, 8); assert.ok(b.dishes.every((d) => !d.needs.length));
+  assert.ok(new Set(b.dishes.map((d) => byId.get(d.id).kind)).size >= 4); assert.ok(best(h, 20, 0, 'breakfast').dishes.every((d) => byId.get(d.id).slots.includes('breakfast')));
+  assert.equal(b.total, makeOptions(h).reduce((s, o) => s + o.count, 0));
+});
+test('ideas before anything is ticked are tested dishes for that meal, and change daily', () => {
+  assert.deepEqual([7, 12, 19, 23].map(mealNow), ['breakfast', 'lunch', 'dinner', 'breakfast']);
+  const a = ideas(home([]), 'dinner', 100); assert.equal(a.length, 6); assert.ok(a.every((id) => !byId.get(id).library && byId.get(id).slots.includes('dinner'))); assert.notDeepEqual(a, ideas(home([]), 'dinner', 101));
+  for (const id of ideas(home([], { jain: true }), 'lunch', 5)) assert.ok(!byId.get(id).items.some((i) => !i.optional && ['onion', 'garlic', 'potato'].includes(i.id)));
+});
+test('similar dishes share an ingredient and respect limits', () => {
+  for (const id of ['palak-paneer', 'lib-lasooni-spinach', 'rajma']) { const s = similar(id, home([])); assert.equal(s.length, 4, id); assert.ok(!s.includes(id)); }
+  for (const id of similar('palak-paneer', home([], { jain: true }))) assert.ok(!byId.get(id).items.some((i) => !i.optional && ['onion', 'garlic'].includes(i.id)));
 });

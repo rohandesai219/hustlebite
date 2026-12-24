@@ -4,12 +4,15 @@
 
 Turn what's in your kitchen into a week of vegetarian meals, then send your cook the exact quantities on WhatsApp, in English or Hindi.
 
-<p><img src="docs/screens/home.png" width="200" alt="Kitchen list and follow-up question"> <img src="docs/screens/suggestions.png" width="200" alt="Suggested dishes"> <img src="docs/screens/shopping.png" width="200" alt="Shopping list for one week"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
+<p><img src="docs/screens/home.png" width="200" alt="Kitchen list and follow-up question"> <img src="docs/screens/suggestions.png" width="200" alt="Suggested dishes"> <img src="docs/screens/week.png" width="200" alt="One day of the week plan"> <img src="docs/screens/shopping.png" width="200" alt="Shopping dates"></p>
 
-1. Tick what's in your kitchen, or type it if it isn't listed.
-2. Choose what you feel like making: sabzi, roti and paratha, chilla, dal and so on. Only types your ingredients can make are offered.
-3. See only dishes whose main ingredients you ticked (basics such as oil, ginger and spices are assumed), and add any of them to a day in your plan. The app asks what else you have, and can include dishes that need one more item. Or let it fill the week.
-4. Keep shopping lists by date range, with groceries from your plan plus anything you type in.
+1. Tap the bowls for what's in your kitchen, or type it.
+2. See dishes you can make right now, and narrow them by meal or type (sabzi, roti, chilla, dal). Main ingredients must be ticked; basics such as oil, ginger and spices are assumed.
+3. Add a dish with one tap on a small week, or let the app plan every meal.
+4. Open a day and send it to your cook, in English or Hindi.
+5. Keep shopping lists by date range, with groceries from your plan plus anything you type in.
+
+Before you tick anything, Cook shows tested ideas for the next meal, new each day. Every recipe also lists similar dishes. Pictures are drawn from each recipe's ingredients; they are not photos.
 
 There are no food-rule settings. In Ask, say "Jain" or "without garlic" to leave things out.
 
@@ -20,7 +23,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 52 tests
+npm test         # 56 tests
 npm run audit:catalog
 ```
 
@@ -52,14 +55,14 @@ To switch on YouTube search inside the app, add `YOUTUBE_API_KEY` (YouTube Data 
 
 ## The recipes
 
-Ask searches 1,133 vegetarian dishes:
+Ask searches 1,257 vegetarian dishes:
 
 - **63 catalog dishes**, each with a YouTube video whose link was checked. The weekly plan and swaps use these, plus recipes you make yourself.
-- **1,070 library dishes** in `src/engine/library.js`, written in our own words from home-cooking methods (poriyal, khichdi, thepla and so on), each with a hand-picked list of ingredients. They have no checked video and **have not been kitchen-tested**. The app says so on each one.
+- **1,194 library dishes** in `src/engine/library.js`, written in our own words from home-cooking methods (poriyal, khichdi, thepla and so on), each with a hand-picked list of ingredients. They have no checked video and **have not been kitchen-tested**. The app says so on each one.
 
 ## What has been tested, and what has not
 
-`npm run eval` checks search on 60 questions across all 1,133 dishes. The score is precision@5: how many of the first five dishes fit the question.
+`npm run eval` checks search on 60 questions across all 1,257 dishes. The score is precision@5: how many of the first five dishes fit the question.
 
 | Precision@5 | 40 questions, first run | 20 new questions, after fixing the bugs the first run found |
 |---|---|---|
@@ -68,6 +71,7 @@ Ask searches 1,133 vegetarian dishes:
 | Vector search (all-MiniLM-L6-v2) | 63.5% | 43% |
 
 - On the 20 new questions, every question got at least one right dish, and 85% of the dishes shown fitted. Later tuning took that to 90%, but that number is no longer from unseen questions.
+- After adding 124 one-ingredient dishes (1,257 in all), alias search scores 84% on the first 40 and 78% on the 20. Vector search scores 67.5% and 48%.
 - The 40 questions were committed before the library was written. Rules for a right answer were drafted with AI help and need a second person to check them.
 - The earlier test on the 63 dishes alone is in `docs/eval-results.json`.
 - The OpenAI path and YouTube search have only been tested with stand-ins, never with live keys. With an OpenAI key, each fresh server start embeds the whole catalog, which costs about a third of a US cent.
