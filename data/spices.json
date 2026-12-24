@@ -1,0 +1,78 @@
+{
+ "salt": {
+  "en": "Salt",
+  "hi": "नमक"
+ },
+ "jeera": {
+  "en": "Cumin seeds",
+  "hi": "जीरा"
+ },
+ "rai": {
+  "en": "Mustard seeds",
+  "hi": "राई"
+ },
+ "haldi": {
+  "en": "Turmeric",
+  "hi": "हल्दी"
+ },
+ "mirch": {
+  "en": "Red chilli powder",
+  "hi": "लाल मिर्च"
+ },
+ "dhania": {
+  "en": "Coriander powder",
+  "hi": "धनिया पाउडर"
+ },
+ "garam": {
+  "en": "Garam masala",
+  "hi": "गरम मसाला"
+ },
+ "hing": {
+  "en": "Hing",
+  "hi": "हींग"
+ },
+ "ajwain": {
+  "en": "Ajwain",
+  "hi": "अजवाइन"
+ },
+ "amchur": {
+  "en": "Amchur",
+  "hi": "अमचूर"
+ },
+ "chaat": {
+  "en": "Chaat masala",
+  "hi": "चाट मसाला"
+ },
+ "kasuri": {
+  "en": "Kasuri methi",
+  "hi": "कसूरी मेथी"
+ },
+ "chole": {
+  "en": "Chole masala",
+  "hi": "छोले मसाला"
+ },
+ "sambar": {
+  "en": "Sambar powder",
+  "hi": "सांभर मसाला"
+ },
+ "til": {
+  "en": "White sesame",
+  "hi": "सफेद तिल"
+ },
+ "whole": {
+  "en": "Whole spices (bay leaf, clove, cinnamon)",
+  "hi": "खड़े मसाले"
+ },
+ "methidana": {
+  "en": "Fenugreek seeds",
+  "hi": "मेथी दाना"
+ },
+ "sonth": {
+  "en": "Dry ginger powder",
+  "hi": "सोंठ"
+ },
+ "fruitsalt": {
+  "en": "Fruit salt (Eno)",
+  "hi": "फ्रूट सॉल्ट (ईनो)"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "kabita": {
+  "name": "Kabita's Kitchen",
+  "url": "https://www.youtube.com/@KabitasKitchen",
+  "note": "Simple everyday cooking"
+ },
+ "nisha": {
+  "name": "Nisha Madhulika",
+  "url": "https://www.youtube.com/@nishamadhulika",
+  "note": "Vegetarian family recipes"
+ },
+ "ranveer": {
+  "name": "Ranveer Brar",
+  "url": "https://www.youtube.com/@RanveerBrar",
+  "note": "Chef technique and stories"
+ },
+ "hebbars": {
+  "name": "Hebbars Kitchen",
+  "url": "https://www.youtube.com/@hebbars.kitchen",
+  "note": "Short, step-by-step videos"
+ },
+ "myjain": {
+  "name": "My Jain Recipes",
+  "url": "https://www.youtube.com/@myjainrecipes7650",
+  "note": "Everyday Jain meals",
+  "jain": true
+ },
+ "bafna": {
+  "name": "Bafna's Rasoi",
+  "url": "https://www.youtube.com/@BafnasRasoi",
+  "note": "Restaurant-style Jain dishes",
+  "jain": true
+ },
+ "payal": {
+  "name": "Payal's Jain Cookbook",
+  "url": "https://www.youtube.com/@payalsjaincookbook4944",
+  "note": "Healthy Jain cooking",
+  "jain": true
+ },
+ "nidhi": {
+  "name": "Nidhi's Jain Food",
+  "url": "https://www.youtube.com/@Jainfood01",
+  "note": "Quick Jain recipes",
+  "jain": true
+ },
+ "nirav": {
+  "name": "Nirav Recipes",
+  "url": "https://www.youtube.com/@NiravRecipes",
+  "note": "No onion, no garlic",
+  "jain": true
+ },
+ "onlyjain": {
+  "name": "Only Jain Recipes",
+  "url": "https://www.youtube.com/@OnlyJainRecipes",
+  "note": "Jain sabzi and snacks",
+  "jain": true
+ },
+ "easyjain": {
+  "name": "Easy Jain Recipes",
+  "url": "https://www.youtube.com/@JainRecipes",
+  "note": "Simple Jain basics",
+  "jain": true
+ },
+ "bingo": {
+  "name": "Bingo Foodbook",
+  "url": "https://www.youtube.com/@bingofoodbook",
+  "note": "All Jain recipes",
+  "jain": true
+ }
+}

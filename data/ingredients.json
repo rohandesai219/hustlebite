@@ -1,0 +1,1611 @@
+{
+ "onion": {
+  "en": "Onion",
+  "hi": "प्याज़",
+  "gu": "ડુંગળી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 100,
+  "per100": {
+   "kcal": 40,
+   "protein": 1.1,
+   "carbs": 9,
+   "fat": 0.1,
+   "fibre": 1.7
+  },
+  "groups": [
+   "onionGarlic"
+  ],
+  "aliases": [
+   "pyaa?z",
+   "kanda"
+  ]
+ },
+ "garlic": {
+  "en": "Garlic",
+  "hi": "लहसुन",
+  "gu": "લસણ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 149,
+   "protein": 6.4,
+   "carbs": 33,
+   "fat": 0.5,
+   "fibre": 2.1
+  },
+  "groups": [
+   "onionGarlic"
+  ],
+  "aliases": [
+   "lahsun",
+   "lehsun",
+   "lasun"
+  ]
+ },
+ "ginger": {
+  "en": "Ginger",
+  "hi": "अदरक",
+  "gu": "આદુ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 80,
+   "protein": 1.8,
+   "carbs": 18,
+   "fat": 0.8,
+   "fibre": 2
+  },
+  "groups": [],
+  "aliases": [
+   "adrak"
+  ]
+ },
+ "chilli": {
+  "en": "Green chilli",
+  "hi": "हरी मिर्च",
+  "gu": "લીલા મરચાં",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 5,
+  "per100": {
+   "kcal": 40,
+   "protein": 2,
+   "carbs": 9,
+   "fat": 0.2,
+   "fibre": 1.5
+  },
+  "groups": [],
+  "aliases": [
+   "green chill?i(es)?",
+   "green chill?y",
+   "hari mirch"
+  ]
+ },
+ "coriander": {
+  "en": "Fresh coriander",
+  "hi": "हरा धनिया",
+  "gu": "કોથમીર",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 23,
+   "protein": 2.1,
+   "carbs": 3.7,
+   "fat": 0.5,
+   "fibre": 2.8
+  },
+  "groups": [],
+  "aliases": [
+   "coriander leaves",
+   "cilantro",
+   "hara dhaniya",
+   "dhaniya patta"
+  ]
+ },
+ "curryleaf": {
+  "en": "Curry leaves",
+  "hi": "करी पत्ता",
+  "gu": "મીઠો લીમડો",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 100,
+   "protein": 6,
+   "carbs": 16,
+   "fat": 1,
+   "fibre": 6
+  },
+  "groups": [],
+  "aliases": [
+   "kadi patta",
+   "curry leaf"
+  ]
+ },
+ "lemon": {
+  "en": "Lemon",
+  "hi": "नींबू",
+  "gu": "લીંબુ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 50,
+  "per100": {
+   "kcal": 29,
+   "protein": 1.1,
+   "carbs": 9,
+   "fat": 0.3,
+   "fibre": 2.8
+  },
+  "groups": [],
+  "aliases": [
+   "nimbu",
+   "lime",
+   "lemon juice"
+  ]
+ },
+ "tomato": {
+  "en": "Tomato",
+  "hi": "टमाटर",
+  "gu": "ટામેટા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 80,
+  "per100": {
+   "kcal": 20,
+   "protein": 0.9,
+   "carbs": 3.9,
+   "fat": 0.2,
+   "fibre": 1.2
+  },
+  "groups": [],
+  "aliases": [
+   "tamatar",
+   "tomatoes",
+   "tomato puree"
+  ]
+ },
+ "potato": {
+  "en": "Potato",
+  "hi": "आलू",
+  "gu": "બટાકા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 120,
+  "per100": {
+   "kcal": 77,
+   "protein": 2,
+   "carbs": 17,
+   "fat": 0.1,
+   "fibre": 2.2
+  },
+  "groups": [],
+  "aliases": [
+   "aloo",
+   "potatoes"
+  ]
+ },
+ "spinach": {
+  "en": "Spinach",
+  "hi": "पालक",
+  "gu": "પાલક",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 24,
+   "protein": 2.4,
+   "carbs": 2.6,
+   "fat": 0.5,
+   "fibre": 2.4
+  },
+  "groups": [],
+  "aliases": [
+   "palak"
+  ]
+ },
+ "methi": {
+  "en": "Fenugreek leaves",
+  "hi": "मेथी",
+  "gu": "મેથી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 40,
+   "protein": 4,
+   "carbs": 4.5,
+   "fat": 0.8,
+   "fibre": 4
+  },
+  "groups": [],
+  "aliases": [
+   "methi leaves",
+   "methi"
+  ]
+ },
+ "carrot": {
+  "en": "Carrot",
+  "hi": "गाजर",
+  "gu": "ગાજર",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 70,
+  "per100": {
+   "kcal": 41,
+   "protein": 0.9,
+   "carbs": 9.6,
+   "fat": 0.2,
+   "fibre": 2.8
+  },
+  "groups": [],
+  "aliases": [
+   "gajar"
+  ]
+ },
+ "peas": {
+  "en": "Green peas",
+  "hi": "हरी मटर",
+  "gu": "વટાણા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 81,
+   "protein": 5.4,
+   "carbs": 14,
+   "fat": 0.4,
+   "fibre": 5.5
+  },
+  "groups": [],
+  "aliases": [
+   "matar",
+   "peas",
+   "mutter"
+  ]
+ },
+ "beans": {
+  "en": "French beans",
+  "hi": "फ्रेंच बीन्स",
+  "gu": "ફણસી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 31,
+   "protein": 1.8,
+   "carbs": 7,
+   "fat": 0.2,
+   "fibre": 3
+  },
+  "groups": [],
+  "aliases": [
+   "beans"
+  ]
+ },
+ "capsicum": {
+  "en": "Capsicum",
+  "hi": "शिमला मिर्च",
+  "gu": "કેપ્સિકમ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 120,
+  "per100": {
+   "kcal": 22,
+   "protein": 1,
+   "carbs": 4.6,
+   "fat": 0.2,
+   "fibre": 1.8
+  },
+  "groups": [],
+  "aliases": [
+   "shimla mirch",
+   "bell peppers?"
+  ]
+ },
+ "cucumber": {
+  "en": "Cucumber",
+  "hi": "खीरा",
+  "gu": "કાકડી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 200,
+  "per100": {
+   "kcal": 15,
+   "protein": 0.7,
+   "carbs": 3.4,
+   "fat": 0.1,
+   "fibre": 0.8
+  },
+  "groups": [],
+  "aliases": [
+   "kheera"
+  ]
+ },
+ "lauki": {
+  "en": "Bottle gourd (lauki)",
+  "hi": "लौकी",
+  "gu": "દૂધી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 15,
+   "protein": 0.6,
+   "carbs": 3.4,
+   "fat": 0.1,
+   "fibre": 1.2
+  },
+  "groups": [],
+  "aliases": [
+   "lauki",
+   "bottle gourd",
+   "dudhi",
+   "ghiya"
+  ]
+ },
+ "brinjal": {
+  "en": "Brinjal (large)",
+  "hi": "बैंगन",
+  "gu": "રીંગણ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 350,
+  "per100": {
+   "kcal": 25,
+   "protein": 1,
+   "carbs": 6,
+   "fat": 0.2,
+   "fibre": 3.2
+  },
+  "groups": [],
+  "aliases": [
+   "baingan",
+   "eggplants?",
+   "aubergines?",
+   "brinjals?"
+  ]
+ },
+ "drumstick": {
+  "en": "Drumstick",
+  "hi": "सहजन",
+  "gu": "સરગવો",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 80,
+  "per100": {
+   "kcal": 35,
+   "protein": 2.2,
+   "carbs": 6,
+   "fat": 0.2,
+   "fibre": 4
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "mushroom": {
+  "en": "Mushroom",
+  "hi": "मशरूम",
+  "gu": "મશરૂમ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 24,
+   "protein": 3,
+   "carbs": 3.5,
+   "fat": 0.3,
+   "fibre": 1.2
+  },
+  "groups": [],
+  "aliases": [
+   "mushrooms"
+  ]
+ },
+ "sprouts": {
+  "en": "Moong sprouts",
+  "hi": "अंकुरित मूंग",
+  "gu": "ફણગાવેલા મગ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 105,
+   "protein": 7.5,
+   "carbs": 18,
+   "fat": 0.5,
+   "fibre": 5
+  },
+  "groups": [],
+  "aliases": [
+   "sprouted moong",
+   "sprouts?"
+  ]
+ },
+ "moongdal": {
+  "en": "Moong dal (yellow, split)",
+  "hi": "मूंग दाल",
+  "gu": "મગની દાળ",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 345,
+   "protein": 24,
+   "carbs": 60,
+   "fat": 1.3,
+   "fibre": 8
+  },
+  "groups": [],
+  "aliases": [
+   "moong dal",
+   "yellow moong",
+   "mung dal"
+  ]
+ },
+ "moong": {
+  "en": "Whole green moong",
+  "hi": "साबुत मूंग",
+  "gu": "મગ",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 334,
+   "protein": 23.5,
+   "carbs": 57,
+   "fat": 1.2,
+   "fibre": 16
+  },
+  "groups": [],
+  "aliases": [
+   "green moong",
+   "sabut moong",
+   "whole moong",
+   "green gram"
+  ]
+ },
+ "toor": {
+  "en": "Toor dal",
+  "hi": "अरहर दाल",
+  "gu": "તુવેર દાળ",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 343,
+   "protein": 22,
+   "carbs": 60,
+   "fat": 1.6,
+   "fibre": 10
+  },
+  "groups": [],
+  "aliases": [
+   "arhar( dal)?",
+   "tuvar( dal)?",
+   "toor",
+   "tur dal"
+  ]
+ },
+ "chanadal": {
+  "en": "Chana dal",
+  "hi": "चना दाल",
+  "gu": "ચણાની દાળ",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 350,
+   "protein": 21,
+   "carbs": 57,
+   "fat": 5,
+   "fibre": 14
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "rajma": {
+  "en": "Rajma",
+  "hi": "राजमा",
+  "gu": "રાજમા",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 335,
+   "protein": 21,
+   "carbs": 60,
+   "fat": 1.2,
+   "fibre": 16
+  },
+  "groups": [],
+  "aliases": [
+   "kidney beans"
+  ]
+ },
+ "chole": {
+  "en": "Kabuli chana",
+  "hi": "काबुली चना",
+  "gu": "છોલે ચણા",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 364,
+   "protein": 19.5,
+   "carbs": 60,
+   "fat": 5.8,
+   "fibre": 16
+  },
+  "groups": [],
+  "aliases": [
+   "chickpeas?",
+   "chole",
+   "chana"
+  ]
+ },
+ "kalachana": {
+  "en": "Kala chana",
+  "hi": "काला चना",
+  "gu": "દેશી ચણા",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 355,
+   "protein": 20,
+   "carbs": 59,
+   "fat": 5.2,
+   "fibre": 18
+  },
+  "groups": [],
+  "aliases": [
+   "black chana",
+   "black chickpeas?"
+  ]
+ },
+ "lobia": {
+  "en": "Lobia (black-eyed peas)",
+  "hi": "लोबिया",
+  "gu": "ચોળી",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 336,
+   "protein": 23.5,
+   "carbs": 60,
+   "fat": 1.3,
+   "fibre": 11
+  },
+  "groups": [],
+  "aliases": [
+   "lobia",
+   "black eyed (peas|beans)",
+   "chawli"
+  ]
+ },
+ "besan": {
+  "en": "Besan",
+  "hi": "बेसन",
+  "gu": "ચણાનો લોટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 370,
+   "protein": 21,
+   "carbs": 58,
+   "fat": 6,
+   "fibre": 11
+  },
+  "groups": [],
+  "aliases": [
+   "gram flour",
+   "chickpea flour"
+  ]
+ },
+ "atta": {
+  "en": "Whole wheat flour (atta)",
+  "hi": "गेहूं का आटा",
+  "gu": "ઘઉંનો લોટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 335,
+   "protein": 11.5,
+   "carbs": 69,
+   "fat": 1.7,
+   "fibre": 11
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "wheat flour",
+   "atta",
+   "flour"
+  ]
+ },
+ "rice": {
+  "en": "Rice",
+  "hi": "चावल",
+  "gu": "ભાત",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 356,
+   "protein": 7.9,
+   "carbs": 78,
+   "fat": 0.5,
+   "fibre": 2.8
+  },
+  "groups": [],
+  "aliases": [
+   "chawal",
+   "rice"
+  ]
+ },
+ "poha": {
+  "en": "Poha (thick)",
+  "hi": "पोहा",
+  "gu": "પૌંઆ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 354,
+   "protein": 7.4,
+   "carbs": 77,
+   "fat": 1.1,
+   "fibre": 3.5
+  },
+  "groups": [],
+  "aliases": [
+   "poha",
+   "flattened rice",
+   "beaten rice"
+  ]
+ },
+ "rava": {
+  "en": "Rava / sooji",
+  "hi": "सूजी",
+  "gu": "સોજી",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 350,
+   "protein": 11.4,
+   "carbs": 72,
+   "fat": 1,
+   "fibre": 5
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "rava",
+   "sooji",
+   "suji",
+   "semolina"
+  ]
+ },
+ "dalia": {
+  "en": "Dalia (broken wheat)",
+  "hi": "दलिया",
+  "gu": "દલિયા",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 342,
+   "protein": 12,
+   "carbs": 72,
+   "fat": 1.4,
+   "fibre": 12
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "daliya",
+   "dalia",
+   "broken wheat",
+   "cracked wheat"
+  ]
+ },
+ "oats": {
+  "en": "Rolled oats",
+  "hi": "ओट्स",
+  "gu": "ઓટ્સ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 380,
+   "protein": 13,
+   "carbs": 67,
+   "fat": 7,
+   "fibre": 10
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "oats"
+  ]
+ },
+ "ragi": {
+  "en": "Ragi flour",
+  "hi": "रागी का आटा",
+  "gu": "રાગી",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 325,
+   "protein": 7.2,
+   "carbs": 68,
+   "fat": 1.7,
+   "fibre": 11
+  },
+  "groups": [],
+  "aliases": [
+   "ragi",
+   "finger millet"
+  ]
+ },
+ "paneer": {
+  "en": "Paneer",
+  "hi": "पनीर",
+  "gu": "પનીર",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 290,
+   "protein": 18.5,
+   "carbs": 4,
+   "fat": 22,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": [
+   "cottage cheese"
+  ]
+ },
+ "curd": {
+  "en": "Curd",
+  "hi": "दही",
+  "gu": "દહીં",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 62,
+   "protein": 3.4,
+   "carbs": 4.6,
+   "fat": 3.3,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": [
+   "yogh?urt",
+   "dahi",
+   "hung curd"
+  ]
+ },
+ "soya": {
+  "en": "Soya chunks",
+  "hi": "सोया चंक्स",
+  "gu": "સોયાબીન વડી",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 345,
+   "protein": 52,
+   "carbs": 33,
+   "fat": 0.5,
+   "fibre": 13
+  },
+  "groups": [
+   "soy"
+  ],
+  "aliases": [
+   "soya chunks?",
+   "soy chunks?",
+   "meal maker",
+   "nutri",
+   "soya"
+  ]
+ },
+ "peanut": {
+  "en": "Peanuts",
+  "hi": "मूंगफली",
+  "gu": "સિંગદાણા",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 567,
+   "protein": 25,
+   "carbs": 17,
+   "fat": 49,
+   "fibre": 8.5
+  },
+  "groups": [
+   "nuts"
+  ],
+  "aliases": [
+   "moongfali",
+   "groundnuts?"
+  ]
+ },
+ "coconut": {
+  "en": "Fresh coconut",
+  "hi": "नारियल",
+  "gu": "નારિયેળ",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 354,
+   "protein": 3.3,
+   "carbs": 15,
+   "fat": 33,
+   "fibre": 9
+  },
+  "groups": [],
+  "aliases": [
+   "coconut",
+   "nariyal"
+  ]
+ },
+ "tamarind": {
+  "en": "Tamarind",
+  "hi": "इमली",
+  "gu": "આમલી",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 239,
+   "protein": 2.8,
+   "carbs": 62,
+   "fat": 0.6,
+   "fibre": 5
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "oil": {
+  "en": "Cooking oil",
+  "hi": "तेल",
+  "gu": "તેલ",
+  "aisle": "Oils, nuts & other",
+  "unit": "ml",
+  "per100": {
+   "kcal": 900,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 100,
+   "fibre": 0
+  },
+  "groups": [],
+  "aliases": [
+   "oil"
+  ]
+ },
+ "milk": {
+  "en": "Milk",
+  "hi": "दूध",
+  "gu": "દૂધ",
+  "aisle": "Dairy & tofu",
+  "unit": "ml",
+  "per100": {
+   "kcal": 62,
+   "protein": 3.2,
+   "carbs": 4.8,
+   "fat": 3.4,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": [
+   "doodh"
+  ]
+ },
+ "cream": {
+  "en": "Fresh cream",
+  "hi": "मलाई",
+  "gu": "મલાઈ",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 205,
+   "protein": 2.7,
+   "carbs": 3.7,
+   "fat": 20,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": [
+   "cream",
+   "malai"
+  ]
+ },
+ "butter": {
+  "en": "Butter",
+  "hi": "मक्खन",
+  "gu": "માખણ",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 720,
+   "protein": 0.9,
+   "carbs": 0.1,
+   "fat": 81,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": [
+   "makhan"
+  ]
+ },
+ "ghee": {
+  "en": "Ghee",
+  "hi": "घी",
+  "gu": "ઘી",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 898,
+   "protein": 0,
+   "carbs": 0,
+   "fat": 99.8,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": []
+ },
+ "cheese": {
+  "en": "Cheese",
+  "hi": "चीज़",
+  "gu": "ચીઝ",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 330,
+   "protein": 20,
+   "carbs": 5,
+   "fat": 26,
+   "fibre": 0
+  },
+  "groups": [
+   "dairy"
+  ],
+  "aliases": []
+ },
+ "tofu": {
+  "en": "Tofu",
+  "hi": "टोफू",
+  "gu": "ટોફુ",
+  "aisle": "Dairy & tofu",
+  "unit": "g",
+  "per100": {
+   "kcal": 120,
+   "protein": 12.5,
+   "carbs": 3,
+   "fat": 7,
+   "fibre": 1
+  },
+  "groups": [
+   "soy"
+  ],
+  "aliases": []
+ },
+ "urad": {
+  "en": "Urad dal",
+  "hi": "उड़द दाल",
+  "gu": "અડદની દાળ",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 341,
+   "protein": 24,
+   "carbs": 59,
+   "fat": 1.6,
+   "fibre": 12
+  },
+  "groups": [],
+  "aliases": [
+   "udad"
+  ]
+ },
+ "masoor": {
+  "en": "Masoor dal",
+  "hi": "मसूर दाल",
+  "gu": "મસૂર દાળ",
+  "aisle": "Dals & beans",
+  "unit": "g",
+  "per100": {
+   "kcal": 343,
+   "protein": 24,
+   "carbs": 59,
+   "fat": 1,
+   "fibre": 11
+  },
+  "groups": [],
+  "aliases": [
+   "red lentils?"
+  ]
+ },
+ "maida": {
+  "en": "Maida",
+  "hi": "मैदा",
+  "gu": "મેંદો",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 350,
+   "protein": 10.5,
+   "carbs": 74,
+   "fat": 1,
+   "fibre": 2.8
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "all purpose flour",
+   "refined flour"
+  ]
+ },
+ "bajra": {
+  "en": "Bajra flour",
+  "hi": "बाजरे का आटा",
+  "gu": "બાજરીનો લોટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 355,
+   "protein": 11,
+   "carbs": 65,
+   "fat": 5.2,
+   "fibre": 11
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "jowar": {
+  "en": "Jowar flour",
+  "hi": "ज्वार का आटा",
+  "gu": "જુવારનો લોટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 340,
+   "protein": 10,
+   "carbs": 70,
+   "fat": 2,
+   "fibre": 10
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "makkiatta": {
+  "en": "Maize flour",
+  "hi": "मक्के का आटा",
+  "gu": "મકાઈનો લોટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 355,
+   "protein": 8.5,
+   "carbs": 74,
+   "fat": 3.6,
+   "fibre": 7
+  },
+  "groups": [],
+  "aliases": [
+   "makk[ai]i? ?(ka )?atta",
+   "corn ?flour",
+   "corn ?starch"
+  ]
+ },
+ "millet": {
+  "en": "Millet (foxtail, little, barnyard)",
+  "hi": "मिलेट",
+  "gu": "મિલેટ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 345,
+   "protein": 10,
+   "carbs": 67,
+   "fat": 4,
+   "fibre": 8
+  },
+  "groups": [],
+  "aliases": [
+   "millets?",
+   "samak",
+   "sama",
+   "kodo",
+   "kangni"
+  ]
+ },
+ "quinoa": {
+  "en": "Quinoa",
+  "hi": "किनोआ",
+  "gu": "ક્વિનોઆ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 368,
+   "protein": 14,
+   "carbs": 64,
+   "fat": 6,
+   "fibre": 7
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "bread": {
+  "en": "Bread",
+  "hi": "ब्रेड",
+  "gu": "બ્રેડ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "pieceGrams": 28,
+  "per100": {
+   "kcal": 260,
+   "protein": 9,
+   "carbs": 48,
+   "fat": 3.3,
+   "fibre": 4.5
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "bread slices?"
+  ]
+ },
+ "pasta": {
+  "en": "Pasta (dry)",
+  "hi": "पास्ता",
+  "gu": "પાસ્તા",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 360,
+   "protein": 12.5,
+   "carbs": 73,
+   "fat": 1.5,
+   "fibre": 3
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "macaroni",
+   "penne",
+   "spaghetti"
+  ]
+ },
+ "noodles": {
+  "en": "Noodles (dry)",
+  "hi": "नूडल्स",
+  "gu": "નૂડલ્સ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 360,
+   "protein": 11,
+   "carbs": 74,
+   "fat": 1.6,
+   "fibre": 3
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": []
+ },
+ "vermicelli": {
+  "en": "Vermicelli (sevai)",
+  "hi": "सेवई",
+  "gu": "સેવ",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 350,
+   "protein": 10,
+   "carbs": 76,
+   "fat": 0.8,
+   "fibre": 3
+  },
+  "groups": [
+   "gluten"
+  ],
+  "aliases": [
+   "sevai",
+   "semiya"
+  ]
+ },
+ "sabudana": {
+  "en": "Sabudana",
+  "hi": "साबूदाना",
+  "gu": "સાબુદાણા",
+  "aisle": "Grains & flours",
+  "unit": "g",
+  "per100": {
+   "kcal": 355,
+   "protein": 0.3,
+   "carbs": 88,
+   "fat": 0.1,
+   "fibre": 0.9
+  },
+  "groups": [],
+  "aliases": [
+   "sago",
+   "tapioca pearls"
+  ]
+ },
+ "cabbage": {
+  "en": "Cabbage",
+  "hi": "पत्ता गोभी",
+  "gu": "કોબીજ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 25,
+   "protein": 1.3,
+   "carbs": 5.8,
+   "fat": 0.1,
+   "fibre": 2.5
+  },
+  "groups": [],
+  "aliases": [
+   "patta gobh?i"
+  ]
+ },
+ "cauliflower": {
+  "en": "Cauliflower",
+  "hi": "फूल गोभी",
+  "gu": "ફ્લાવર",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 25,
+   "protein": 1.9,
+   "carbs": 5,
+   "fat": 0.3,
+   "fibre": 2
+  },
+  "groups": [],
+  "aliases": [
+   "phool gobh?i",
+   "gobh?i"
+  ]
+ },
+ "broccoli": {
+  "en": "Broccoli",
+  "hi": "ब्रोकली",
+  "gu": "બ્રોકોલી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 34,
+   "protein": 2.8,
+   "carbs": 6.6,
+   "fat": 0.4,
+   "fibre": 2.6
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "bhindi": {
+  "en": "Bhindi (okra)",
+  "hi": "भिंडी",
+  "gu": "ભીંડા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 33,
+   "protein": 1.9,
+   "carbs": 7.5,
+   "fat": 0.2,
+   "fibre": 3.2
+  },
+  "groups": [],
+  "aliases": [
+   "okra",
+   "lady ?fingers?"
+  ]
+ },
+ "beetroot": {
+  "en": "Beetroot",
+  "hi": "चुकंदर",
+  "gu": "બીટ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 120,
+  "per100": {
+   "kcal": 43,
+   "protein": 1.6,
+   "carbs": 9.6,
+   "fat": 0.2,
+   "fibre": 2.8
+  },
+  "groups": [],
+  "aliases": []
+ },
+ "radish": {
+  "en": "Radish",
+  "hi": "मूली",
+  "gu": "મૂળા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 120,
+  "per100": {
+   "kcal": 16,
+   "protein": 0.7,
+   "carbs": 3.4,
+   "fat": 0.1,
+   "fibre": 1.6
+  },
+  "groups": [],
+  "aliases": [
+   "mooli"
+  ]
+ },
+ "corn": {
+  "en": "Sweet corn",
+  "hi": "मक्का दाने",
+  "gu": "મકાઈ",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 86,
+   "protein": 3.3,
+   "carbs": 19,
+   "fat": 1.4,
+   "fibre": 2.7
+  },
+  "groups": [],
+  "aliases": [
+   "corn kernels",
+   "corn",
+   "makai",
+   "मक्का",
+   "मकई",
+   "भुट्टा"
+  ]
+ },
+ "sweetpotato": {
+  "en": "Sweet potato",
+  "hi": "शकरकंद",
+  "gu": "શક્કરિયા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 150,
+  "per100": {
+   "kcal": 86,
+   "protein": 1.6,
+   "carbs": 20,
+   "fat": 0.1,
+   "fibre": 3
+  },
+  "groups": [],
+  "aliases": [
+   "shakarkand"
+  ]
+ },
+ "rawbanana": {
+  "en": "Raw banana",
+  "hi": "कच्चा केला",
+  "gu": "કાચા કેળા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 120,
+  "per100": {
+   "kcal": 116,
+   "protein": 1.2,
+   "carbs": 28,
+   "fat": 0.3,
+   "fibre": 2.3
+  },
+  "groups": [],
+  "aliases": [
+   "kacha kela",
+   "kachha kela",
+   "green banana",
+   "plantain"
+  ]
+ },
+ "pumpkin": {
+  "en": "Pumpkin",
+  "hi": "कद्दू",
+  "gu": "કોળું",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 26,
+   "protein": 1,
+   "carbs": 6.5,
+   "fat": 0.1,
+   "fibre": 0.8
+  },
+  "groups": [],
+  "aliases": [
+   "kaddu"
+  ]
+ },
+ "springonion": {
+  "en": "Spring onion",
+  "hi": "हरा प्याज़",
+  "gu": "લીલી ડુંગળી",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "per100": {
+   "kcal": 32,
+   "protein": 1.8,
+   "carbs": 7.3,
+   "fat": 0.2,
+   "fibre": 2.6
+  },
+  "groups": [
+   "onionGarlic"
+  ],
+  "aliases": [
+   "green onions?",
+   "scallions?"
+  ]
+ },
+ "banana": {
+  "en": "Banana",
+  "hi": "केला",
+  "gu": "કેળા",
+  "aisle": "Vegetables & herbs",
+  "unit": "g",
+  "pieceGrams": 100,
+  "per100": {
+   "kcal": 89,
+   "protein": 1.1,
+   "carbs": 23,
+   "fat": 0.3,
+   "fibre": 2.6
+  },
+  "groups": [],
+  "aliases": [
+   "kela"
+  ]
+ },
+ "dates": {
+  "en": "Dates",
+  "hi": "खजूर",
+  "gu": "ખજૂર",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "pieceGrams": 8,
+  "per100": {
+   "kcal": 280,
+   "protein": 2.4,
+   "carbs": 75,
+   "fat": 0.4,
+   "fibre": 8
+  },
+  "groups": [],
+  "aliases": [
+   "khajoor",
+   "khajur"
+  ]
+ },
+ "cashew": {
+  "en": "Cashews",
+  "hi": "काजू",
+  "gu": "કાજુ",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "pieceGrams": 1.6,
+  "per100": {
+   "kcal": 553,
+   "protein": 18,
+   "carbs": 30,
+   "fat": 44,
+   "fibre": 3.3
+  },
+  "groups": [
+   "nuts"
+  ],
+  "aliases": [
+   "kaju"
+  ]
+ },
+ "almond": {
+  "en": "Almonds",
+  "hi": "बादाम",
+  "gu": "બદામ",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "pieceGrams": 1.2,
+  "per100": {
+   "kcal": 579,
+   "protein": 21,
+   "carbs": 22,
+   "fat": 50,
+   "fibre": 12.5
+  },
+  "groups": [
+   "nuts"
+  ],
+  "aliases": [
+   "badam"
+  ]
+ },
+ "makhana": {
+  "en": "Makhana",
+  "hi": "मखाना",
+  "gu": "મખાના",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 350,
+   "protein": 9.7,
+   "carbs": 77,
+   "fat": 0.1,
+   "fibre": 7.6
+  },
+  "groups": [],
+  "aliases": [
+   "fox ?nuts?",
+   "lotus seeds?"
+  ]
+ },
+ "seeds": {
+  "en": "Seeds (chia, flax, pumpkin)",
+  "hi": "बीज",
+  "gu": "બીજ",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 540,
+   "protein": 20,
+   "carbs": 32,
+   "fat": 40,
+   "fibre": 24
+  },
+  "groups": [],
+  "aliases": [
+   "chia( seeds?)?",
+   "flax ?seeds?",
+   "sunflower seeds?",
+   "pumpkin seeds?",
+   "melon seeds?",
+   "magaz"
+  ]
+ },
+ "sugar": {
+  "en": "Sugar",
+  "hi": "चीनी",
+  "gu": "ખાંડ",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 400,
+   "protein": 0,
+   "carbs": 100,
+   "fat": 0,
+   "fibre": 0
+  },
+  "groups": [],
+  "aliases": [
+   "cheeni"
+  ]
+ },
+ "jaggery": {
+  "en": "Jaggery",
+  "hi": "गुड़",
+  "gu": "ગોળ",
+  "aisle": "Oils, nuts & other",
+  "unit": "g",
+  "per100": {
+   "kcal": 380,
+   "protein": 0.4,
+   "carbs": 97,
+   "fat": 0.1,
+   "fibre": 0
+  },
+  "groups": [],
+  "aliases": [
+   "gur",
+   "gud"
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "neverUse": [
+  "onion",
+  "garlic",
+  "springonion",
+  "ginger",
+  "potato",
+  "sweetpotato",
+  "carrot",
+  "beetroot",
+  "radish",
+  "mushroom",
+  "brinjal",
+  "cauliflower",
+  "broccoli",
+  "cabbage",
+  "sprouts",
+  "bread"
+ ],
+ "leafyGreens": [
+  "spinach",
+  "methi",
+  "coriander",
+  "curryleaf",
+  "cabbage",
+  "springonion"
+ ],
+ "pulses": [
+  "moongdal",
+  "moong",
+  "toor",
+  "chanadal",
+  "rajma",
+  "chole",
+  "kalachana",
+  "lobia",
+  "urad",
+  "masoor",
+  "besan",
+  "sprouts",
+  "soya",
+  "tofu"
+ ]
+}

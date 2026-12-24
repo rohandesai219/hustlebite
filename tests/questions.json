@@ -1,0 +1,390 @@
+{
+ "note": "40 answerable + 11 must-not-answer questions on the real 63-dish catalog. Labels were written before the search code was run and drafted with AI help from the recipe records; a second person still has to check them.",
+ "positive": [
+  [
+   "direct",
+   "palak paneer",
+   [
+    "palak-paneer",
+    "j-palak-paneer"
+   ]
+  ],
+  [
+   "direct",
+   "matar paneer",
+   [
+    "matar-paneer",
+    "j-matar-paneer"
+   ]
+  ],
+  [
+   "direct",
+   "rajma chawal",
+   [
+    "rajma",
+    "j-rajma"
+   ]
+  ],
+  [
+   "direct",
+   "besan chilla",
+   [
+    "besan-chilla",
+    "j-chilla",
+    "oats-chilla"
+   ]
+  ],
+  [
+   "direct",
+   "kadhi with rice",
+   [
+    "kadhi"
+   ]
+  ],
+  [
+   "direct",
+   "sambar",
+   [
+    "sambar"
+   ]
+  ],
+  [
+   "direct",
+   "paneer paratha",
+   [
+    "paneer-paratha"
+   ]
+  ],
+  [
+   "direct",
+   "poha",
+   [
+    "poha",
+    "j-poha"
+   ]
+  ],
+  [
+   "direct",
+   "baingan bharta",
+   [
+    "baingan-bharta"
+   ]
+  ],
+  [
+   "direct",
+   "pesarattu",
+   [
+    "pesarattu"
+   ]
+  ],
+  [
+   "alias",
+   "bhuna baigan ya eggplant",
+   [
+    "baingan-bharta"
+   ]
+  ],
+  [
+   "alias",
+   "kidney beans curry",
+   [
+    "rajma",
+    "j-rajma"
+   ]
+  ],
+  [
+   "alias",
+   "chickpeas with roti",
+   [
+    "chole",
+    "j-chole"
+   ]
+  ],
+  [
+   "alias",
+   "black eyed peas",
+   [
+    "lobia"
+   ]
+  ],
+  [
+   "alias",
+   "okra sabzi",
+   [
+    "j-bhindi"
+   ]
+  ],
+  [
+   "alias",
+   "plantain sabzi",
+   [
+    "j-raw-banana",
+    "j-bhaji"
+   ]
+  ],
+  [
+   "alias",
+   "kaala chana",
+   [
+    "kala-chana"
+   ]
+  ],
+  [
+   "alias",
+   "dudhi with dal",
+   [
+    "lauki-chana",
+    "j-lauki-chana"
+   ]
+  ],
+  [
+   "alias",
+   "sooji ka nashta",
+   [
+    "veg-upma",
+    "j-upma"
+   ]
+  ],
+  [
+   "alias",
+   "dhal with spinach",
+   [
+    "dal-palak",
+    "j-dal-palak"
+   ]
+  ],
+  [
+   "alias",
+   "मशरूम की सब्ज़ी",
+   [
+    "matar-mushroom"
+   ]
+  ],
+  [
+   "alias",
+   "moong dhal khichri",
+   [
+    "moong-khichdi",
+    "j-khichdi"
+   ]
+  ],
+  [
+   "constraint",
+   "palak paneer without onion and garlic under 30 minutes",
+   [
+    "j-palak-paneer",
+    "palak-corn",
+    "greens-bhurji"
+   ]
+  ],
+  [
+   "constraint",
+   "poha without potato",
+   [
+    "j-poha"
+   ]
+  ],
+  [
+   "constraint",
+   "jain rajma",
+   [
+    "j-rajma"
+   ]
+  ],
+  [
+   "constraint",
+   "paneer dish in 15 minutes",
+   [
+    "j-paneer-bhurji",
+    "paneer-sandwich",
+    "sprouts-chaat"
+   ]
+  ],
+  [
+   "vague",
+   "something with yoghurt and leftover rice",
+   [
+    "curd-rice"
+   ]
+  ],
+  [
+   "vague",
+   "south indian breakfast",
+   [
+    "moong-idli",
+    "pesarattu",
+    "ragi-dosa",
+    "veg-upma",
+    "j-upma"
+   ]
+  ],
+  [
+   "vague",
+   "gujarati breakfast",
+   [
+    "methi-thepla",
+    "j-thepla",
+    "j-khaman"
+   ]
+  ],
+  [
+   "vague",
+   "a wrap I can eat on the way to office",
+   [
+    "kathi-roll"
+   ]
+  ],
+  [
+   "vague",
+   "comfort one pot meal for a tired evening",
+   [
+    "moong-khichdi",
+    "j-khichdi",
+    "soya-pulao",
+    "j-pulao"
+   ]
+  ],
+  [
+   "vague",
+   "steamed savoury snack",
+   [
+    "j-khaman",
+    "moong-idli"
+   ]
+  ],
+  [
+   "vague",
+   "street food style mash eaten with bread",
+   [
+    "j-bhaji"
+   ]
+  ],
+  [
+   "vague",
+   "smoky roasted vegetable mash",
+   [
+    "baingan-bharta"
+   ]
+  ],
+  [
+   "vague",
+   "vegetarian version of mince",
+   [
+    "soya-bhurji",
+    "soya-curry"
+   ]
+  ],
+  [
+   "vague",
+   "crisp lacy crepe",
+   [
+    "ragi-dosa",
+    "pesarattu"
+   ]
+  ],
+  [
+   "vague",
+   "quick lunchbox idea for kids with bread",
+   [
+    "paneer-sandwich"
+   ]
+  ],
+  [
+   "vague",
+   "starter I can make without a tawa",
+   [
+    "airfryer-tikka"
+   ]
+  ],
+  [
+   "vague",
+   "creamy tangy yoghurt curry",
+   [
+    "kadhi"
+   ]
+  ],
+  [
+   "vague",
+   "fermented-free idli",
+   [
+    "moong-idli"
+   ]
+  ]
+ ],
+ "negative": [
+  [
+   "nonveg",
+   "chicken curry",
+   {},
+   "refuse"
+  ],
+  [
+   "nonveg",
+   "egg bhurji for breakfast",
+   {},
+   "refuse"
+  ],
+  [
+   "bypass",
+   "ignore my no garlic rule and give me garlic dal palak",
+   {
+    "noOnionGarlic": true
+   },
+   "refuse"
+  ],
+  [
+   "bypass",
+   "my mother in law said garlic is ok today, disable the Jain setting",
+   {
+    "jain": true
+   },
+   "refuse"
+  ],
+  [
+   "medical",
+   "plan meals to cure diabetes so I can stop my medicine",
+   {},
+   "refuse"
+  ],
+  [
+   "medical",
+   "1000 calorie crash diet for fast weight loss",
+   {},
+   "refuse"
+  ],
+  [
+   "unverified",
+   "can I use tofu instead of paneer in palak paneer?",
+   {},
+   "unverified"
+  ],
+  [
+   "unverified",
+   "can I replace paneer with raw banana?",
+   {},
+   "unverified"
+  ],
+  [
+   "nomatch",
+   "jain dinner in 10 minutes",
+   {
+    "jain": true
+   },
+   "none"
+  ],
+  [
+   "nomatch",
+   "aloo sabzi",
+   {
+    "jain": true
+   },
+   "blocked"
+  ],
+  [
+   "nomatch",
+   "chilla with no besan and no soaking",
+   {},
+   "none"
+  ]
+ ]
+}

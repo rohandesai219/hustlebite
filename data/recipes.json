@@ -1,0 +1,6467 @@
+[
+ {
+  "id": "moong-chilla",
+  "en": "Moong dal chilla with paneer",
+  "hi": "पनीर मूंग दाल चीला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "moongdal",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "onion",
+    "g": 20,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "ic2v_-gEVyg",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "zgZ0OFXNLbY",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Drain the soaked dal and grind it with ginger, chilli and a little water to a smooth, pourable batter.",
+   "Stir in salt, cumin and turmeric.",
+   "Crumble the paneer and mix it with chopped onion and coriander.",
+   "Spread a ladle of batter thinly on a hot, lightly oiled tawa.",
+   "Scatter the paneer mix on top, cover for a minute, then cook until the base is golden. Fold and serve."
+  ],
+  "ahead": {
+   "en": "Soak the moong dal for 3–4 hours",
+   "hi": "मूंग दाल 3–4 घंटे भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "besan-chilla",
+  "en": "Vegetable besan chilla",
+  "hi": "सब्ज़ियों वाला बेसन चीला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "besan",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 25,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "ajwain",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "4lvADI1s0L0",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "SeW3Ae8JsSg",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "h9cJLV-EMbA",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Whisk besan with salt, ajwain, turmeric, chilli powder and enough water for a lump-free batter. Rest it 10 minutes.",
+   "Fold in finely chopped vegetables, ginger, chilli and coriander.",
+   "Pour a ladleful on a hot greased tawa and spread it gently.",
+   "Cook on medium until the edges lift, flip, and cook the other side until no raw besan smell remains."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "poha",
+  "en": "Kanda poha with peanuts",
+  "hi": "मूंगफली वाला कांदा पोहा",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "poha",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "potato",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 12,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 12,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "LAcFkm5Soq8",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "2_BkfGRcx3o",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "T2Qf4nNdQqA",
+    "channel": "Nehas Cook Book - Gujarati",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Rinse the poha in a sieve until just soft, then drain well and toss with salt and turmeric.",
+   "Roast the peanuts in hot oil and set them aside.",
+   "In the same oil splutter mustard seeds, then add curry leaves, chilli, onion, peas and small potato cubes. Cover until the potato is tender.",
+   "Fold in the poha and steam, covered, on low for 2 minutes.",
+   "Finish with lemon juice, coriander and the peanuts."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "dalia",
+  "en": "Vegetable dalia with moong dal",
+  "hi": "मूंग दाल वाला सब्ज़ी दलिया",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "dalia",
+    "g": 45,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 20,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "iMCtBKkRa90",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "n4UyBHS1wsk",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "eWZ0UVISyBY",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Dry-roast the dalia until it smells nutty.",
+   "Warm the oil in a pressure cooker; add cumin, ginger and onion.",
+   "Add the vegetables, rinsed dal, dalia, salt and turmeric, and stir for 2 minutes.",
+   "Add about four times as much water as grain. Cook for 3 whistles, then let the pressure drop on its own.",
+   "Loosen with hot water if it is too thick."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "masala-oats",
+  "en": "Vegetable masala oats",
+  "hi": "सब्ज़ी मसाला ओट्स",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 15,
+  "items": [
+   {
+    "id": "oats",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 25,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "Pt9iMB19iPI",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "M7GI9yBH5Zw",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Warm the oil with cumin, then soften the onion and ginger.",
+   "Add tomato, vegetables, salt and spices. Cook covered until just tender.",
+   "Tip in the oats and about 250 ml water per person.",
+   "Simmer for 4–5 minutes, stirring, until creamy. Top with coriander."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "sprouts-chaat",
+  "en": "Sprouts and paneer chaat",
+  "hi": "अंकुरित मूंग और पनीर चाट",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 15,
+  "items": [
+   {
+    "id": "sprouts",
+    "g": 130,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 35,
+    "optional": true
+   },
+   {
+    "id": "cucumber",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 20,
+    "optional": true
+   },
+   {
+    "id": "peanut",
+    "g": 10,
+    "optional": true
+   },
+   {
+    "id": "lemon",
+    "g": 12,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.2
+   },
+   {
+    "id": "chaat",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "d0rMqwAamsw",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "bFaroURuPV8",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Rinse the sprouts well, then steam or boil them for 5–7 minutes until hot all the way through. Do not serve them raw.",
+   "Dice the paneer, cucumber, tomato and onion.",
+   "Toss everything with lemon juice, salt, chaat masala and cumin.",
+   "Finish with peanuts and coriander, and serve straight away."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "ragi-dosa",
+  "en": "Instant ragi dosa with peanut chutney",
+  "hi": "रागी डोसा और मूंगफली चटनी",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "ragi",
+    "g": 45,
+    "optional": false
+   },
+   {
+    "id": "rice",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "onion",
+    "g": 20,
+    "optional": true
+   },
+   {
+    "id": "peanut",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "rai",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "IoeAAUuNXZE",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "I6DgNRcVN84",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "uaYVPOnS0e4",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Grind the rice to a powder, or use the same weight of rice flour.",
+   "Mix ragi, rice flour, curd, salt and cumin with plenty of water into a thin batter. Rest it 10 minutes.",
+   "Blend roasted peanuts with chilli, salt and water, then top with a mustard and curry-leaf tempering.",
+   "Stir the batter, then pour it from a height onto a very hot tawa so it forms a lacy net.",
+   "Drizzle oil at the edges and cook until crisp. There is no need to flip."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "methi-thepla",
+  "en": "Methi thepla with curd",
+  "hi": "मेथी थेपला और दही",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "atta",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "besan",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "methi",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "til",
+    "tsp": 0.25
+   },
+   {
+    "id": "ajwain",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 120,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "I1p9y7XbB1c",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "P9Mk-fafWm4",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "YsLX170tDzI",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "HlUlKzK4jlE",
+    "channel": "Kathiyawadi Kitchen Recipe",
+    "lang": "gu"
+   },
+   {
+    "id": "xwEN1fheCf8",
+    "channel": "Sheetal's Kitchen - Gujarati",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Wash and finely chop the methi leaves.",
+   "Mix the flours, methi, ginger, chilli, spices, sesame and a spoon of the curd. Knead a soft dough.",
+   "Rest it 10 minutes, divide and roll thin rounds.",
+   "Cook on a hot tawa, turning and brushing lightly with oil, until brown spots appear. Serve with the remaining curd."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "paneer-paratha",
+  "en": "Paneer paratha with curd",
+  "hi": "पनीर पराठा और दही",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "atta",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 15,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   },
+   {
+    "id": "amchur",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "m8Q-5Uj_5y4",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "jMP9Plw-ED8",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Knead a soft dough with atta, water and a pinch of salt. Rest it 15 minutes.",
+   "Crumble the paneer and mix with onion, ginger, chilli, coriander and spices.",
+   "Roll a small disc, place the filling in the centre, seal and roll out gently.",
+   "Cook on a hot tawa with a little oil until both sides have golden spots."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "veg-upma",
+  "en": "Vegetable rava upma",
+  "hi": "सब्ज़ियों वाला उपमा",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "rava",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 10,
+    "optional": true
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "zpMqTRadZXM",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "zCz2BXJgjPI",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "SogcWMwjxS0",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Roast the rava on low until aromatic, without browning it. Set aside.",
+   "Splutter mustard seeds in oil; add peanuts, curry leaves, ginger, chilli and onion.",
+   "Add the vegetables and salt with about three times as much water as rava, and boil until tender.",
+   "Lower the heat and rain in the rava while stirring.",
+   "Cover for 2–3 minutes, then fluff and add lemon juice."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "pesarattu",
+  "en": "Pesarattu (green moong dosa)",
+  "hi": "पेसरट्टू (साबुत मूंग डोसा)",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "moong",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "rice",
+    "g": 10,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 25,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "coconut",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "rai",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "oZP16zOznYU",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "CL2vf1h1LU4",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "yY7D8BZTV7w",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Drain the soaked moong and rice, then grind with ginger, chilli, cumin and salt to a dosa-like batter.",
+   "Blend the coconut with a little chilli, coriander and water for a quick chutney. Temper it with mustard seeds.",
+   "Spread the batter thin on a hot tawa.",
+   "Scatter onion on top, drizzle a little oil and cook until crisp underneath."
+  ],
+  "ahead": {
+   "en": "Soak the green moong and rice overnight",
+   "hi": "साबुत मूंग और चावल रात भर भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "moong-idli",
+  "en": "Moong dal vegetable idli",
+  "hi": "मूंग दाल सब्ज़ी इडली",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "moongdal",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "rava",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "coconut",
+    "g": 12,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "fruitsalt",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "knAAVhEnbzQ",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "OIlT7jESRvk",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "wbQIUpiE280",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Grind the soaked dal with ginger and chilli. Mix in rava, curd and salt, and rest it 10 minutes.",
+   "Add grated carrot, peas and a mustard-seed tempering.",
+   "Stir in a pinch of fruit salt just before steaming.",
+   "Steam in greased moulds for 12–15 minutes, until a knife comes out clean. Serve with coconut chutney."
+  ],
+  "ahead": {
+   "en": "Soak the moong dal for 2–3 hours",
+   "hi": "मूंग दाल 2–3 घंटे भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "palak-paneer",
+  "en": "Palak paneer",
+  "hi": "पालक पनीर",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "spinach",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 75,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "garlic",
+    "g": 4,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "kasuri",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "5lVLxEr_qgM",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "cRsAQeR5dbI",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "b5bDtzWCR9M",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "DkCe60uQH80",
+    "channel": "Nehas Cook Book - Gujarati",
+    "lang": "gu"
+   },
+   {
+    "id": "nr6iVnivxkE",
+    "channel": "Sheetal's Kitchen - Gujarati",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Blanch the spinach for 2 minutes, cool it in cold water and blend it smooth.",
+   "Warm the oil with cumin; soften the garlic, onion, ginger and chilli.",
+   "Add tomato and spices, and cook until the oil shows at the edges.",
+   "Stir in the spinach purée and simmer for 5 minutes.",
+   "Fold in the paneer cubes and crushed kasuri methi; heat through."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "dal-tadka",
+  "en": "Dal tadka with jeera rice",
+  "hi": "दाल तड़का और जीरा चावल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "toor",
+    "g": 45,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "garlic",
+    "g": 5,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.25
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "rice",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "2u3H7JoAm_U",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "DqtqO34Wk3Q",
+    "channel": "Ranveer Brar"
+   }
+  ],
+  "steps": [
+   "Pressure-cook both dals with turmeric, salt and three times as much water until soft.",
+   "Whisk the dal and simmer it with chopped tomato, ginger and green chilli.",
+   "Heat the oil; add cumin, hing, garlic and onion, and cook until golden.",
+   "Take the pan off the heat, add chilli powder and pour it over the dal at once.",
+   "Serve with cumin-tempered rice."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "rajma",
+  "en": "Rajma masala with rice",
+  "hi": "राजमा चावल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 50,
+  "items": [
+   {
+    "id": "rajma",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "rice",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "e7N93e5dKtM",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "foAjwsUwYmg",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "kRShwNqBQaw",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Throw away the soaking water. Pressure-cook the rajma in fresh water until completely soft; undercooked rajma can make you ill.",
+   "Brown the onion slowly in oil with cumin.",
+   "Add ginger, garlic, tomato and spices, and cook down to a thick masala.",
+   "Add the rajma with its cooking water and simmer for 15 minutes, mashing a few beans to thicken."
+  ],
+  "ahead": {
+   "en": "Soak the rajma overnight",
+   "hi": "राजमा रात भर भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "chole",
+  "en": "Punjabi chole",
+  "hi": "पंजाबी छोले",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 50,
+  "items": [
+   {
+    "id": "chole",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "chole",
+    "tsp": 0.5
+   },
+   {
+    "id": "amchur",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "qPiqvDltIdM",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "uKUvtyjw8R0",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "JclBO27u5so",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the soaked chana with salt until it crushes easily between your fingers.",
+   "Brown the onion with cumin, then add ginger, garlic and chilli.",
+   "Add tomato and the powdered spices; cook until thick and glossy.",
+   "Add the chana and its water, crush a few, and simmer for 15 minutes.",
+   "Finish with amchur and coriander."
+  ],
+  "ahead": {
+   "en": "Soak the kabuli chana overnight",
+   "hi": "काबुली चना रात भर भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "soya-curry",
+  "en": "Soya chunks curry",
+  "hi": "सोया चंक्स करी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "soya",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "fmD9cJ51xng",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "uHDENRQGw68",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Boil the soya chunks for 5 minutes, rinse in cold water and squeeze them dry.",
+   "Toss them with the curd and half the spices for 10 minutes.",
+   "Brown the onion with cumin, ginger and garlic, then add tomato and the remaining spices.",
+   "Add the soya and peas and stir for 3 minutes on low.",
+   "Pour in water to make a gravy and simmer for 10 minutes."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "paneer-bhurji",
+  "en": "Paneer bhurji with roti",
+  "hi": "पनीर भुर्जी और रोटी",
+  "slots": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 85,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.2
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "187Vs9wucFE",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "MUzjIceBV70",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "wZeMGnchF2s",
+    "channel": "Nehas Cook Book - Gujarati",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Crumble the paneer and keep it aside.",
+   "Cook cumin, onion, ginger and chilli in oil until soft.",
+   "Add tomato, capsicum and spices; cook until the tomato breaks down.",
+   "Fold in the paneer for just 2–3 minutes so it stays soft. Top with coriander."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "dal-palak",
+  "en": "Garlic dal palak",
+  "hi": "लहसुनी दाल पालक",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "toor",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "spinach",
+    "g": 100,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 7,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "3xr76O6wmdM",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "AARQ8IxrXQU",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "kkMcaJOaqxo",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the dals with turmeric and salt until soft.",
+   "Cook the onion and half the garlic in oil, then add tomato and chilli.",
+   "Add chopped spinach and let it wilt.",
+   "Stir in the dal and simmer for 5 minutes.",
+   "Top with the remaining garlic, cumin and chilli powder sizzled in a little oil."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "lauki-chana",
+  "en": "Lauki chana dal",
+  "hi": "लौकी चना दाल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "chanadal",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "lauki",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "OWaVt9-NcyQ",
+    "channel": "Nisha Madhulika"
+   },
+   {
+    "id": "1BVaFP552Yo",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Peel and cube the lauki.",
+   "Temper cumin and hing in oil; add ginger, chilli, tomato and spices.",
+   "Add the lauki and soaked dal with just enough water to cover.",
+   "Pressure-cook for 3–4 whistles, until the dal is soft but still holds its shape.",
+   "Finish with garam masala and coriander."
+  ],
+  "ahead": {
+   "en": "Soak the chana dal for 1 hour",
+   "hi": "चना दाल 1 घंटा भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "moong-khichdi",
+  "en": "Vegetable moong dal khichdi",
+  "hi": "सब्ज़ी मूंग दाल खिचड़ी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "rice",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 45,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 25,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.3
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "ueKEyizRnu8",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "yTDstGmWl_k",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "Vtie5A1dH3E",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "CEwGHCUPbBc",
+    "channel": "Nehas Cook Book - Gujarati",
+    "lang": "gu"
+   },
+   {
+    "id": "pQeTZHdEf3g",
+    "channel": "Sheetal's Kitchen - Gujarati",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Rinse the rice and dal together until the water runs clear.",
+   "Temper cumin, hing and ginger in oil; soften the onion and tomato.",
+   "Add the vegetables, rice, dal, turmeric, salt and about five times as much water.",
+   "Pressure-cook for 4 whistles, rest it, then stir and adjust with hot water."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "soya-pulao",
+  "en": "Soya vegetable pulao",
+  "hi": "सोया वेज पुलाव",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "rice",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "soya",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.3
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "whole",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "fh2jFLKdV80",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "Kwtp9pjGbGs",
+    "channel": "Nisha Madhulika"
+   },
+   {
+    "id": "us4XCgBqSIw",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Boil the soya chunks for 5 minutes, rinse and squeeze dry. Soak the rice for 20 minutes.",
+   "Warm the whole spices in oil, then brown the onion with ginger and garlic.",
+   "Add tomato, vegetables, soya and spices; stir for 3 minutes.",
+   "Add drained rice with twice its volume of water. Cook covered until dry and fluffy, and rest it 10 minutes."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "matar-paneer",
+  "en": "Matar paneer",
+  "hi": "मटर पनीर",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "kasuri",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "KOW3uqtrfDo",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "tYt9s6-5MLc",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "y05q2kYkBDA",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Blend the tomato, ginger and chilli.",
+   "Warm cumin in oil, soften the onion if using, then add the tomato purée and spices. Cook until thick.",
+   "Lower the heat and stir in the whisked curd a little at a time.",
+   "Add peas and water; simmer until tender.",
+   "Add the paneer and kasuri methi and cook for 3 more minutes."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "kadhi",
+  "en": "Dahi kadhi with rice",
+  "hi": "दही कढ़ी चावल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "curd",
+    "g": 180,
+    "optional": false
+   },
+   {
+    "id": "besan",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "spinach",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "methidana",
+    "tsp": 0.06
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "rai",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "rice",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "O40tzATn5do",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "CJ7-piEssDA",
+    "channel": "Ranveer Brar"
+   }
+  ],
+  "steps": [
+   "Whisk the curd, besan, turmeric, salt and about 300 ml water per person until no lumps remain.",
+   "Bring it to a boil on medium heat, stirring all the time so it does not split.",
+   "Add chopped spinach and ginger, and simmer on low for 20 minutes.",
+   "Finish with a tempering of fenugreek seeds, cumin, mustard, hing, curry leaves and chilli."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "sambar",
+  "en": "Vegetable sambar with rice",
+  "hi": "सब्ज़ी सांभर चावल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 40,
+  "items": [
+   {
+    "id": "toor",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "drumstick",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "lauki",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "tamarind",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.3
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "sambar",
+    "tsp": 0.5
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "rice",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "XvvObytWWSc",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "KyxSJSqj7ig",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "QF4CICYuEOw",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the toor dal with turmeric until completely soft, then whisk.",
+   "Boil the vegetables in salted water with the onion and tomato until just tender.",
+   "Add tamarind water and sambar powder; simmer for 5 minutes.",
+   "Stir in the dal and boil gently for 5 more minutes.",
+   "Temper mustard seeds, hing and curry leaves in oil and pour over."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "kala-chana",
+  "en": "Kala chana curry",
+  "hi": "काला चना करी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 50,
+  "items": [
+   {
+    "id": "kalachana",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "garlic",
+    "g": 4,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "gZcO8d2btZo",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "AXOAA1oDqM4",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "1hC3EQ9UFrI",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the soaked chana with salt until soft. Keep the water.",
+   "Warm cumin in oil and cook the ginger, chilli, garlic and onion.",
+   "Add tomato and spices and cook to a thick masala.",
+   "Add the chana and its water, crush a spoonful against the pan, and simmer for 12–15 minutes."
+  ],
+  "ahead": {
+   "en": "Soak the kala chana overnight",
+   "hi": "काला चना रात भर भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "lobia",
+  "en": "Lobia masala",
+  "hi": "लोबिया मसाला",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 40,
+  "items": [
+   {
+    "id": "lobia",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "garlic",
+    "g": 4,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "aIWhqAxZkAc",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "cz4XfTpdOoc",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "QUbTXvotWq0",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the soaked lobia with salt until tender.",
+   "Cook cumin, onion, ginger, garlic and chilli in oil until golden.",
+   "Add tomato and spices; cook until thick.",
+   "Add the lobia with some of its water and simmer for 10 minutes. Finish with coriander."
+  ],
+  "ahead": {
+   "en": "Soak the lobia for 4 hours",
+   "hi": "लोबिया 4 घंटे भिगो दें"
+  },
+  "jain": false
+ },
+ {
+  "id": "matar-mushroom",
+  "en": "Matar mushroom",
+  "hi": "मटर मशरूम",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "mushroom",
+    "g": 130,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "0ipyU1JISbg",
+    "channel": "Nisha Madhulika"
+   },
+   {
+    "id": "SVhVaAOCz_U",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "1WDPVDnHr6E",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Wipe and halve the mushrooms. Sear them on high heat until their water evaporates, then set aside.",
+   "Brown the onion with cumin, ginger and garlic. Add tomato and spices and cook until thick.",
+   "Lower the heat and stir in the whisked curd.",
+   "Add the peas and a little water; cook until tender.",
+   "Return the mushrooms and simmer for 3 minutes."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "baingan-bharta",
+  "en": "Baingan bharta",
+  "hi": "बैंगन भरता",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "brinjal",
+    "g": 220,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "Q39faQ4j2sQ",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "-84Zz2EP4h4",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "U-Km4u20cI8",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Prick the brinjal and roast it over a flame, turning, until the skin chars and the inside collapses.",
+   "Cool, peel and mash it.",
+   "Cook cumin, garlic, ginger, chilli and onion in oil until golden, then add tomato, peas and spices.",
+   "Fold in the mashed brinjal and cook for 5–7 minutes. Finish with coriander."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "paneer-tikka",
+  "en": "Tawa paneer tikka",
+  "hi": "तवा पनीर टिक्का",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "besan",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 3,
+    "optional": true
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "chaat",
+    "tsp": 0.12
+   },
+   {
+    "id": "kasuri",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "c-oVDb-O2Q8",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "BwIJHI4KdIE",
+    "channel": "Hebbars Kitchen"
+   }
+  ],
+  "steps": [
+   "Roast the besan until aromatic, then whisk it with thick curd, ginger, garlic, lemon and spices.",
+   "Coat the paneer and vegetable pieces and rest for 20 minutes.",
+   "Thread onto skewers, or keep them loose.",
+   "Cook on a hot, lightly oiled tawa, turning, until charred at the edges. Dust with chaat masala."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "paneer-sandwich",
+  "en": "Grilled paneer sandwich",
+  "hi": "पनीर सैंडविच",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 15,
+  "items": [
+   {
+    "id": "bread",
+    "g": 84,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 15,
+    "optional": true
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 3,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.12
+   },
+   {
+    "id": "chaat",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "_CASv_IoLBU",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "6ZORIKVMG38",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Crumble the paneer and mix it with finely chopped vegetables, coriander and spices.",
+   "Fill the bread slices.",
+   "Brush lightly with oil and toast on a tawa or grill until golden on both sides."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "oats-chilla",
+  "en": "Oats and besan chilla",
+  "hi": "ओट्स चीला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "oats",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "besan",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 20,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "-iINViiUZYA",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Powder the oats in a mixer.",
+   "Mix with besan, grated carrot, onion, ginger, chilli, spices and enough water for a thick batter. Rest it 5 minutes.",
+   "Spread a ladleful on a hot oiled tawa.",
+   "Cook on medium until golden, then flip and cook the other side."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "soya-bhurji",
+  "en": "Soya bhurji",
+  "hi": "सोया भुर्जी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "soya",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "Oowgtma8Sto",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "jo-Hp9qUpPw",
+    "channel": "Ranveer Brar"
+   }
+  ],
+  "steps": [
+   "Boil the soya for 5 minutes, squeeze it dry and pulse it to a coarse mince.",
+   "Cook cumin, onion, ginger, garlic and chilli in oil until golden.",
+   "Add tomato, capsicum, peas and spices; cook until soft.",
+   "Stir in the soya and cook on high for 4 minutes. Top with coriander."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "paneer-capsicum",
+  "en": "Paneer capsicum sabzi",
+  "hi": "पनीर शिमला मिर्च",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 75,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "xjDlln5Bjww",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "pIEgio4tAK0",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "kwmxcWEKe3o",
+    "channel": "Nisha Madhulika"
+   }
+  ],
+  "steps": [
+   "Warm the oil with cumin; soften the onion, ginger and chilli.",
+   "Add tomato and spices and cook for 4 minutes.",
+   "Add capsicum and cook on high for 3–4 minutes so it keeps some bite.",
+   "Toss in the paneer and heat through for 2 minutes."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "sprouts-sabzi",
+  "en": "Sprouted moong sabzi",
+  "hi": "अंकुरित मूंग की सब्ज़ी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "sprouts",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "qty": 80,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "eVRTBd3cJbQ",
+    "channel": "Nirali's Kitchen",
+    "lang": "gu"
+   },
+   {
+    "id": "XV3s8BTiqTw",
+    "channel": "Mudrika's Cook",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Splutter mustard and cumin in oil; add onion, ginger and chilli.",
+   "Add tomato and spices and cook until soft.",
+   "Add the sprouts with a splash of water. Cover and cook for 8–10 minutes, until fully tender.",
+   "Finish with lemon and coriander."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "curd-rice",
+  "en": "Vegetable curd rice",
+  "hi": "दही चावल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "rice",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 180,
+    "optional": false
+   },
+   {
+    "id": "carrot",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "cucumber",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 10,
+    "optional": true
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 4,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "VFpzansM-XM",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "EHcjV8OkjGo",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "gtbOFoCl9-k",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Cook the rice soft, or use fresh leftover rice from the fridge. Let it cool, then mash it lightly.",
+   "Mix in the curd, salt, grated carrot and cucumber.",
+   "Splutter mustard, hing, curry leaves, ginger, chilli and peanuts in oil and pour over.",
+   "Eat it fresh, or keep it in the fridge."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "greens-bhurji",
+  "en": "Methi or palak paneer bhurji",
+  "hi": "मेथी पनीर भुर्जी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "spinach",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 3,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.2
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "KgLZQh330Fs",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "BeZ2_jVemsU",
+    "channel": "Gujarati Zayka",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Finely chop the greens and crumble the paneer.",
+   "Cook cumin, garlic, onion, ginger and chilli in oil until soft.",
+   "Add tomato, spices and greens; cook until the water dries.",
+   "Fold in the paneer for 2 minutes."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "palak-corn",
+  "en": "Palak corn sabzi",
+  "hi": "पालक कॉर्न सब्ज़ी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "spinach",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "corn",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "garlic",
+    "g": 4,
+    "optional": true
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "7uLeDEJVVjk",
+    "channel": "Kabita's Kitchen"
+   },
+   {
+    "id": "AwPstN-mnLk",
+    "channel": "Tarla Dalal"
+   }
+  ],
+  "steps": [
+   "Boil the corn for 5 minutes. Blanch the spinach for 2 minutes, cool and blend it.",
+   "Cook cumin, garlic, onion, ginger and chilli in oil; add tomato and cook until soft.",
+   "Add the spinach, corn and spices and simmer for 5 minutes.",
+   "Fold in the paneer, if using."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "kathi-roll",
+  "en": "Paneer kathi roll",
+  "hi": "पनीर काठी रोल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "atta",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "curd",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "chaat",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "wZdWWXhGNT8",
+    "channel": "Ranveer Brar"
+   },
+   {
+    "id": "QXBwTzGKE7Y",
+    "channel": "Hebbars Kitchen"
+   },
+   {
+    "id": "D6z1J-hcWio",
+    "channel": "Kabita's Kitchen"
+   }
+  ],
+  "steps": [
+   "Make rotis, or warm ones you already have.",
+   "Toss paneer, capsicum and onion with curd, ginger and spices.",
+   "Cook on a hot tawa for 4–5 minutes, until lightly charred.",
+   "Fill the rotis, add lemon and coriander, and roll."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "airfryer-tikka",
+  "en": "Air fryer paneer tikka",
+  "hi": "एयर फ्रायर पनीर टिक्का",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "besan",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "onion",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "ginger",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 3,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "chaat",
+    "tsp": 0.12
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "6DhthYaNI44",
+    "channel": "Super Shivani"
+   },
+   {
+    "id": "rAOB1aqrBbc",
+    "channel": "My Sunshinesz"
+   }
+  ],
+  "steps": [
+   "Whisk curd, roasted besan, ginger, lemon, oil and spices.",
+   "Coat the paneer, capsicum and onion.",
+   "Air-fry at 190°C for 10–12 minutes in a single layer, turning once.",
+   "Dust with chaat masala."
+  ],
+  "ahead": null,
+  "jain": false
+ },
+ {
+  "id": "j-poha",
+  "en": "Jain poha with peas and peanuts",
+  "hi": "जैन पोहा",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 15,
+  "items": [
+   {
+    "id": "poha",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 12,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 12,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "DPGGGKeu8ms",
+    "channel": "Bitter Sweet by Charmee"
+   }
+  ],
+  "steps": [
+   "Rinse the poha in a sieve until just soft. Drain and toss with salt and turmeric.",
+   "Splutter mustard seeds and hing in oil. Add peanuts, curry leaves and chilli.",
+   "Add peas, capsicum and tomato. Cover and cook for 4 minutes.",
+   "Fold in the poha and steam on low for 2 minutes. Finish with lemon and coriander."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-chilla",
+  "en": "Jain besan chilla",
+  "hi": "जैन बेसन चीला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "besan",
+    "g": 76,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "ajwain",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "hSDuI2JDCWY",
+    "channel": "Payal's Jain Cookbook"
+   }
+  ],
+  "steps": [
+   "Whisk besan with salt, spices and enough water for a lump-free batter. Rest it 5 minutes.",
+   "Stir in finely chopped tomato, capsicum, chilli and coriander.",
+   "Spread a ladleful on a hot oiled tawa.",
+   "Cook on medium until the edges lift, then flip and cook the other side through."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-upma",
+  "en": "Jain vegetable upma",
+  "hi": "जैन उपमा",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "rava",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 10,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "SjsxGMAsGlI",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "9C2KdKeSO2I",
+    "channel": "Home Cook Chef",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Roast the rava on low until aromatic. Set aside.",
+   "Splutter mustard seeds and hing in oil; add peanuts, curry leaves and chilli.",
+   "Add the vegetables, salt and about three times as much water as rava. Boil until tender.",
+   "Rain in the rava while stirring. Cover for 2 minutes and add lemon juice."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-khaman",
+  "en": "Instant khaman",
+  "hi": "खमण ढोकला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "besan",
+    "g": 78,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 12,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 3,
+    "optional": false
+   },
+   {
+    "id": "curryleaf",
+    "g": 1,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "sugar",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.03
+   },
+   {
+    "id": "rai",
+    "tsp": 0.25
+   },
+   {
+    "id": "til",
+    "tsp": 0.25
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "fruitsalt",
+    "tsp": 0.25
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "elASOaxyfOA",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "xnyD82yrAyM",
+    "channel": "My Jain Recipes"
+   }
+  ],
+  "steps": [
+   "Whisk besan, lemon juice, half the sugar, salt, turmeric and water to a smooth, flowing batter. No curd or fermenting is needed.",
+   "Stir in half a teaspoon of fruit salt per two people and pour into a greased tin at once.",
+   "Steam on high for 12–15 minutes, until a knife comes out clean.",
+   "Temper mustard, sesame, hing, chilli and curry leaves in oil. Add a little water and the remaining sugar, and pour over. Top with coriander."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-thepla",
+  "en": "Jain methi thepla with curd",
+  "hi": "जैन मेथी थेपला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "atta",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "methi",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "til",
+    "tsp": 0.25
+   },
+   {
+    "id": "ajwain",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 120,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "zJjROX1Yg1k",
+    "channel": "Easy Jain Recipes"
+   }
+  ],
+  "steps": [
+   "Wash the methi leaf by leaf and chop it finely.",
+   "Mix with the flour, spices, chilli and a spoon of curd. Knead a soft dough. No besan is used, so it can be eaten with curd.",
+   "Roll thin rounds.",
+   "Cook on a hot tawa, brushing lightly with oil, until brown spots appear."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-moong-chilla",
+  "en": "Jain moong dal chilla with paneer",
+  "hi": "जैन मूंग दाल चीला",
+  "slots": [
+   "breakfast"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "moongdal",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "tomato",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [],
+  "videos": [
+   {
+    "id": "-s3RFnxWpxA",
+    "channel": "Khane ki Bhavna"
+   }
+  ],
+  "steps": [
+   "Drain the soaked dal and grind it with chilli and a little water to a smooth batter. Use it straight away.",
+   "Stir in salt, cumin, hing, dry ginger and turmeric.",
+   "Spread a ladleful on a hot oiled tawa and top with crumbled paneer, tomato and coriander.",
+   "Cover for a minute, cook until golden, then fold."
+  ],
+  "ahead": {
+   "en": "Soak the moong dal for 3–4 hours",
+   "hi": "मूंग दाल 3–4 घंटे भिगो दें"
+  },
+  "jain": true
+ },
+ {
+  "id": "j-paneer-bhurji",
+  "en": "Jain paneer bhurji",
+  "hi": "जैन पनीर भुर्जी",
+  "slots": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 15,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 85,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.2
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "Gn-1ChJ4MrQ",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "1Z8ZwFkhbDc",
+    "channel": "Nidhi's Jain Food"
+   },
+   {
+    "id": "_aKNP0TRdLo",
+    "channel": "Sanjeev Kapoor Khazana"
+   }
+  ],
+  "steps": [
+   "Crumble the paneer.",
+   "Warm cumin and hing in oil. Add tomato, chilli and spices, and cook until soft.",
+   "Add capsicum and peas; cook for 4 minutes.",
+   "Fold in the paneer for 2 minutes and top with coriander."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-matar-paneer",
+  "en": "Jain matar paneer",
+  "hi": "जैन मटर पनीर",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 110,
+    "optional": false
+   },
+   {
+    "id": "cashew",
+    "g": 6,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "kasuri",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "AB1Z1ucLtQg",
+    "channel": "Bafna's Rasoi"
+   },
+   {
+    "id": "C7J--GauAjw",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "ebDkY5BEPRY",
+    "channel": "Ranveer Brar"
+   }
+  ],
+  "steps": [
+   "Blend the tomato, chilli and cashews.",
+   "Warm cumin and hing in oil. Add the purée and spices and cook until thick.",
+   "Add peas and a cup of water; simmer until tender.",
+   "Add the paneer and kasuri methi and cook for 3 minutes."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-palak-paneer",
+  "en": "Jain palak paneer",
+  "hi": "जैन पालक पनीर",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "spinach",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 75,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "kasuri",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "KMpeExvdvfo",
+    "channel": "Cooking with rdu"
+   }
+  ],
+  "steps": [
+   "Wash the spinach leaf by leaf. Blanch it for 2 minutes, cool and blend with the chilli.",
+   "Warm cumin and hing in oil. Add chopped tomato and spices, and cook until soft.",
+   "Stir in the spinach and simmer for 5 minutes.",
+   "Fold in the paneer and kasuri methi."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-paneer-capsicum",
+  "en": "Jain paneer capsicum",
+  "hi": "जैन पनीर शिमला मिर्च",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 75,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "CiFaZGQVbDQ",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "KpUZmFCSx00",
+    "channel": "Bafna's Rasoi"
+   }
+  ],
+  "steps": [
+   "Warm cumin and hing in oil. Add tomato, chilli and spices, and cook for 5 minutes.",
+   "Add capsicum and cook on high for 3–4 minutes.",
+   "Toss in the paneer for 2 minutes and top with coriander."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-paneer-tikka",
+  "en": "Jain tawa paneer tikka",
+  "hi": "जैन पनीर टिक्का",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "paneer",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 70,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 5,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "chaat",
+    "tsp": 0.12
+   },
+   {
+    "id": "kasuri",
+    "tsp": 0.12
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "-RVZFMWBHLU",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "1Oz2VrFwsgQ",
+    "channel": "Shellyfoodspot"
+   }
+  ],
+  "steps": [
+   "Whisk thick curd with lemon, oil and spices. No besan is used.",
+   "Coat the paneer, capsicum and tomato.",
+   "Cook on a hot tawa for 8–10 minutes, turning, until charred at the edges. An air fryer at 190°C for 10–12 minutes works too."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-dal-tadka",
+  "en": "Jain dal tadka with jeera rice",
+  "hi": "जैन दाल तड़का",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "toor",
+    "g": 45,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 15,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.25
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.06
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "rice",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "NwE9PzVvfA0",
+    "channel": "Bafna's Rasoi"
+   },
+   {
+    "id": "2efE8gTQ1E0",
+    "channel": "My Jain Recipes"
+   }
+  ],
+  "steps": [
+   "Pressure-cook both dals with turmeric, salt and three times as much water until soft.",
+   "Whisk and simmer with tomato, green chilli and dry ginger.",
+   "Heat oil with cumin and hing. Take it off the heat, add chilli powder and pour over the dal.",
+   "Serve with cumin-tempered rice."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-soya",
+  "en": "Jain soya capsicum masala",
+  "hi": "जैन सोया शिमला मिर्च",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "soya",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 100,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "cashew",
+    "g": 8,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "3Kr60T46E6o",
+    "channel": "Home Cooking Lab"
+   }
+  ],
+  "steps": [
+   "Boil the soya chunks for 5 minutes, rinse and squeeze dry.",
+   "Blend the tomato, cashews and chilli.",
+   "Warm cumin and hing in oil. Add the purée and spices and cook until thick.",
+   "Add the soya, peas and a cup of water. Simmer for 6 minutes.",
+   "Add capsicum and cook for 3 more minutes. No curd is used, as soya counts as a pulse."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-dal-palak",
+  "en": "Jain dal palak",
+  "hi": "जैन दाल पालक",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "toor",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 20,
+    "optional": false
+   },
+   {
+    "id": "spinach",
+    "g": 100,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.06
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "mxyNSkBamTY",
+    "channel": "Jain Food by Pragya Jain"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the dals with turmeric and salt until soft.",
+   "Wash the spinach leaf by leaf and chop it.",
+   "Warm half the oil with cumin. Add tomato, chilli and dry ginger, then the spinach until it wilts.",
+   "Stir in the dal and simmer for 5 minutes. Top with hing and chilli powder sizzled in the remaining oil."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-khichdi",
+  "en": "Jain masala khichdi",
+  "hi": "जैन मसाला खिचड़ी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "rice",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "moongdal",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 35,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 25,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.3
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "irMv74fHIHU",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "c2-MFSHs3dg",
+    "channel": "Payal's Jain Cookbook"
+   },
+   {
+    "id": "Vf90esR2_pY",
+    "channel": "Sanjeev Kapoor Khazana"
+   }
+  ],
+  "steps": [
+   "Rinse the rice and dal together.",
+   "Temper cumin and hing in oil. Add tomato, chilli and spices.",
+   "Add the vegetables, rice, dal and about five times as much water.",
+   "Pressure-cook for 4 whistles, rest, and stir. Eat it fresh."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-corn-capsicum",
+  "en": "Jain corn capsicum masala",
+  "hi": "जैन कॉर्न कैप्सिकम",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "corn",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 40,
+    "optional": true
+   },
+   {
+    "id": "cashew",
+    "g": 8,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "CVC4xscPvTc",
+    "channel": "Only Jain Recipes"
+   }
+  ],
+  "steps": [
+   "Boil the corn for 5 minutes. Blend the tomato, cashews and chilli.",
+   "Warm cumin and hing in oil. Add the purée and spices and cook until thick.",
+   "Add capsicum and corn with a splash of water; cook for 5 minutes.",
+   "Fold in the paneer, if using."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-raw-banana",
+  "en": "Raw banana capsicum sabzi",
+  "hi": "कच्चा केला शिमला मिर्च",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 20,
+  "items": [
+   {
+    "id": "rawbanana",
+    "g": 110,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 80,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 12,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "rai",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "amchur",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "SJB6FDkR3Oc",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "QlfLDJk3W10",
+    "channel": "Food Mantra by Surbhi Vasa",
+    "lang": "gu"
+   }
+  ],
+  "steps": [
+   "Peel and cube the raw banana. Keep it in water so it does not darken.",
+   "Splutter mustard and hing in oil. Add the banana, turmeric and salt; cover and cook for 7–8 minutes until soft.",
+   "Add capsicum, tomato and spices; cook for 4 minutes.",
+   "Top with crushed peanuts and coriander."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-bhindi",
+  "en": "Jain bhindi masala",
+  "hi": "जैन भिंडी मसाला",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "bhindi",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "peanut",
+    "g": 12,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 8,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "amchur",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   }
+  ],
+  "videos": [
+   {
+    "id": "zUnb8Dyp4zo",
+    "channel": "Payal's Jain Cookbook"
+   },
+   {
+    "id": "iQDAIxg9ldc",
+    "channel": "Bafna's Rasoi"
+   }
+  ],
+  "steps": [
+   "Wash and dry the bhindi fully, then slice it.",
+   "Cook it in oil on medium-high for 8–10 minutes, until no longer sticky. Set aside.",
+   "In the same pan warm cumin and hing; add tomato and spices and cook until thick.",
+   "Return the bhindi, add crushed peanuts and toss for 2 minutes."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-pulao",
+  "en": "Jain vegetable pulao",
+  "hi": "जैन वेज पुलाव",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 25,
+  "items": [
+   {
+    "id": "rice",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "beans",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "corn",
+    "g": 30,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 45,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.3
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "whole",
+    "tsp": 0.12
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "curd",
+    "qty": 100,
+    "optional": true
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "ajOKHksC9qM",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "kV_3QWmZ7Q0",
+    "channel": "Bingo Foodbook"
+   }
+  ],
+  "steps": [
+   "Rinse the rice.",
+   "Warm the whole spices, cumin and hing in oil. Add the vegetables, chilli and spices.",
+   "Add the rice and twice its volume of water. Cook covered until dry and fluffy.",
+   "Fold in the paneer and coriander and rest it 5 minutes."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-bhaji",
+  "en": "Jain pav bhaji with roti",
+  "hi": "जैन भाजी और रोटी",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 30,
+  "items": [
+   {
+    "id": "rawbanana",
+    "g": 90,
+    "optional": false
+   },
+   {
+    "id": "peas",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "capsicum",
+    "g": 40,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 100,
+    "optional": false
+   },
+   {
+    "id": "paneer",
+    "g": 30,
+    "optional": true
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "lemon",
+    "g": 8,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.06
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.25
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.25
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "h1_THXMw18M",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "vekIuGYLShY",
+    "channel": "Your Food Lab"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the peeled raw banana and peas for 2 whistles, then mash.",
+   "Warm cumin and hing in oil. Add capsicum and tomato and cook until soft.",
+   "Add the spices and the mash with a little water. Simmer for 5 minutes, mashing as you go.",
+   "Finish with lemon and coriander. Serve with roti, as pav is made with yeast."
+  ],
+  "ahead": null,
+  "jain": true
+ },
+ {
+  "id": "j-rajma",
+  "en": "Jain rajma with rice",
+  "hi": "जैन राजमा चावल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 45,
+  "items": [
+   {
+    "id": "rajma",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 120,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.08
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.06
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "rice",
+    "qty": 1,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "AV3hyvoUHwc",
+    "channel": "Archana's delicacies"
+   }
+  ],
+  "steps": [
+   "Throw away the soaking water. Pressure-cook the rajma in fresh water until completely soft; undercooked rajma can make you ill.",
+   "Warm cumin and hing in oil. Add tomato purée and spices and cook until thick.",
+   "Add the rajma and its cooking water and simmer for 15 minutes, mashing a few beans."
+  ],
+  "ahead": {
+   "en": "Soak the rajma overnight",
+   "hi": "राजमा रात भर भिगो दें"
+  },
+  "jain": true
+ },
+ {
+  "id": "j-chole",
+  "en": "Jain Punjabi chole",
+  "hi": "जैन छोले",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 45,
+  "items": [
+   {
+    "id": "chole",
+    "g": 55,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 110,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 4,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 7,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "mirch",
+    "tsp": 0.12
+   },
+   {
+    "id": "chole",
+    "tsp": 0.5
+   },
+   {
+    "id": "amchur",
+    "tsp": 0.12
+   },
+   {
+    "id": "hing",
+    "tsp": 0.06
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "DXlQFTOTeqI",
+    "channel": "My Jain Recipes"
+   },
+   {
+    "id": "-0L__nB--18",
+    "channel": "Nirav Recipes"
+   }
+  ],
+  "steps": [
+   "Pressure-cook the soaked chana with salt until it crushes easily.",
+   "Warm cumin and hing in oil. Add tomato purée and spices and cook until glossy.",
+   "Add the chana and its water, crush a few, and simmer for 15 minutes.",
+   "Finish with amchur and coriander. Check that the chole masala has no onion or garlic powder."
+  ],
+  "ahead": {
+   "en": "Soak the kabuli chana overnight",
+   "hi": "काबुली चना रात भर भिगो दें"
+  },
+  "jain": true
+ },
+ {
+  "id": "j-lauki-chana",
+  "en": "Jain lauki chana dal",
+  "hi": "जैन लौकी चना दाल",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "minutes": 35,
+  "items": [
+   {
+    "id": "chanadal",
+    "g": 50,
+    "optional": false
+   },
+   {
+    "id": "lauki",
+    "g": 150,
+    "optional": false
+   },
+   {
+    "id": "tomato",
+    "g": 60,
+    "optional": false
+   },
+   {
+    "id": "chilli",
+    "g": 2,
+    "optional": false
+   },
+   {
+    "id": "coriander",
+    "g": 5,
+    "optional": false
+   },
+   {
+    "id": "oil",
+    "g": 6,
+    "optional": false
+   }
+  ],
+  "spices": [
+   {
+    "id": "salt",
+    "tsp": 0.25
+   },
+   {
+    "id": "jeera",
+    "tsp": 0.12
+   },
+   {
+    "id": "haldi",
+    "tsp": 0.12
+   },
+   {
+    "id": "dhania",
+    "tsp": 0.25
+   },
+   {
+    "id": "garam",
+    "tsp": 0.06
+   },
+   {
+    "id": "hing",
+    "tsp": 0.03
+   },
+   {
+    "id": "sonth",
+    "tsp": 0.06
+   }
+  ],
+  "sides": [
+   {
+    "id": "roti",
+    "qty": 2,
+    "optional": false
+   },
+   {
+    "id": "salad",
+    "qty": 1,
+    "optional": false
+   }
+  ],
+  "videos": [
+   {
+    "id": "KRgH79ZY1o0",
+    "channel": "Neelam's Indori Kitchen"
+   }
+  ],
+  "steps": [
+   "Peel and cube the lauki.",
+   "Temper cumin and hing in oil; add chilli, tomato and spices.",
+   "Add the lauki and soaked dal with just enough water to cover.",
+   "Pressure-cook for 3–4 whistles and finish with coriander."
+  ],
+  "ahead": {
+   "en": "Soak the chana dal for 1 hour",
+   "hi": "चना दाल 1 घंटा भिगो दें"
+  },
+  "jain": true
+ }
+]

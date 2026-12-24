@@ -1,0 +1,162 @@
+{
+ "recipes": 63,
+ "duplicateIds": 0,
+ "videos": 148,
+ "videosUsedTwice": 0,
+ "jain": 23,
+ "incomplete": [],
+ "unresolved": [],
+ "jainFailures": [],
+ "stepsNameUnlisted": [
+  "poha: seeds",
+  "ragi-dosa: atta",
+  "veg-upma: seeds",
+  "pesarattu: seeds",
+  "palak-paneer: methi",
+  "rajma: beans",
+  "matar-paneer: methi",
+  "kadhi: seeds",
+  "sambar: seeds",
+  "kala-chana: chole",
+  "j-poha: seeds",
+  "j-upma: seeds",
+  "j-khaman: curd",
+  "j-thepla: besan",
+  "j-moong-chilla: ginger",
+  "j-matar-paneer: methi",
+  "j-palak-paneer: methi",
+  "j-paneer-tikka: besan",
+  "j-dal-tadka: ginger",
+  "j-soya: curd",
+  "j-dal-palak: ginger",
+  "j-raw-banana: banana",
+  "j-rajma: beans",
+  "j-chole: garlic, onion"
+ ],
+ "stepsNameOptional": [
+  "moong-chilla",
+  "poha",
+  "dalia",
+  "masala-oats",
+  "sprouts-chaat",
+  "ragi-dosa",
+  "paneer-paratha",
+  "veg-upma",
+  "pesarattu",
+  "palak-paneer",
+  "dal-tadka",
+  "moong-khichdi",
+  "matar-paneer",
+  "sambar",
+  "kala-chana",
+  "lobia",
+  "paneer-tikka",
+  "oats-chilla",
+  "paneer-capsicum",
+  "sprouts-sabzi",
+  "curd-rice",
+  "greens-bhurji",
+  "palak-corn",
+  "kathi-roll",
+  "airfryer-tikka",
+  "j-poha",
+  "j-upma",
+  "j-moong-chilla",
+  "j-matar-paneer",
+  "j-soya",
+  "j-corn-capsicum",
+  "j-raw-banana",
+  "j-bhindi",
+  "j-pulao"
+ ],
+ "blendsOnRestricted": 23,
+ "eligibleQuick": {
+  "standard": {
+   "breakfast": 16,
+   "lunch": 28,
+   "dinner": 28
+  },
+  "noOnionGarlic": {
+   "breakfast": 15,
+   "lunch": 24,
+   "dinner": 24
+  },
+  "jain": {
+   "breakfast": 7,
+   "lunch": 14,
+   "dinner": 14
+  }
+ },
+ "goalCoverage": {
+  "standard": {
+   "balanced": [
+    9,
+    8,
+    8
+   ],
+   "protein": [
+    6,
+    21,
+    21
+   ],
+   "proteinCarbs": [
+    7,
+    13,
+    13
+   ],
+   "fibre": [
+    8,
+    11,
+    11
+   ]
+  },
+  "noOnionGarlic": {
+   "balanced": [
+    9,
+    7,
+    7
+   ],
+   "protein": [
+    5,
+    17,
+    17
+   ],
+   "proteinCarbs": [
+    5,
+    9,
+    9
+   ],
+   "fibre": [
+    7,
+    9,
+    9
+   ]
+  },
+  "jain": {
+   "balanced": [
+    4,
+    3,
+    3
+   ],
+   "protein": [
+    3,
+    9,
+    9
+   ],
+   "proteinCarbs": [
+    3,
+    6,
+    6
+   ],
+   "fibre": [
+    4,
+    6,
+    6
+   ]
+  }
+ },
+ "chunkTokensApprox": {
+  "max": 164,
+  "total": 7651
+ }
+}

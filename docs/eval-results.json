@@ -1,0 +1,1129 @@
+{
+ "model": "all-MiniLM-L6-v2/q8@afdb6f1a0e45b715",
+ "questions": 40,
+ "arms": {
+  "literal": {
+   "recallAt5": 44.2,
+   "firstResultRight": 37.5,
+   "direct": 100,
+   "alias": 16.7,
+   "constraint": 91.7,
+   "vague": 14.3,
+   "p95ms": 232.6
+  },
+  "alias": {
+   "recallAt5": 71.3,
+   "firstResultRight": 60,
+   "direct": 100,
+   "alias": 95.8,
+   "constraint": 100,
+   "vague": 21.4,
+   "p95ms": 1.9
+  },
+  "vector": {
+   "recallAt5": 57.2,
+   "firstResultRight": 52.5,
+   "direct": 100,
+   "alias": 33.3,
+   "constraint": 91.7,
+   "vague": 37.1,
+   "p95ms": 5
+  },
+  "hybrid": {
+   "recallAt5": 70.5,
+   "firstResultRight": 65,
+   "direct": 100,
+   "alias": 75,
+   "constraint": 100,
+   "vague": 37.1,
+   "p95ms": 5.6
+  },
+  "routed": {
+   "recallAt5": 74.3,
+   "firstResultRight": 65,
+   "direct": 100,
+   "alias": 95.8,
+   "constraint": 100,
+   "vague": 30,
+   "p95ms": 3.9
+  }
+ },
+ "misses": {
+  "literal": [
+   {
+    "q": "bhuna baigan ya eggplant",
+    "recall": 0,
+    "want": [
+     "baingan-bharta"
+    ],
+    "top": []
+   },
+   {
+    "q": "kidney beans curry",
+    "recall": 0,
+    "want": [
+     "rajma",
+     "j-rajma"
+    ],
+    "top": [
+     "soya-curry",
+     "kala-chana"
+    ]
+   },
+   {
+    "q": "chickpeas with roti",
+    "recall": 0,
+    "want": [
+     "chole",
+     "j-chole"
+    ],
+    "top": [
+     "paneer-bhurji",
+     "j-bhaji"
+    ]
+   },
+   {
+    "q": "black eyed peas",
+    "recall": 0,
+    "want": [
+     "lobia"
+    ],
+    "top": [
+     "j-poha"
+    ]
+   },
+   {
+    "q": "okra sabzi",
+    "recall": 0,
+    "want": [
+     "j-bhindi"
+    ],
+    "top": [
+     "paneer-capsicum",
+     "sprouts-sabzi",
+     "j-raw-banana",
+     "palak-corn"
+    ]
+   },
+   {
+    "q": "plantain sabzi",
+    "recall": 0.5,
+    "want": [
+     "j-raw-banana",
+     "j-bhaji"
+    ],
+    "top": [
+     "paneer-capsicum",
+     "sprouts-sabzi",
+     "j-raw-banana",
+     "palak-corn"
+    ]
+   },
+   {
+    "q": "dudhi with dal",
+    "recall": 0,
+    "want": [
+     "lauki-chana",
+     "j-lauki-chana"
+    ],
+    "top": [
+     "moong-chilla",
+     "dalia",
+     "dal-tadka",
+     "dal-palak",
+     "moong-khichdi"
+    ]
+   },
+   {
+    "q": "sooji ka nashta",
+    "recall": 0,
+    "want": [
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": []
+   },
+   {
+    "q": "dhal with spinach",
+    "recall": 0,
+    "want": [
+     "dal-palak",
+     "j-dal-palak"
+    ],
+    "top": []
+   },
+   {
+    "q": "मशरूम की सब्ज़ी",
+    "recall": 0,
+    "want": [
+     "matar-mushroom"
+    ],
+    "top": []
+   },
+   {
+    "q": "moong dhal khichri",
+    "recall": 0.5,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi"
+    ],
+    "top": [
+     "sprouts-sabzi",
+     "pesarattu",
+     "moong-chilla",
+     "dalia",
+     "moong-khichdi"
+    ]
+   },
+   {
+    "q": "palak paneer without onion and garlic under 30 minutes",
+    "recall": 0.67,
+    "want": [
+     "j-palak-paneer",
+     "palak-corn",
+     "greens-bhurji"
+    ],
+    "top": [
+     "greens-bhurji",
+     "j-palak-paneer",
+     "sprouts-chaat",
+     "paneer-sandwich",
+     "j-paneer-bhurji"
+    ]
+   },
+   {
+    "q": "south indian breakfast",
+    "recall": 0,
+    "want": [
+     "moong-idli",
+     "pesarattu",
+     "ragi-dosa",
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": []
+   },
+   {
+    "q": "gujarati breakfast",
+    "recall": 0,
+    "want": [
+     "methi-thepla",
+     "j-thepla",
+     "j-khaman"
+    ],
+    "top": []
+   },
+   {
+    "q": "a wrap I can eat on the way to office",
+    "recall": 0,
+    "want": [
+     "kathi-roll"
+    ],
+    "top": []
+   },
+   {
+    "q": "comfort one pot meal for a tired evening",
+    "recall": 0,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi",
+     "soya-pulao",
+     "j-pulao"
+    ],
+    "top": []
+   },
+   {
+    "q": "steamed savoury snack",
+    "recall": 0,
+    "want": [
+     "j-khaman",
+     "moong-idli"
+    ],
+    "top": []
+   },
+   {
+    "q": "street food style mash eaten with bread",
+    "recall": 0,
+    "want": [
+     "j-bhaji"
+    ],
+    "top": []
+   },
+   {
+    "q": "smoky roasted vegetable mash",
+    "recall": 0,
+    "want": [
+     "baingan-bharta"
+    ],
+    "top": [
+     "masala-oats",
+     "besan-chilla",
+     "veg-upma",
+     "curd-rice",
+     "j-upma"
+    ]
+   },
+   {
+    "q": "vegetarian version of mince",
+    "recall": 0,
+    "want": [
+     "soya-bhurji",
+     "soya-curry"
+    ],
+    "top": []
+   },
+   {
+    "q": "crisp lacy crepe",
+    "recall": 0,
+    "want": [
+     "ragi-dosa",
+     "pesarattu"
+    ],
+    "top": []
+   },
+   {
+    "q": "quick lunchbox idea for kids with bread",
+    "recall": 0,
+    "want": [
+     "paneer-sandwich"
+    ],
+    "top": []
+   },
+   {
+    "q": "starter I can make without a tawa",
+    "recall": 0,
+    "want": [
+     "airfryer-tikka"
+    ],
+    "top": [
+     "j-paneer-tikka",
+     "paneer-tikka"
+    ]
+   },
+   {
+    "q": "creamy tangy yoghurt curry",
+    "recall": 0,
+    "want": [
+     "kadhi"
+    ],
+    "top": [
+     "soya-curry",
+     "kala-chana"
+    ]
+   }
+  ],
+  "alias": [
+   {
+    "q": "moong dhal khichri",
+    "recall": 0.5,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi"
+    ],
+    "top": [
+     "moong-khichdi",
+     "moong-chilla",
+     "j-moong-chilla",
+     "moong-idli",
+     "dalia"
+    ]
+   },
+   {
+    "q": "south indian breakfast",
+    "recall": 0,
+    "want": [
+     "moong-idli",
+     "pesarattu",
+     "ragi-dosa",
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": []
+   },
+   {
+    "q": "gujarati breakfast",
+    "recall": 0,
+    "want": [
+     "methi-thepla",
+     "j-thepla",
+     "j-khaman"
+    ],
+    "top": []
+   },
+   {
+    "q": "a wrap I can eat on the way to office",
+    "recall": 0,
+    "want": [
+     "kathi-roll"
+    ],
+    "top": []
+   },
+   {
+    "q": "comfort one pot meal for a tired evening",
+    "recall": 0,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi",
+     "soya-pulao",
+     "j-pulao"
+    ],
+    "top": []
+   },
+   {
+    "q": "steamed savoury snack",
+    "recall": 0,
+    "want": [
+     "j-khaman",
+     "moong-idli"
+    ],
+    "top": []
+   },
+   {
+    "q": "street food style mash eaten with bread",
+    "recall": 0,
+    "want": [
+     "j-bhaji"
+    ],
+    "top": [
+     "paneer-sandwich"
+    ]
+   },
+   {
+    "q": "smoky roasted vegetable mash",
+    "recall": 0,
+    "want": [
+     "baingan-bharta"
+    ],
+    "top": [
+     "masala-oats",
+     "besan-chilla",
+     "veg-upma",
+     "curd-rice",
+     "j-upma"
+    ]
+   },
+   {
+    "q": "vegetarian version of mince",
+    "recall": 0,
+    "want": [
+     "soya-bhurji",
+     "soya-curry"
+    ],
+    "top": []
+   },
+   {
+    "q": "crisp lacy crepe",
+    "recall": 0,
+    "want": [
+     "ragi-dosa",
+     "pesarattu"
+    ],
+    "top": []
+   },
+   {
+    "q": "starter I can make without a tawa",
+    "recall": 0,
+    "want": [
+     "airfryer-tikka"
+    ],
+    "top": [
+     "j-paneer-tikka",
+     "paneer-tikka"
+    ]
+   },
+   {
+    "q": "creamy tangy yoghurt curry",
+    "recall": 0,
+    "want": [
+     "kadhi"
+    ],
+    "top": [
+     "soya-curry",
+     "kala-chana",
+     "curd-rice",
+     "airfryer-tikka",
+     "j-paneer-tikka"
+    ]
+   }
+  ],
+  "vector": [
+   {
+    "q": "kidney beans curry",
+    "recall": 0,
+    "want": [
+     "rajma",
+     "j-rajma"
+    ],
+    "top": [
+     "j-poha",
+     "curd-rice",
+     "j-upma",
+     "kala-chana",
+     "poha"
+    ]
+   },
+   {
+    "q": "chickpeas with roti",
+    "recall": 0,
+    "want": [
+     "chole",
+     "j-chole"
+    ],
+    "top": [
+     "j-bhaji",
+     "soya-bhurji",
+     "veg-upma",
+     "besan-chilla",
+     "sprouts-chaat"
+    ]
+   },
+   {
+    "q": "black eyed peas",
+    "recall": 0,
+    "want": [
+     "lobia"
+    ],
+    "top": [
+     "soya-pulao",
+     "j-soya",
+     "curd-rice",
+     "soya-bhurji",
+     "masala-oats"
+    ]
+   },
+   {
+    "q": "okra sabzi",
+    "recall": 0,
+    "want": [
+     "j-bhindi"
+    ],
+    "top": [
+     "palak-corn",
+     "lobia",
+     "veg-upma",
+     "j-khichdi",
+     "j-upma"
+    ]
+   },
+   {
+    "q": "plantain sabzi",
+    "recall": 0.5,
+    "want": [
+     "j-raw-banana",
+     "j-bhaji"
+    ],
+    "top": [
+     "sprouts-sabzi",
+     "palak-corn",
+     "j-raw-banana",
+     "lobia",
+     "j-dal-palak"
+    ]
+   },
+   {
+    "q": "dudhi with dal",
+    "recall": 0.5,
+    "want": [
+     "lauki-chana",
+     "j-lauki-chana"
+    ],
+    "top": [
+     "j-dal-palak",
+     "dal-palak",
+     "dal-tadka",
+     "j-dal-tadka",
+     "j-lauki-chana"
+    ]
+   },
+   {
+    "q": "sooji ka nashta",
+    "recall": 0,
+    "want": [
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": [
+     "rajma",
+     "j-rajma",
+     "kala-chana",
+     "chole",
+     "kadhi"
+    ]
+   },
+   {
+    "q": "dhal with spinach",
+    "recall": 0.5,
+    "want": [
+     "dal-palak",
+     "j-dal-palak"
+    ],
+    "top": [
+     "j-chole",
+     "chole",
+     "kadhi",
+     "j-dal-palak",
+     "lobia"
+    ]
+   },
+   {
+    "q": "मशरूम की सब्ज़ी",
+    "recall": 0,
+    "want": [
+     "matar-mushroom"
+    ],
+    "top": [
+     "rajma",
+     "j-rajma",
+     "j-khichdi",
+     "j-bhindi",
+     "soya-bhurji"
+    ]
+   },
+   {
+    "q": "moong dhal khichri",
+    "recall": 0.5,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi"
+    ],
+    "top": [
+     "moong-khichdi",
+     "sprouts-sabzi",
+     "moong-idli",
+     "moong-chilla",
+     "j-moong-chilla"
+    ]
+   },
+   {
+    "q": "palak paneer without onion and garlic under 30 minutes",
+    "recall": 0.67,
+    "want": [
+     "j-palak-paneer",
+     "palak-corn",
+     "greens-bhurji"
+    ],
+    "top": [
+     "greens-bhurji",
+     "j-palak-paneer",
+     "airfryer-tikka",
+     "matar-paneer",
+     "j-matar-paneer"
+    ]
+   },
+   {
+    "q": "south indian breakfast",
+    "recall": 0.2,
+    "want": [
+     "moong-idli",
+     "pesarattu",
+     "ragi-dosa",
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": [
+     "veg-upma",
+     "masala-oats",
+     "palak-corn",
+     "oats-chilla",
+     "paneer-bhurji"
+    ]
+   },
+   {
+    "q": "gujarati breakfast",
+    "recall": 0,
+    "want": [
+     "methi-thepla",
+     "j-thepla",
+     "j-khaman"
+    ],
+    "top": [
+     "veg-upma",
+     "besan-chilla",
+     "chole",
+     "dal-tadka",
+     "rajma"
+    ]
+   },
+   {
+    "q": "comfort one pot meal for a tired evening",
+    "recall": 0,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi",
+     "soya-pulao",
+     "j-pulao"
+    ],
+    "top": [
+     "baingan-bharta",
+     "matar-mushroom",
+     "dalia",
+     "pesarattu",
+     "masala-oats"
+    ]
+   },
+   {
+    "q": "steamed savoury snack",
+    "recall": 0,
+    "want": [
+     "j-khaman",
+     "moong-idli"
+    ],
+    "top": [
+     "palak-corn",
+     "baingan-bharta",
+     "veg-upma",
+     "curd-rice",
+     "kadhi"
+    ]
+   },
+   {
+    "q": "street food style mash eaten with bread",
+    "recall": 0,
+    "want": [
+     "j-bhaji"
+    ],
+    "top": [
+     "masala-oats",
+     "methi-thepla",
+     "j-corn-capsicum",
+     "j-thepla",
+     "lobia"
+    ]
+   },
+   {
+    "q": "smoky roasted vegetable mash",
+    "recall": 0,
+    "want": [
+     "baingan-bharta"
+    ],
+    "top": [
+     "j-corn-capsicum",
+     "methi-thepla",
+     "j-thepla",
+     "j-soya",
+     "lobia"
+    ]
+   },
+   {
+    "q": "vegetarian version of mince",
+    "recall": 0,
+    "want": [
+     "soya-bhurji",
+     "soya-curry"
+    ],
+    "top": [
+     "j-soya",
+     "j-pulao",
+     "j-upma",
+     "j-bhaji",
+     "besan-chilla"
+    ]
+   },
+   {
+    "q": "crisp lacy crepe",
+    "recall": 0,
+    "want": [
+     "ragi-dosa",
+     "pesarattu"
+    ],
+    "top": [
+     "sprouts-chaat",
+     "j-thepla",
+     "baingan-bharta",
+     "methi-thepla",
+     "sprouts-sabzi"
+    ]
+   },
+   {
+    "q": "starter I can make without a tawa",
+    "recall": 0,
+    "want": [
+     "airfryer-tikka"
+    ],
+    "top": [
+     "ragi-dosa",
+     "paneer-tikka",
+     "j-paneer-tikka",
+     "poha",
+     "veg-upma"
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "q": "kidney beans curry",
+    "recall": 0.5,
+    "want": [
+     "rajma",
+     "j-rajma"
+    ],
+    "top": [
+     "kala-chana",
+     "soya-curry",
+     "j-poha",
+     "curd-rice",
+     "j-rajma"
+    ]
+   },
+   {
+    "q": "chickpeas with roti",
+    "recall": 0.5,
+    "want": [
+     "chole",
+     "j-chole"
+    ],
+    "top": [
+     "j-bhaji",
+     "paneer-bhurji",
+     "soya-bhurji",
+     "j-chole",
+     "veg-upma"
+    ]
+   },
+   {
+    "q": "okra sabzi",
+    "recall": 0,
+    "want": [
+     "j-bhindi"
+    ],
+    "top": [
+     "palak-corn",
+     "paneer-capsicum",
+     "sprouts-sabzi",
+     "lobia",
+     "j-raw-banana"
+    ]
+   },
+   {
+    "q": "plantain sabzi",
+    "recall": 0.5,
+    "want": [
+     "j-raw-banana",
+     "j-bhaji"
+    ],
+    "top": [
+     "j-raw-banana",
+     "sprouts-sabzi",
+     "palak-corn",
+     "paneer-capsicum",
+     "lobia"
+    ]
+   },
+   {
+    "q": "moong dhal khichri",
+    "recall": 0.5,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi"
+    ],
+    "top": [
+     "moong-khichdi",
+     "moong-chilla",
+     "moong-idli",
+     "j-moong-chilla",
+     "sprouts-sabzi"
+    ]
+   },
+   {
+    "q": "south indian breakfast",
+    "recall": 0.2,
+    "want": [
+     "moong-idli",
+     "pesarattu",
+     "ragi-dosa",
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": [
+     "veg-upma",
+     "masala-oats",
+     "palak-corn",
+     "oats-chilla",
+     "paneer-bhurji"
+    ]
+   },
+   {
+    "q": "gujarati breakfast",
+    "recall": 0,
+    "want": [
+     "methi-thepla",
+     "j-thepla",
+     "j-khaman"
+    ],
+    "top": [
+     "veg-upma",
+     "besan-chilla",
+     "chole",
+     "dal-tadka",
+     "rajma"
+    ]
+   },
+   {
+    "q": "comfort one pot meal for a tired evening",
+    "recall": 0,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi",
+     "soya-pulao",
+     "j-pulao"
+    ],
+    "top": [
+     "baingan-bharta",
+     "matar-mushroom",
+     "dalia",
+     "pesarattu",
+     "masala-oats"
+    ]
+   },
+   {
+    "q": "steamed savoury snack",
+    "recall": 0,
+    "want": [
+     "j-khaman",
+     "moong-idli"
+    ],
+    "top": [
+     "palak-corn",
+     "baingan-bharta",
+     "veg-upma",
+     "curd-rice",
+     "kadhi"
+    ]
+   },
+   {
+    "q": "street food style mash eaten with bread",
+    "recall": 0,
+    "want": [
+     "j-bhaji"
+    ],
+    "top": [
+     "paneer-sandwich",
+     "masala-oats",
+     "methi-thepla",
+     "j-corn-capsicum",
+     "j-thepla"
+    ]
+   },
+   {
+    "q": "smoky roasted vegetable mash",
+    "recall": 0,
+    "want": [
+     "baingan-bharta"
+    ],
+    "top": [
+     "masala-oats",
+     "besan-chilla",
+     "j-corn-capsicum",
+     "methi-thepla",
+     "veg-upma"
+    ]
+   },
+   {
+    "q": "vegetarian version of mince",
+    "recall": 0,
+    "want": [
+     "soya-bhurji",
+     "soya-curry"
+    ],
+    "top": [
+     "j-soya",
+     "j-pulao",
+     "j-upma",
+     "j-bhaji",
+     "besan-chilla"
+    ]
+   },
+   {
+    "q": "crisp lacy crepe",
+    "recall": 0,
+    "want": [
+     "ragi-dosa",
+     "pesarattu"
+    ],
+    "top": [
+     "sprouts-chaat",
+     "j-thepla",
+     "baingan-bharta",
+     "methi-thepla",
+     "sprouts-sabzi"
+    ]
+   },
+   {
+    "q": "starter I can make without a tawa",
+    "recall": 0,
+    "want": [
+     "airfryer-tikka"
+    ],
+    "top": [
+     "j-paneer-tikka",
+     "paneer-tikka",
+     "ragi-dosa",
+     "poha",
+     "veg-upma"
+    ]
+   }
+  ],
+  "routed": [
+   {
+    "q": "moong dhal khichri",
+    "recall": 0.5,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi"
+    ],
+    "top": [
+     "moong-khichdi",
+     "moong-chilla",
+     "j-moong-chilla",
+     "moong-idli",
+     "dalia"
+    ]
+   },
+   {
+    "q": "south indian breakfast",
+    "recall": 0.2,
+    "want": [
+     "moong-idli",
+     "pesarattu",
+     "ragi-dosa",
+     "veg-upma",
+     "j-upma"
+    ],
+    "top": [
+     "veg-upma",
+     "masala-oats",
+     "palak-corn",
+     "oats-chilla",
+     "paneer-bhurji"
+    ]
+   },
+   {
+    "q": "gujarati breakfast",
+    "recall": 0,
+    "want": [
+     "methi-thepla",
+     "j-thepla",
+     "j-khaman"
+    ],
+    "top": [
+     "veg-upma",
+     "besan-chilla",
+     "chole",
+     "dal-tadka",
+     "rajma"
+    ]
+   },
+   {
+    "q": "comfort one pot meal for a tired evening",
+    "recall": 0,
+    "want": [
+     "moong-khichdi",
+     "j-khichdi",
+     "soya-pulao",
+     "j-pulao"
+    ],
+    "top": [
+     "baingan-bharta",
+     "matar-mushroom",
+     "dalia",
+     "pesarattu",
+     "masala-oats"
+    ]
+   },
+   {
+    "q": "steamed savoury snack",
+    "recall": 0,
+    "want": [
+     "j-khaman",
+     "moong-idli"
+    ],
+    "top": [
+     "palak-corn",
+     "baingan-bharta",
+     "veg-upma",
+     "curd-rice",
+     "kadhi"
+    ]
+   },
+   {
+    "q": "street food style mash eaten with bread",
+    "recall": 0,
+    "want": [
+     "j-bhaji"
+    ],
+    "top": [
+     "paneer-sandwich"
+    ]
+   },
+   {
+    "q": "smoky roasted vegetable mash",
+    "recall": 0,
+    "want": [
+     "baingan-bharta"
+    ],
+    "top": [
+     "masala-oats",
+     "besan-chilla",
+     "veg-upma",
+     "curd-rice",
+     "j-upma"
+    ]
+   },
+   {
+    "q": "vegetarian version of mince",
+    "recall": 0,
+    "want": [
+     "soya-bhurji",
+     "soya-curry"
+    ],
+    "top": [
+     "j-soya",
+     "j-pulao",
+     "j-upma",
+     "j-bhaji",
+     "besan-chilla"
+    ]
+   },
+   {
+    "q": "crisp lacy crepe",
+    "recall": 0,
+    "want": [
+     "ragi-dosa",
+     "pesarattu"
+    ],
+    "top": [
+     "sprouts-chaat",
+     "j-thepla",
+     "baingan-bharta",
+     "methi-thepla",
+     "sprouts-sabzi"
+    ]
+   },
+   {
+    "q": "starter I can make without a tawa",
+    "recall": 0,
+    "want": [
+     "airfryer-tikka"
+    ],
+    "top": [
+     "j-paneer-tikka",
+     "paneer-tikka"
+    ]
+   },
+   {
+    "q": "creamy tangy yoghurt curry",
+    "recall": 0,
+    "want": [
+     "kadhi"
+    ],
+    "top": [
+     "soya-curry",
+     "kala-chana",
+     "curd-rice",
+     "airfryer-tikka",
+     "j-paneer-tikka"
+    ]
+   }
+  ]
+ }
+}
