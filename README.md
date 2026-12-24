@@ -6,9 +6,9 @@ Turn what's in your kitchen into a week of vegetarian meals, then send your cook
 
 <p><img src="docs/screens/home.png" width="200" alt="Kitchen list and follow-up question"> <img src="docs/screens/suggestions.png" width="200" alt="Suggested dishes"> <img src="docs/screens/shopping.png" width="200" alt="Shopping list for one week"> <img src="docs/screens/ask1.png" width="200" alt="Ask HustleBite"></p>
 
-1. Tick what's in your kitchen.
+1. Tick what's in your kitchen, or type it if it isn't listed.
 2. Choose what you feel like making: sabzi, roti and paratha, chilla, dal and so on. Only types your ingredients can make are offered.
-3. See dishes ranked by how much of your kitchen they use and how little else they need, and add any of them to a day in your plan. Or let the app fill the week.
+3. See only dishes whose main ingredients you ticked (basics such as oil, ginger and spices are assumed), and add any of them to a day in your plan. The app asks what else you have, and can include dishes that need one more item. Or let it fill the week.
 4. Keep shopping lists by date range, with groceries from your plan plus anything you type in.
 
 There are no food-rule settings. In Ask, say "Jain" or "without garlic" to leave things out.
@@ -20,7 +20,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 49 tests
+npm test         # 52 tests
 npm run audit:catalog
 ```
 

@@ -3,19 +3,21 @@ import { byId, ingredients, spices, setOwnRecipes } from './engine/catalog.js';
 import { check, nutrition, blockReason, hasRules, DEFAULT_PROFILE } from './engine/rules.js';
 import { makePlan, emptyPlan, swap, mealCheck, homeFor, skipOf, SLOTS, coverage, dailyCalories, options, swapChoices, kitchenMatch, GOALS } from './engine/planner.js';
 import { cookMessage, amount, spoons, sideText } from './engine/message.js';
-import { makeOptions, suggestions } from './engine/suggest.js';
-import { iso, addDays, syncLists } from './engine/lists.js';
+import { makeOptions, suggestions, alsoHave, readKitchen, GROUPS } from './engine/suggest.js';
+import { NONVEG } from './engine/ask.js';
+import { iso, addDays, syncLists, splitItems } from './engine/lists.js';
 import Discover from './Discover.jsx';
 import Shopping from './Shopping.jsx';
 
 const KEY = 'hustlebite-v1';
 const today = () => { const d = new Date(); if (d.getHours() >= 12) d.setDate(d.getDate() + 1); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
-const FRESH = { home: { people: 4, days: 7, goal: 'balanced', have: [], make: [], profile: DEFAULT_PROFILE }, plan: null, start: null, lists: [], listId: null, lang: 'en', favourites: [], own: [], videos: [] };
+const FRESH = { home: { people: 4, days: 7, goal: 'balanced', have: [], other: [], make: [], profile: DEFAULT_PROFILE }, plan: null, start: null, lists: [], listId: null, lang: 'en', favourites: [], own: [], videos: [] };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.home?.profile) { setOwnRecipes(s.own ?? []); return { ...FRESH, ...s, home: { ...FRESH.home, ...s.home, profile: { ...DEFAULT_PROFILE, ...s.home.profile } } }; } } catch { /* start fresh */ }
   return FRESH;
 }
 const dayName = (start, i, opts = { weekday: 'long', day: 'numeric', month: 'short' }) => { const d = new Date(start); d.setDate(d.getDate() + i); return d.toLocaleDateString('en-IN', opts); };
+const outside = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 const plain = (id) => ingredients[id].en.replace(/\s*\(.*\)/, '');
 const words = (ids) => { const w = ids.map((id) => plain(id).toLowerCase()); return w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} and ${w.at(-1)}`; };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -105,10 +107,13 @@ const Pills = ({ label, value, options: list, set }) => (
 
 function Home({ home, setHome, build, clear, setDish, favourites, toggleDish, add }) {
   const p = home.profile; const have = home.have.filter((id) => !blockReason(id, p));
-  const choices = useMemo(() => makeOptions(home), [home]);
+  const [extra, setExtra] = useState(0); // 0: only dishes made from what was ticked
+  const other = home.other; const choices = useMemo(() => makeOptions(home, extra), [home, extra]);
   const chosen = home.make.filter((id) => choices.some((c) => c.id === id));
   const [n, setN] = useState(4);
-  const groups = useMemo(() => suggestions(home, chosen, n), [home, chosen.join(), n]);
+  const groups = useMemo(() => suggestions(home, chosen, n, extra), [home, chosen.join(), n, extra]);
+  const ask = useMemo(() => alsoHave(home, chosen).filter((x) => !blockReason(x.id, p)), [home, chosen.join()]);
+  const kitchen = (x) => { setN(4); setExtra(0); setHome(x); };
   const pick = (id) => { setN(4); setHome({ make: chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id] }); };
   return (
     <section>
@@ -117,14 +122,18 @@ function Home({ home, setHome, build, clear, setDish, favourites, toggleDish, ad
       {hasRules(p) && <OldRules p={p} setHome={setHome} />}
       <h2>What’s in your kitchen?</h2>
       <p className="hint">Choose as many as you like.</p>
-      <Kitchen have={home.have} profile={p} set={(x) => { setN(4); setHome({ have: x }); }} />
+      <Kitchen have={home.have} other={other} profile={p} set={kitchen} />
+      {other.length > 0 && <div className="note"><p>We don’t have recipes with {other.join(', ')} yet, so {other.length > 1 ? 'they don’t' : 'it doesn’t'} change the dishes below. Look on YouTube instead:</p><p>{other.map((t) => <a key={t} className="out" href={outside(`veg ${t} ${chosen.length === 1 ? GROUPS.find((g) => g.id === chosen[0]).name : ''} recipe`)} target="_blank" rel="noreferrer">{t} recipes</a>)}</p></div>}
       {have.length > 0 && (choices.length ? <fieldset className="followup"><legend>What would you like to make with {have.length > 3 ? 'these' : words(have)}?</legend><div className="pills">
         {choices.map((c) => <button type="button" key={c.id} aria-pressed={chosen.includes(c.id)} onClick={() => pick(c.id)}>{c.name} <small>{c.count}</small></button>)}</div>
-        {!chosen.length && <p className="hint">Pick one or more to see dishes.</p>}</fieldset> : <p className="note">We don’t have a dish that uses only this. Add another ingredient.</p>)}
-      {groups.map((g) => <div key={g.id} className="group"><h2>{g.name}</h2><p className="hint">{g.total > g.dishes.length ? `${g.dishes.length} of ${g.total} dishes that use` : g.total === 1 ? 'One dish uses' : `${g.total} dishes that use`} your ingredients</p>
+        {!chosen.length && <p className="hint">Pick one or more to see dishes.</p>}</fieldset> : <p className="note">No dish can be made with only {words(have)}.</p>)}
+      {ask.length > 0 && <div className="also"><p>Do you also have any of these?</p><div className="pills small">{ask.map((x) => <button type="button" key={x.id} onClick={() => kitchen({ have: [...home.have, x.id] })}>+ {plain(x.id)}</button>)}</div>
+        <label className="check"><input type="checkbox" checked={extra === 1} onChange={(e) => { setN(4); setExtra(e.target.checked ? 1 : 0); }} />Also show dishes that need 1 more item</label></div>}
+      {have.length > 0 && <p className="hint">We assume you have spices, oil, ghee, sugar, ginger, garlic, chilli, coriander, curry leaves and lemon.</p>}
+      {groups.map((g) => <div key={g.id} className="group"><h2>{g.name}</h2><p className="hint">{g.total > g.dishes.length ? `${g.dishes.length} of ${g.total} dishes` : g.total === 1 ? '1 dish' : `${g.total} dishes`} {extra ? 'you can make with at most 1 more item' : 'you can make with what you ticked'}</p>
         {g.dishes.map((x) => { const r = byId.get(x.id); const k = nutrition(check(r, p, { ignoreTime: true })); const on = favourites.includes(x.id);
           return <div className="card" key={x.id}><b>{r.en}</b><span>{r.minutes} min · about {Math.round(k.kcal)} kcal · {Math.round(k.protein)} g protein{r.ahead && ` · ${r.ahead.en.toLowerCase()}`}</span>
-            <span className="have">Uses your {words(x.uses)}</span><span>{x.needs.length ? `Also needs ${words(x.needs)}` : 'You have all the main ingredients'}</span>
+            <span className="have">Uses your {words(x.uses)}</span><span>{x.needs.length ? `You’d need to buy ${words(x.needs)}` : 'You have all the main ingredients'}{x.optional.length > 0 && `. Optional: ${words(x.optional)}`}</span>
             {r.library && <small>Not kitchen-tested yet</small>}
             <div><button className="go" onClick={() => add(x.id)}>Add to plan</button><button onClick={() => setDish({ id: x.id })}>See recipe</button><button className="heart" aria-pressed={on} aria-label={`${on ? 'Remove' : 'Save'} ${r.en}`} onClick={() => toggleDish(x.id)}>{on ? '♥' : '♡'}</button></div></div>; })}</div>)}
       {groups.some((g) => g.total > g.dishes.length) && <button className="second" onClick={() => setN(n + 6)}>Show more dishes</button>}
@@ -174,21 +183,32 @@ function AddSheet({ id, skip, plan, start, home, addDish, close, goWeek }) {
 }
 
 /** Searchable multi-select. Ingredients the home doesn't eat are never offered. */
-function Kitchen({ have, profile, set }) {
+function Kitchen({ have, other, profile, set: save }) {
+  const [typed, setTyped] = useState(''); const [said, setSaid] = useState('');
+  const set = (x) => { setSaid(''); save({ have: x }); };
   const [open, setOpen] = useState(false); const [find, setFind] = useState('');
   const allowed = Object.keys(ingredients).filter((id) => id !== 'oil' && !blockReason(id, profile));
   const q = find.trim().toLowerCase();
   const hit = (id) => !q || [ingredients[id].en, ingredients[id].hi, ingredients[id].gu, ...ingredients[id].aliases].some((t) => t?.toLowerCase().includes(q));
   const shown = allowed.filter(hit); const chosen = have.filter((id) => allowed.includes(id));
   const toggle = (id) => set(have.includes(id) ? have.filter((x) => x !== id) : [...have, id]);
+  const add = (e) => {
+    e.preventDefault(); const all = splitItems(typed); if (!all.length) return; const items = all.filter((t) => !NONVEG.test(t));
+    const got = readKitchen(items); const off = got.known.filter((id) => blockReason(id, profile)); const ok = got.known.filter((id) => id !== 'oil' && !off.includes(id));
+    const seen = new Set(other.map((t) => t.toLowerCase())); const fresh = got.other.filter((t) => !seen.has(t.toLowerCase()) && seen.add(t.toLowerCase()));
+    save({ have: [...new Set([...have, ...ok])], other: [...other, ...fresh].slice(-20) }); setTyped('');
+    setSaid([got.known.length - off.length > 0 && `Added ${words(got.known.filter((id) => !off.includes(id)))}.`, off.length > 0 && `${cap(words(off))} is off in your saved food rules.`, items.length < all.length && 'HustleBite only has vegetarian dishes without egg.'].filter(Boolean).join(' '));
+  };
   return (
     <div className="kitchen">
-      <button type="button" className="picker" aria-expanded={open} onClick={() => setOpen(!open)}>{chosen.length ? `${chosen.length} selected` : 'Select ingredients'}<span aria-hidden="true">{open ? '▴' : '▾'}</span></button>
+      <button type="button" className="picker" aria-expanded={open} onClick={() => setOpen(!open)}>{chosen.length + other.length ? `${chosen.length + other.length} selected` : 'Select ingredients'}<span aria-hidden="true">{open ? '▴' : '▾'}</span></button>
       {open && <div className="panel"><input type="search" aria-label="Find an ingredient" placeholder="Type paneer, aloo, पालक…" value={find} onChange={(e) => setFind(e.target.value)} />
         <div className="scroll">{[...new Set(shown.map((id) => ingredients[id].aisle))].map((a) => <fieldset key={a}><legend>{a}</legend>{shown.filter((id) => ingredients[id].aisle === a).map((id) => <label key={id}><input type="checkbox" checked={have.includes(id)} onChange={() => toggle(id)} />{plain(id)}</label>)}</fieldset>)}
-          {!shown.length && <p className="hint">No ingredient found. Try another spelling.</p>}</div>
-        <div className="row"><button type="button" onClick={() => setOpen(false)}>Done</button>{chosen.length > 0 && <button type="button" className="link" onClick={() => set([])}>Clear all</button>}</div></div>}
-      {chosen.length > 0 && <div className="pills small">{chosen.map((id) => <button type="button" key={id} aria-label={`Remove ${plain(id)}`} onClick={() => toggle(id)}>{plain(id)} ✕</button>)}</div>}
+          {!shown.length && <p className="hint">Not in the list. Type it in the box below instead.</p>}</div>
+        <div className="row"><button type="button" onClick={() => setOpen(false)}>Done</button>{chosen.length > 0 && <button type="button" className="link" onClick={() => save({ have: [], other: [] })}>Clear all</button>}</div></div>}
+      <form className="typein" onSubmit={add}><label htmlFor="own-items">Not in the list? Type it here</label><div className="line"><input id="own-items" value={typed} maxLength={200} onChange={(e) => setTyped(e.target.value)} placeholder="kathal, aloo, corn flour" /><button className="main">Add</button></div></form>
+      <p className="hint" role="status">{said}</p>
+      {chosen.length + other.length > 0 && <div className="pills small">{chosen.map((id) => <button type="button" key={id} aria-label={`Remove ${plain(id)}`} onClick={() => toggle(id)}>{plain(id)} ✕</button>)}{other.map((t) => <button type="button" key={t} className="typed" aria-label={`Remove ${t}`} onClick={() => save({ other: other.filter((x) => x !== t) })}>{t} ✕</button>)}</div>}
     </div>
   );
 }

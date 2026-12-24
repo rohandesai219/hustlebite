@@ -40,7 +40,7 @@ export function meetsGoal(recipe, slot, home, anyTime = false) {
 }
 
 /** Used in small amounts or assumed to be in every kitchen, so never listed as "also needs". */
-const BASICS = ['oil', 'ghee', 'ginger', 'chilli', 'coriander', 'curryleaf', 'lemon', 'garlic', 'sugar'];
+export const BASICS = ['oil', 'ghee', 'ginger', 'chilli', 'coriander', 'curryleaf', 'lemon', 'garlic', 'sugar'];
 
 /** Which of the ingredients at home a dish uses, and which main ones are still missing. */
 export function kitchenMatch(recipe, home) {

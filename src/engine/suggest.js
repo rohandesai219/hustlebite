@@ -1,7 +1,7 @@
 import { everyDish, byId } from './catalog.js';
 import { check } from './rules.js';
-import { kitchenMatch } from './planner.js';
-import { vary } from './search.js';
+import { kitchenMatch, BASICS } from './planner.js';
+import { vary, exactIngredient } from './search.js';
 
 /** The follow-up question: "What would you like to make with them?" Every dish type belongs to one group. */
 export const GROUPS = [
@@ -18,8 +18,11 @@ export const GROUPS = [
 ];
 const groupOf = new Map(GROUPS.flatMap((g) => g.kinds.map((k) => [k, g.id])));
 
-/** Dishes that cook with something from the kitchen list, best first, sorted into groups. */
-function matches(home) {
+/**
+ * Dishes that cook with something from the kitchen list, best first, sorted into groups.
+ * `extra` is how many unticked main ingredients a dish may need. At 0, every main ingredient was ticked.
+ */
+function matches(home, extra = 0) {
   const found = new Map(GROUPS.map((g) => [g.id, []]));
   if (!home.have?.length) return found;
   for (const r of everyDish()) {
@@ -28,24 +31,43 @@ function matches(home) {
     const uses = home.have.filter((id) => r.items.some((i) => i.id === id));
     if (!uses.length) continue;
     const { needs } = kitchenMatch(r, home);
-    const score = uses.length * 3 - needs.length * 1.5 + (needs.length ? 0 : 1) + (r.library ? 0 : 0.4) + (home.favourites?.includes(r.id) ? 1 : 0);
-    found.get(groupOf.get(r.kind)).push({ id: r.id, uses, needs, score });
+    if (needs.length > extra) continue;
+    const optional = r.items.filter((i) => i.optional && !home.have.includes(i.id) && !BASICS.includes(i.id)).map((i) => i.id);
+    const score = uses.length * 3 - needs.length * 4 + (r.library ? 0 : 0.4) + (home.favourites?.includes(r.id) ? 1 : 0);
+    found.get(groupOf.get(r.kind)).push({ id: r.id, uses, needs, optional, score });
   }
-  for (const list of found.values()) list.sort((a, b) => b.score - a.score || byId.get(a.id).minutes - byId.get(b.id).minutes || (a.id < b.id ? -1 : 1));
+  for (const list of found.values()) list.sort((a, b) => a.needs.length - b.needs.length || b.score - a.score || byId.get(a.id).minutes - byId.get(b.id).minutes || (a.id < b.id ? -1 : 1));
   return found;
 }
 
-/** Only the groups that can really use what was ticked, with how many dishes each has. */
-export function makeOptions(home) {
-  const found = matches(home);
+/** Only the groups that can really be made from what was ticked, with how many dishes each has. */
+export function makeOptions(home, extra = 0) {
+  const found = matches(home, extra);
   return GROUPS.map((g) => ({ id: g.id, name: g.name, count: found.get(g.id).length })).filter((g) => g.count);
 }
 
+/** "Do you also have…?": the unticked ingredients that would each unlock the most dishes on their own. */
+export function alsoHave(home, chosen = [], n = 4) {
+  const count = new Map();
+  for (const [g, list] of matches(home, 1)) if (!chosen.length || chosen.includes(g)) for (const { needs } of list) if (needs.length) count.set(needs[0], (count.get(needs[0]) ?? 0) + 1);
+  return [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([id, dishes]) => ({ id, dishes }));
+}
+
 /** Suggestions for the chosen groups. `n` is how many to show in each. */
-export function suggestions(home, chosen, n = 4) {
-  const found = matches(home);
+export function suggestions(home, chosen, n = 4, extra = 0) {
+  const found = matches(home, extra);
   return GROUPS.filter((g) => chosen.includes(g.id) && found.get(g.id).length).map((g) => {
     const all = found.get(g.id); const at = new Map(all.map((x) => [x.id, x]));
-    return { id: g.id, name: g.name, total: all.length, dishes: vary(all, byId, n).map((id) => at.get(id)) };
+    // Dishes that need nothing else always come before those that need one more item.
+    const ready = all.filter((x) => !x.needs.length); const first = vary(ready, byId, n);
+    const ids = first.length < n ? [...first, ...vary(all.filter((x) => x.needs.length), byId, n - first.length)] : first;
+    return { id: g.id, name: g.name, total: all.length, dishes: ids.map((id) => at.get(id)) };
   });
+}
+
+/** Sorts typed items into ingredients we have recipes for and ones we don't. */
+export function readKitchen(items) {
+  const known = []; const other = [];
+  for (const t of items) { const id = exactIngredient(t); if (id) known.push(id); else other.push(t.slice(0, 40)); }
+  return { known: [...new Set(known)], other };
 }

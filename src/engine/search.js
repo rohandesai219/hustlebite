@@ -27,6 +27,15 @@ export function findIngredients(text) {
   return [...new Set(found)];
 }
 
+const AMOUNT = /\b\d+([.,/]\d+)?\s*(kg|kilos?|g|gms?|grams?|l|litres?|liters?|ml|pcs?|pieces?|packets?|packs?|bunch(es)?|cups?)?\b|\b(fresh|some|a|an|few|little)\b|[½¼¾]/gi;
+/** The one ingredient a typed item names, or null. "aloo 1 kg" is potato, but "rice flour" is not rice. */
+export function exactIngredient(text) {
+  const t = text.normalize('NFC').replace(AMOUNT, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  const hit = MATCHERS.find(({ re }) => { re.lastIndex = 0; const m = re.exec(t); re.lastIndex = 0; return m && m[0].length === t.length; });
+  return hit?.id ?? null;
+}
+
 /** Everyday words for things our records call something else. */
 const MEANS = [
   [/\bone[- ]pot\b/gi, 'onepot'], [/\bhigh[- ]protein|protein[- ]rich\b/gi, 'highprotein'], [/\boil[- ]free|no oil|zero oil\b/gi, 'oilfree'], [/\bsweet potato(es)?/gi, 'shakarkand'], [/\bsouth\b(?! indian)/gi, 'south indian'],

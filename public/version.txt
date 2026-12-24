@@ -1,1 +1,1 @@
-1.5.1 left-out ingredients stay with the meal
+1.6.0 type your own ingredients, only dishes you can make
