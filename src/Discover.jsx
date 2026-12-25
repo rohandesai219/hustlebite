@@ -26,11 +26,12 @@ function Ask({ ctx }) {
   const send = async (question) => {
     if (!question.trim() || busy) return;
     setBusy(true); setQ('');
-    let a;
-    try {
+    // Word search over our own recipes answers first, on the phone. The server, and its AI, is asked only when no word was recognised.
+    let a = answer(question, home);
+    if (a.type === 'none' && a.route === 'none') try {
       const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, home: { people: home.people, profile: home.profile, have: home.have } }), signal: AbortSignal.timeout(25000) });
-      if (!r.ok) throw new Error(); a = await r.json(); if (!a.cards) throw new Error();
-    } catch { a = answer(question, home); }
+      if (!r.ok) throw new Error(); const b = await r.json(); if (b.cards) a = b;
+    } catch { /* offline or no server: the first answer stands */ }
     // The browser checks every card again, so a wrong server answer still cannot reach the plan.
     a.cards = a.cards.filter((c) => byId.has(c.id) && check(byId.get(c.id), home.profile, { ignoreTime: true }).ok);
     setLog((l) => [{ question, ...a, id: Date.now() }, ...l]); setBusy(false); window.scrollTo(0, 0);

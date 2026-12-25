@@ -1,1 +1,1 @@
-2.1.0 My goal: calories, macros, timeline and a day of food
+2.2.0 one journey in three tabs, timer and feedback, AI only as a last resort

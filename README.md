@@ -22,6 +22,12 @@ Turn what's in your kitchen into a week of vegetarian meals, then send your cook
 
 Before you tick anything, Cook shows tested ideas for the next meal, new each day. Every recipe also lists similar dishes. Pictures are drawn from each recipe's ingredients; they are not photos.
 
+Three tabs hold the one journey: kitchen, week, message. Search, saved dishes, Make my own and My goal sit under More.
+
+**AI use.** The journey makes no AI or server call. Search answers from word matching on the phone, and asks the server (and OpenAI, if a key is set) only when it recognises nothing in the question. If that fails, the app still works.
+
+**Timing.** The app times each plan from the first tap on food to opening the message, on the phone only, and offers to share it with feedback on WhatsApp.
+
 There are no food-rule settings. In Ask, say "Jain" or "without garlic" to leave things out.
 
 Also in the app: a weight loss goal with a calorie floor, **Make my own** (a recipe from your ingredients and cooking method, from fixed rules), YouTube search for any channel, and favourites.

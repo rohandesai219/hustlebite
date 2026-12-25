@@ -84,15 +84,19 @@ export function AddSheet({ id, skip, plan, start, home, addDish, close }) {
   );
 }
 
-export function SendSheet({ first, home, plan, start, lang, update, close }) {
-  const [day, setDay] = useState(first); const [done, setDone] = useState(''); const d = Math.min(day, plan.length - 1);
+export function SendSheet({ first, home, plan, start, lang, update, close, finish, run }) {
+  const [day, setDay] = useState(first); const [done, setDone] = useState(''); const [sent, setSent] = useState(false); const [note, setNote] = useState('');
+  const took = sent && run ? (run.sec < 90 ? `${run.sec} seconds` : `${Math.round(run.sec / 30) / 2} minutes`) : null;
+  const over = () => { finish(); setSent(true); };
+  const feedback = `HustleBite feedback\nFood to message: ${took ?? 'not timed'}\nMeals planned: ${plan.flat().filter((m) => m.dish).length}\nWhat confused me: ${note.trim() || 'nothing'}`; const d = Math.min(day, plan.length - 1);
   const { text, missing } = useMemo(() => { const when = new Date(start); when.setDate(when.getDate() + d); return cookMessage(home, plan[d], when, lang); }, [home, plan, start, d, lang]);
-  const copy = async () => { try { await navigator.clipboard.writeText(text); setDone('Copied. Paste it into your cook’s chat.'); } catch { setDone('Copying is blocked here. Select the message and copy it.'); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(text); over(); setDone('Copied. Paste it into your cook’s chat.'); } catch { setDone('Copying is blocked here. Select the message and copy it.'); } };
   return (
-    <Sheet title="Send to your cook" close={close} foot={<><a className="main" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">Open in WhatsApp</a><button type="button" onClick={copy}>Copy</button></>}>
+    <Sheet title="Send to your cook" close={close} foot={<><a className="main" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" onClick={over}>Open in WhatsApp</a><button type="button" onClick={copy}>Copy</button></>}>
       <Pills label="Language" hide joined value={lang} set={(l) => update({ lang: l })} options={[['en', 'English'], ['hi', 'हिन्दी']]} />
       {plan.length > 1 && <Pills label="Day" hide value={d} set={setDay} options={plan.map((_, i) => [i, dayName(start, i, { weekday: 'short', day: 'numeric' })])} />}
       {missing > 0 && <p className="note">{missing} {missing === 1 ? 'meal is' : 'meals are'} not decided. The message says so.</p>}
+      {sent && <div className="note"><p><b>{took ? `Food to message in ${took}.` : 'Message ready.'}</b> Was anything confusing?</p><input aria-label="What was confusing" value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder="Where you got stuck" /><p><a href={`https://wa.me/?text=${encodeURIComponent(feedback)}`} target="_blank" rel="noreferrer">Share feedback on WhatsApp</a></p></div>}
       <div className="chat"><pre lang={lang}>{text}</pre></div>
       <p className="hint" role="status">{done || 'You choose the chat and press send. HustleBite can’t see whether your cook read it.'}</p>
     </Sheet>
