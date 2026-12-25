@@ -1,1 +1,1 @@
-2.0.0 new design, 1257 recipes
+2.1.0 My goal: calories, macros, timeline and a day of food

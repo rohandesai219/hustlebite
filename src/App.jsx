@@ -8,10 +8,12 @@ import Home from './Home.jsx';
 import { AddSheet, PlanSheet, Recipe, SendSheet, SwapSheet, Week } from './Plan.jsx';
 import Discover from './Discover.jsx';
 import Shopping from './Shopping.jsx';
+import Goal, { readBody } from './Goal.jsx';
+import { bodyPlan } from './engine/body.js';
 
 const KEY = 'hustlebite-v1';
 const today = () => { const d = new Date(); if (d.getHours() >= 12) d.setDate(d.getDate() + 1); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
-const FRESH = { home: { people: 4, days: 7, goal: 'balanced', have: [], other: [], make: [], profile: DEFAULT_PROFILE }, plan: null, start: null, lists: [], listId: null, lang: 'en', favourites: [], own: [], videos: [] };
+const FRESH = { home: { people: 4, days: 7, goal: 'balanced', have: [], other: [], make: [], profile: DEFAULT_PROFILE }, plan: null, start: null, lists: [], listId: null, lang: 'en', favourites: [], own: [], videos: [], body: null };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.home?.profile) { setOwnRecipes(s.own ?? []); return { ...FRESH, ...s, home: { ...FRESH.home, ...s.home, profile: { ...DEFAULT_PROFILE, ...s.home.profile } } }; } } catch { /* start fresh */ }
   return FRESH;
@@ -76,9 +78,13 @@ export default function App() {
   const removeOwn = (id) => { const next = own.filter((r) => r.id !== id); setOwnRecipes(next); update({ own: next, favourites: favourites.filter((x) => x !== id), ...(plan && { plan: plan.map((day) => day.map((m) => (m.dish === id ? { ...m, dish: null, locked: false } : m))) }) }); };
   const searchVideos = (q) => { setQuery(q); setView('videos'); setTab('find'); };
 
+  /** Carries the goal over to the week planner. A higher calorie target needs fuller meals than the weight loss week gives. */
+  const planWeek = (r) => { setHome({ goal: r.p.goal === 'gain' ? 'proteinCarbs' : r.p.goal === 'lose' ? (r.eat <= 1600 ? 'weightLoss' : 'protein') : 'balanced' }); setSheet({ type: 'plan' }); };
+  const target = useMemo(() => (state.body ? bodyPlan(readBody(state.body)).eat ?? null : null), [state.body]);
+
   const setDish = (x) => setSheet({ type: 'dish', ...x }); const add = (id, limits) => setSheet({ type: 'add', id, skip: skipOf(limits) });
   const go = (id) => { setToast(null); if (id === 'find') setView('ask'); setTab(id); window.scrollTo(0, 0); };
-  const tabs = [['home', 'Cook', 'cook'], ['week', 'My week', 'week'], ['shop', 'Shopping', 'shop'], ['find', 'Search', 'find']]; const is = (t) => sheet?.type === t;
+  const tabs = [['home', 'Cook', 'cook'], ['week', 'My week', 'week'], ['shop', 'Shopping', 'shop'], ['goal', 'My goal', 'goal'], ['find', 'Search', 'find']]; const is = (t) => sheet?.type === t;
   return (
     <>
       <header><button type="button" className="brand" onClick={() => go('home')}><img src="/favicon.svg" alt="" width="30" height="30" />HustleBite</button>
@@ -87,9 +93,10 @@ export default function App() {
       <nav aria-label="Main">{tabs.map(([id, label, icon]) => <button type="button" key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon name={icon} />{label}</button>)}</nav>
       <main>
         {tab === 'home' && <Home {...{ home, setHome, setDish }} add={(id) => add(id, null)} openPlan={() => setSheet({ type: 'plan' })} />}
-        {tab === 'week' && (plan ? <Week key={state.start} {...{ home, plan, start: state.start, update, setDish, fillGaps }} setSwapping={(x) => setSheet({ type: 'swap', ...x })} build={() => build(true)} send={(d) => setSheet({ type: 'send', first: d })} openPlan={() => setSheet({ type: 'home' })} />
+        {tab === 'week' && (plan ? <Week key={state.start} {...{ home, plan, start: state.start, update, setDish, fillGaps, target }} setSwapping={(x) => setSheet({ type: 'swap', ...x })} build={() => build(true)} send={(d) => setSheet({ type: 'send', first: d })} openPlan={() => setSheet({ type: 'home' })} />
           : <section className="page blank"><h1>Nothing planned yet</h1><p>Add dishes one by one from Cook, or let the app choose every meal for you.</p><button type="button" className="main" onClick={() => setSheet({ type: 'plan' })}>Plan my whole week</button><button type="button" className="second" onClick={() => go('home')}>Choose dishes myself</button></section>)}
         {tab === 'shop' && <Shopping {...{ lists: state.lists, listId: state.listId, plan, start: state.start, update }} />}
+        {tab === 'goal' && <Goal saved={state.body} save={(body) => update({ body })} {...{ home, setDish, planWeek }} add={(id) => add(id, null)} />}
         {tab === 'find' && <Discover {...{ view, setView, query, setQuery, searchVideos, home, setDish, add, favourites, toggleDish, own, saveOwn, removeOwn, videos, toggleVideo }} />}
       </main>
       {toast && <div className="toast" role="status"><span>{toast.text}</span>{toast.go && <button type="button" onClick={() => { setToast(null); go('week'); }}>See my week</button>}{toast.undo && <button type="button" onClick={() => { update(toast.undo); setToast(null); }}>Undo</button>}</div>}

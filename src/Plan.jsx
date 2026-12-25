@@ -11,7 +11,7 @@ import { DishRow, Heart, Icon, Pills, Sheet, cap, dayName, outside, words } from
 const skipText = (k) => (k.jain ? 'as Jain' : '') + (k.noOnionGarlic || k.avoid.length ? `${k.jain ? ', ' : ''}without ${[...(k.noOnionGarlic ? ['onion', 'garlic'] : []), ...k.avoid.map((i) => ingredients[i].en.toLowerCase())].filter((x, i, a) => a.indexOf(x) === i).join(', ')}` : '');
 const goalText = (home) => GOALS[home.goal].name.toLowerCase();
 
-export function Week({ home, plan, start, setSwapping, update, setDish, fillGaps, build, send, openPlan }) {
+export function Week({ home, plan, start, setSwapping, update, setDish, fillGaps, build, send, openPlan, target }) {
   const now = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(start).setHours(0, 0, 0, 0)) / 864e5);
   const [day, setDay] = useState(Math.min(Math.max(now, 0), plan.length - 1)); const d = Math.min(day, plan.length - 1); const [whole, setWhole] = useState(false);
   const c = coverage(home, plan); const kcal = home.goal === 'weightLoss' ? dailyCalories(home, plan) : 0;
@@ -34,7 +34,7 @@ export function Week({ home, plan, start, setSwapping, update, setDish, fillGaps
       <h1>My week</h1>
       <div className="progress"><p>{c.filled} of {c.total} meals planned{c.filled > 0 && `, ${c.onGoal} on your ${goalText(home)} goal`}</p><span className="bar"><span style={{ width: `${(c.filled / c.total) * 100}%` }} /></span></div>
       {c.filled < c.total && <button type="button" className="second strong" onClick={fillGaps}>Fill the empty meals for me</button>}
-      {kcal > 0 && <p className="note">These meals come to about {kcal} kcal a day for each person. Most adults need more than that, even to lose weight slowly, so add fruit, milk, curd or a handful of nuts. Not for children or during pregnancy. If you have a health condition, ask a doctor or dietitian first.</p>}
+      {kcal > 0 && <p className="note">These meals come to about {kcal} kcal a day for each person. {target > kcal + 50 ? `Your own target is about ${target} kcal, so add about ${Math.round((target - kcal) / 10) * 10} kcal a day: fruit, milk, curd or a handful of nuts.` : 'Most adults need more than that, even to lose weight slowly, so add fruit, milk, curd or a handful of nuts.'} Not for children or during pregnancy. If you have a health condition, ask a doctor or dietitian first.</p>}
       <div className="strip" role="group" aria-label="Day">{plan.map((ms, i) => <button type="button" key={i} aria-pressed={!whole && i === d} aria-label={`${dayName(start, i)}, ${ms.filter((m) => m.dish).length} of 3 meals planned`} onClick={() => { setWhole(false); setDay(i); }}><span>{dayName(start, i, { weekday: 'short' })}</span><b>{dayName(start, i, { day: 'numeric' })}</b><i>{ms.map((m) => <span key={m.slot} className={m.dish ? 'on' : ''} />)}</i></button>)}</div>
       {plan.length > 1 && <button type="button" className="link" onClick={() => setWhole(!whole)}>{whole ? 'Show one day' : 'Show all days'}</button>}
       <div className={whole ? 'days' : undefined}>{whole ? plan.map((_, i) => Day(i)) : Day(d)}</div>

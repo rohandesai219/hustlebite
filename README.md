@@ -4,13 +4,21 @@
 
 Turn what's in your kitchen into a week of vegetarian meals, then send your cook the exact quantities on WhatsApp, in English or Hindi.
 
-<p><img src="docs/screens/home.png" width="200" alt="Kitchen list and follow-up question"> <img src="docs/screens/suggestions.png" width="200" alt="Suggested dishes"> <img src="docs/screens/week.png" width="200" alt="One day of the week plan"> <img src="docs/screens/shopping.png" width="200" alt="Shopping dates"></p>
+<p><img src="docs/screens/home.png" width="200" alt="Kitchen list and follow-up question"> <img src="docs/screens/suggestions.png" width="200" alt="Suggested dishes"> <img src="docs/screens/week.png" width="200" alt="One day of the week plan"> <img src="docs/screens/goal.png" width="200" alt="Daily calories and timeline"> <img src="docs/screens/shopping.png" width="200" alt="Shopping dates"></p>
 
 1. Tap the bowls for what's in your kitchen, or type it.
 2. See dishes you can make right now, and narrow them by meal or type (sabzi, roti, chilla, dal). Main ingredients must be ticked; basics such as oil, ginger and spices are assumed.
 3. Add a dish with one tap on a small week, or let the app plan every meal.
 4. Open a day and send it to your cook, in English or Hindi.
 5. Keep shopping lists by date range, with groceries from your plan plus anything you type in.
+
+**My goal** works out BMR, maintenance calories, a gradual daily target, protein, carbs and fat, a realistic date and a full day of food with portions. The maths is in `src/engine/body.js`:
+
+- Resting energy uses Mifflin-St Jeor. Weight ranges use the Indian consensus BMI (healthy up to 22.9).
+- Loss is 10% or 20% below maintenance, never more than 500 kcal, and never below 1,200 kcal (women) or 1,500 kcal (men). There is no faster choice.
+- Needs are worked out again as weight changes, so dates are later than the simple 7,700 kcal a kilo sum.
+- Under 18, pregnancy, breastfeeding, the listed conditions and a past eating disorder get no numbers. Targets below a BMI of 18.5 are refused.
+- Details stay in the browser. It is an estimate, not medical advice.
 
 Before you tick anything, Cook shows tested ideas for the next meal, new each day. Every recipe also lists similar dishes. Pictures are drawn from each recipe's ingredients; they are not photos.
 
@@ -23,7 +31,7 @@ Also in the app: a weight loss goal with a calorie floor, **Make my own** (a rec
 ```bash
 npm install
 npm run dev      # the app; Ask answers from alias search
-npm test         # 56 tests
+npm test         # 63 tests
 npm run audit:catalog
 ```
 

@@ -11,6 +11,7 @@ export const dayName = (start, i, opts = { weekday: 'long', day: 'numeric', mont
 
 const PATHS = {
   cook: 'M4 11h16l-1.2 7.2A2 2 0 0 1 16.8 20H7.2a2 2 0 0 1-2-1.8L4 11ZM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4', week: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3', shop: 'M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2', find: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16 16l5 5',
+  goal: 'M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8M16 4v4h4',
   heart: 'M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20Z', people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 11a3 3 0 1 0-1-5.8M17.5 14.3c2.5.6 4 2.5 4 5.7', back: 'M14 5l-7 7 7 7', close: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', check: 'M5 13l4.5 4.5L19 7', swap: 'M4 8h14l-4-4M20 16H6l4 4', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', play: 'M8 5l11 7-11 7V5Z', next: 'M9 5l7 7-7 7', pot: 'M5 9h14v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9ZM3 9h18M10 5h4v4', send: 'M4 12 20 4l-5 16-3.5-6.5L4 12Z',
 };
 export const Icon = ({ name, size = 22, fill = false }) => <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[name]} /></svg>;
